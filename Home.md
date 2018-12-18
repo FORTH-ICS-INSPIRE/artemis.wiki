@@ -2,7 +2,7 @@ Welcome to the ARTEMIS wiki!
 
 Here you will find useful instructions on how to run ARTEMIS and more.
 
-* [The Logic of ARTEMIS](#artemis-logic)
+* [The Logic of ARTEMIS](#the-logic-of-artemis)
 * [Configuring the web application](#configuring-the-web-application)
 * [Starting ARTEMIS](#starting-artemis)
 * [Accessing ARTEMIS logs](#accessing-artemis-logs)
@@ -22,7 +22,7 @@ Here you will find useful instructions on how to run ARTEMIS and more.
 * [Migrating an existing DB to a new version](#migrating-an-existing-db-to-a-new-version)
 * [Exiting ARTEMIS](#exiting-artemis)
 
-# ARTEMIS Logic
+# The Logic of ARTEMIS
 The philosophy behind the ARTEMIS architecture is the use of a message bus (MBUS) in its core,
 used for routing messages (RPC, pub/sub, etc.) between different processes/services
 and containers, using the kombu framework (https://github.com/celery/kombu) to interface
