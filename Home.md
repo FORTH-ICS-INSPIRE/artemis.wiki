@@ -1,6 +1,6 @@
 Welcome to the ARTEMIS wiki! 
 
-Here you will find useful instructions on how to run ARTEMIS and more
+Here you will find useful instructions on how to run ARTEMIS and more.
 
 * [Configuring the web application](#configuring-the-web-application)
 * [Starting ARTEMIS](#starting-artemis)
