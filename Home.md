@@ -117,8 +117,12 @@ by an ADMIN user. The default role for new users is VIEWER.
 https://<ARTEMIS_HOST>/admin/user_management
 ```
 Here the ADMIN user can approve pending users,
-promote users to admins, delete users and view all users.
-An ADMIN can delete VIEWER users, but not ADMIN users (TBD).
+promote users to admins, demote users from admins, 
+delete users and view all users.
+An ADMIN can delete VIEWER users, but not ADMIN users
+(these need to be demoted first; except for the root admin
+user who can never be demoted and thus deleted for availability
+reasons).
 
 # User account actions (ADMIN-VIEWER)
 Currently the current account-specific actions are supported:
@@ -195,7 +199,7 @@ Optionally the user can accompany the configuration with comments.
 
 # Viewing ARTEMIS Configurations
 ```
-https://<ARTEMIS_HOST>/admin/config_comparison
+https://<ARTEMIS_HOST>/main/config_comparison
 ```
 Here the user (ADMIN|VIEWER) can view the ARTEMIS configuration history and diffs, as well as the (optional) comments attached to each configuration. Since configuration changes are atomic operations, the different configurations are keyed with their modification timestamp.
 
@@ -239,6 +243,9 @@ The following fields are supported:
 
 Please use the embedded mouse-hover info for more information on the fields.
 
+You can further download (filtered) bgp update tables in json format, as well as display all distinct
+values for the filterable fields.
+
 # Viewing BGP hijacks
 All BGP hijacks detected by the detection system in real-time can be seen here:
 ```
@@ -264,6 +271,9 @@ Note that after the details of a hijack, you can also see details on the BGP upd
 
 Please use the embedded mouse-hover info for more information on the fields.
 
+You can further download (filtered) hijack tables in json format, as well as display all distinct
+values for the filterable fields.
+
 # Actions on BGP hijacks (ADMIN-only)
 The ADMIN user can use the following buttons:
 * Resolve: The hijack has finished (by successful mitigation or other actions). It marks the Time Ended
@@ -276,7 +286,10 @@ hijack to under mitigation state. Note that the mitigation module should be acti
 Note that only the following state transitions are enabled:
 * ongoing (--> under mitigation) (--> outdated) --> resolved
 * ongoing (--> under mitigation) (--> outdated) --> ignored
-* ongoing (--> under mitigation) (--> outdated) --> withdrawn
+* ongoing (--> under mitigation) --> withdrawn (--> outdated) (--> resolved)
+* ongoing (--> under mitigation) --> withdrawn (--> outdated) (--> ignored)
+
+**NOTE: Every hijack event should eventually be either resolved or ignored by an ADMIN user.** 
 
 The VIEWER use can see the status of a hijack but cannot activate any buttons.
 
@@ -286,7 +299,7 @@ You can also control ARTEMIS (if required) via a CLI, by executing the following
 docker-compose exec backend bash
 supervisorctl
 ```
-Note that module = configuration|clock|postgresql_db|monitor|detection|observer|mitigation,
+Note that module = configuration|clock|database|monitor|detection|observer|mitigation,
 and action=start|stop|status.
 
 Also note that the web application (frontend) and the backend operate in their own separate containers; 
@@ -324,8 +337,8 @@ group r1 {
 
 Stop, rebuild and restart ARTEMIS:
 ```
-docker-compose -f ... down
-docker-compose -f ... -f docker-compose.exabgp.yaml up -d
+docker-compose -f docker-compose.yaml -f docker-compose.<extra_service>.yaml down
+docker-compose -f docker-compose.yaml -f docker-compose.<extra_service>.yaml -f docker-compose.exabgp.yaml up -d
 ```
 
 Login and configure the monitor using the web application form in
@@ -342,8 +355,8 @@ monitors:
       port: 5000
 ...
 ```
-*NOTE*: We strongly recommend the use of eBGP instead of iBGP sessions between the
-exaBGP monitor and the local router(s).
+**NOTE: We strongly recommend the use of eBGP instead of iBGP sessions between the
+exaBGP monitor and the local router(s).**
 
 # Backups
 After booting ARTEMIS, please execute the following commands on the postgres container:
@@ -359,11 +372,12 @@ While developing ARTEMIS, we may change also the DB schema.
 To migrate to a new DB state, please
 execute the following commands:
 ```
-docker-compose -f ... down
+docker-compose -f docker-compose.yaml -f docker-compose.<extra_service>.yaml down
 git pull origin master
 docker-compose -f docker-compose.migrate.yaml up
+# wait until successful migration completes
 Ctrl+C
-docker-compose -f ... up -d
+docker-compose -f docker-compose.yaml -f docker-compose.<extra_service>.yaml up -d
 ```
 If everything went correctly, you will see that the migration process was successful.
 
@@ -371,5 +385,5 @@ If everything went correctly, you will see that the migration process was succes
 
 Note that to gracefully terminate ARTEMIS and all its services you can use the following command:
 ```
-docker-compose -f ... down
+docker-compose -f docker-compose.yaml -f docker-compose.<extra_service>.yaml down
 ```
