@@ -71,6 +71,12 @@ frontend/webapp/configs/nginx.conf
 
 You do not need to modify any other configuration files and variables for now.
 
+Optionally, you may edit the file:
+```
+frontend/webapp/configs/webapp.cfg
+```
+to circumvent other default parameters used in the frontend.
+
 # Starting ARTEMIS
 You can now start ARTEMIS as a multi-container application
 by running:
