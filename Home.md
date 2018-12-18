@@ -47,7 +47,7 @@ keys need to be randomly generated with the following command:
 ```
 openssl rand -base64 32
 ```
-**NOTE: We highly recommend randomizing these keys (no defaults), and using strong passwords.**
+**NOTE: For security reasons, we highly recommend randomizing these keys (no defaults), and using strong passwords.**
 
 The ARTEMIS web application supports https to ensure secure access to the application.
 We use a nginx reverse proxy to terminate SSL connections before forwarding the requests
@@ -67,7 +67,7 @@ the nginx ACL-related lines in:
 ```
 frontend/webapp/configs/nginx.conf
 ```
-**NOTE: We highly recommend replacing the default certificates for security reasons, as well as restricting access to the nginx server.**
+**NOTE: For security reasons, we highly recommend replacing the default certificates, as well as restricting access to the nginx server.**
 
 You do not need to modify any other configuration files and variables for now.
 
@@ -86,11 +86,16 @@ docker-compose -f docker.compose.yaml -f docker_compose.<extra_service>.yaml up 
 in detached mode (to run it as a daemon; recommended mode).
 
 # Accessing ARTEMIS logs
-Logs can be accessed as follows:
+Logging can be configured by editing the following files:
+```
+frontend/webapp/configs/logging.yaml
+backend/configs/logging.yaml
+```
+Logs (which are useful for debugging) can be accessed as follows:
 ```
 docker-compose logs
 ```
-If you need the logs from a particular running container, e.g., the backend, do the following:
+If you need the logs from a particular running container, e.g., the backend, you can also do the following:
 ```
 docker-compose exec backend bash
 cd /var/logs/artemis
