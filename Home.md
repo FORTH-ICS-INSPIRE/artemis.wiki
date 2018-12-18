@@ -26,10 +26,10 @@ Before starting ARTEMIS, you should configure access to the web application
 (used to configure/control ARTEMIS and view its state),
 by editing the following file:
 ```
-docker-compose.yaml
+.env
 ```
 and adjusting the following parameters/environment variables related
-to the artemis_frontend in .env:
+to the artemis_frontend:
 ```
 ADMIN_USER=admin
 ADMIN_PASS=admin123
@@ -42,11 +42,13 @@ FLASK_SECRET_KEY
 SECURITY_PASSWORD_SALT
 HASURA_SECRET_KEY
 ```
-Except the `HASURA_SECRET_KEY` which is a password used to login to the console. The other
-keys needs to be random generated with the following command:
+Except for the `HASURA_SECRET_KEY`, which is a password used to login to the console, the other
+keys need to be randomly generated with the following command:
 ```
 openssl rand -base64 32
 ```
+**NOTE: We highly recommend randomizing these keys (no defaults), and using strong passwords.**
+
 The ARTEMIS web application supports https to ensure secure access to the application.
 We use a nginx reverse proxy to terminate SSL connections before forwarding the requests
 to Flask. To configure your own (e.g., self-signed) certificates, please place in the following folder:
@@ -58,13 +60,15 @@ the following files:
 cert.pem
 key.pem
 ```
-If you want to use e.g., "let's encrypt" certificates you can configure the nginx configuration files
+If you want to use e.g., "let's encrypt" certificates you can edit the nginx configuration file
 detailed below.
-If you require selective access to the UI from certain IP ranges, please adjust and comment out
+Also, if you require selective access to the UI from certain IP ranges, please adjust and comment out
 the nginx ACL-related lines in:
 ```
 frontend/webapp/configs/nginx.conf
 ```
+**NOTE: We highly recommend replacing the default certificates for security reasons, as well as restricting access to the nginx server.**
+
 You do not need to modify any other configuration files and variables for now.
 
 # Starting ARTEMIS
