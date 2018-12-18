@@ -1,4 +1,6 @@
-Welcome to the ARTEMIS wiki!
+Welcome to the ARTEMIS wiki! 
+
+Here you will find useful instructions on how to run ARTEMIS and more
 
 * [Configuring the web application](#configuring-the-web-application)
 * [Starting ARTEMIS](#starting-artemis)
@@ -65,7 +67,7 @@ docker-compose -f docker.compose.yaml -f docker_compose.<extra_service>.yaml up 
 ```
 in detached mode (to run it as a daemon; recommended mode).
 
-#Accessing ARTEMIS logs
+# Accessing ARTEMIS logs
 Logs can be accessed as follows:
 ```
 docker-compose logs
@@ -76,18 +78,18 @@ docker-compose exec backend bash
 cd /var/logs/artemis
 ```
 
-### Using the web application
+# Using the web application
 Visually, you can now configure, control and view ARTEMIS by logging in to https://<ARTEMIS_HOST>/login.
 The default ADMIN user can login with the credentials set in the .env variables.
 
-### Registering users
+# Registering users
 ```
 https://<ARTEMIS_HOST>/create_account
 ```
 Here you can input your credentials and request a new account. The new account has to be approved
 by an ADMIN user. The default role for new users is VIEWER.
 
-### Managing users (ADMIN-only)
+# Managing users (ADMIN-only)
 ```
 https://<ARTEMIS_HOST>/admin/user_management
 ```
@@ -95,14 +97,14 @@ Here the ADMIN user can approve pending users,
 promote users to admins, delete users and view all users.
 An ADMIN can delete VIEWER users, but not ADMIN users (TBD).
 
-### User account actions (ADMIN-VIEWER)
+# User account actions (ADMIN-VIEWER)
 Currently the current account-specific actions are supported:
 * Password change at:
 ```
 https://<ARTEMIS_HOST>/actions/password_change
 ```
 
-### Configuring and Controlling ARTEMIS through the web application (ADMIN-only)
+# Configuring and Controlling ARTEMIS through the web application (ADMIN-only)
 ```
 https://<ARTEMIS_HOST>/admin/system
 ```
@@ -168,13 +170,13 @@ rules:
 ```
 Optionally the user can accompany the configuration with comments.
 
-### Viewing ARTEMIS Configurations
+# Viewing ARTEMIS Configurations
 ```
 https://<ARTEMIS_HOST>/admin/config_comparison
 ```
 Here the user (ADMIN|VIEWER) can view the ARTEMIS configuration history and diffs, as well as the (optional) comments attached to each configuration. Since configuration changes are atomic operations, the different configurations are keyed with their modification timestamp.
 
-### Viewing ARTEMIS state
+# Viewing ARTEMIS state
 After being successfully logged-in to ARTEMIS, you will be redirected to the following webpage:
 ```
 https://<ARTEMIS_HOST>/overview
@@ -191,7 +193,7 @@ Here you can view info about:
 
 Please use the embedded mouse-hover info for more information on the fields.
 
-### Viewing BGP updates
+# Viewing BGP updates
 All BGP updates captured by the monitoring system in real-time can be seen here:
 ```
 https://<ARTEMIS_HOST>/main/bgpupdates/
@@ -214,7 +216,7 @@ The following fields are supported:
 
 Please use the embedded mouse-hover info for more information on the fields.
 
-### Viewing BGP hijacks
+# Viewing BGP hijacks
 All BGP hijacks detected by the detection system in real-time can be seen here:
 ```
 https://<ARTEMIS_HOST>/main/hijacks/
@@ -239,7 +241,7 @@ Note that after the details of a hijack, you can also see details on the BGP upd
 
 Please use the embedded mouse-hover info for more information on the fields.
 
-### Actions on BGP hijacks (ADMIN-only)
+# Actions on BGP hijacks (ADMIN-only)
 The ADMIN user can use the following buttons:
 * Resolve: The hijack has finished (by successful mitigation or other actions). It marks the Time Ended
 field and sets an ongoing or under mitigation hijack to resolved state.
@@ -255,7 +257,7 @@ Note that only the following state transitions are enabled:
 
 The VIEWER use can see the status of a hijack but cannot activate any buttons.
 
-### CLI controls [optional]
+# CLI controls [optional]
 You can also control ARTEMIS (if required) via a CLI, by executing the following command(s):
 ```
 docker-compose exec backend bash
@@ -320,7 +322,7 @@ monitors:
 *NOTE*: We strongly recommend the use of eBGP instead of iBGP sessions between the
 exaBGP monitor and the local router(s).
 
-### Backups
+# Backups
 After booting ARTEMIS, please execute the following commands on the postgres container:
 ```
 docker-compose exec postgres bash
@@ -329,7 +331,7 @@ exit
 ```
 The DB will then be regularly backed up (daily) in folder postgres-data-backup.
 
-### Migrating an existing DB to a new version
+# Migrating an existing DB to a new version
 While developing ARTEMIS, we may change also the DB schema. 
 To migrate to a new DB state, please
 execute the following commands:
@@ -342,7 +344,7 @@ docker-compose -f ... up -d
 ```
 If everything went correctly, you will see that the migration process was successful.
 
-### Exiting ARTEMIS
+# Exiting ARTEMIS
 
 Note that to gracefully terminate ARTEMIS and all its services you can use the following command:
 ```
