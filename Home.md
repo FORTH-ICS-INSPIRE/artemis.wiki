@@ -350,7 +350,3 @@ Note that to gracefully terminate ARTEMIS and all its services you can use the f
 ```
 docker-compose -f ... down
 ```
-
-***
-
-***
