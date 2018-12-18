@@ -2,6 +2,7 @@ Welcome to the ARTEMIS wiki!
 
 Here you will find useful instructions on how to run ARTEMIS and more.
 
+* [The Logic of ARTEMIS](#artemis-logic)
 * [Configuring the web application](#configuring-the-web-application)
 * [Starting ARTEMIS](#starting-artemis)
 * [Accessing ARTEMIS logs](#accessing-artemis-logs)
@@ -20,6 +21,37 @@ Here you will find useful instructions on how to run ARTEMIS and more.
 * [Backups](#backups)
 * [Migrating an existing DB to a new version](#migrating-an-existing-db-to-a-new-version)
 * [Exiting ARTEMIS](#exiting-artemis)
+
+# ARTEMIS Logic
+The philosophy behind the ARTEMIS architecture is the use of a message bus (MBUS) in its core,
+used for routing messages (RPC, pub/sub, etc.) between different processes/services
+and containers, using the kombu framework (https://github.com/celery/kombu) to interface
+between rabbitmq and the message senders/receivers (e.g., consumers). The controller/supervisor
+service is responsible for checking the status of the other backend services.
+In a nutshell, we have the following modules:
+* Configuration
+* Monitoring
+* Detection
+* Mitigation
+* DB access/management
+* Clock
+* Observer
+* User interface
+
+The operator (i.e., the “user”) interfaces with the system by filling in a configuration file
+and by interacting with the web application (UI) to control the various modules and
+see useful information related to monitoring entries and detected hijacks (including their
+current status). Configuration is imported in all modules since it is used for monitor
+filtering, detection tuning, mitigation configuration and other functions. The feed from
+the monitoring module (which can stem from multiple BGP monitoring sources around the world,
+including local monitors) is validated and transmitted to the detection and db access modules.
+The detection module reasons about whether what it sees is a hijack or not; if it is, it
+generates a hijack entry which is in turn stored in the DB, together with the corresponding
+monitoring entries. Finally, using a web application, the operator can instruct the mitigation
+module to mitigate a hijack or mark it as resolved/ignored. All information is persistently
+stored in the DB, which is accessed by the web application (user interface).
+Clock and observer modules are auxiliary, and take care of periodic clock signaling and configuration
+change notifications, respectively. For brevity we do not elaborate more on further auxiliary modules.
 
 # Configuring the web application
 Before starting ARTEMIS, you should configure access to the web application
