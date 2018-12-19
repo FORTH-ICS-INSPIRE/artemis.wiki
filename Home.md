@@ -37,6 +37,7 @@ In a nutshell, we have the following modules:
 * DB access/management
 * Clock
 * Observer
+* Listener
 * User interface
 
 The operator (i.e., the “user”) interfaces with the system by filling in a configuration file
@@ -51,8 +52,7 @@ generates a hijack entry which is in turn stored in the DB, together with the co
 monitoring entries. Finally, using a web application, the operator can instruct the mitigation
 module to mitigate a hijack or mark it as resolved/ignored. All information is persistently
 stored in the DB, which is accessed by the web application (user interface).
-Clock and observer modules are auxiliary, and take care of periodic clock signaling and configuration
-change notifications, respectively. For brevity we do not elaborate more on further auxiliary modules.
+Clock, listener and observer modules are auxiliary, and take care of periodic clock signaling, supervisor events and configuration change notifications, respectively. For brevity we do not elaborate more on further auxiliary modules.
 
 # Configuring ARTEMIS
 A comprehensive list of environment variables and their exact use can be found at [[Environment variables]].
@@ -79,7 +79,7 @@ SECURITY_PASSWORD_SALT
 HASURA_SECRET_KEY
 ```
 Except for the `HASURA_SECRET_KEY`, which is a password used to login to the console, the other
-keys need to be randomly generated with the following command:
+keys need to be randomly generated with the following command (generates 32 random bytes base64 string):
 ```
 openssl rand -base64 32
 ```
@@ -114,8 +114,11 @@ frontend/webapp/configs/webapp.cfg
 to circumvent other default parameters used in the frontend.
 
 # Starting ARTEMIS
-You can now start ARTEMIS as a multi-container application
-by running:
+You can now start ARTEMIS as a multi-container application by running:
+```
+docker-compose -f docker.compose.yaml up -d
+```
+or if you want additional tools:
 ```
 docker-compose -f docker.compose.yaml -f docker_compose.<extra_service>.yaml up -d
 ```
@@ -340,7 +343,7 @@ You can also control ARTEMIS (if required) via a CLI, by executing the following
 docker-compose exec backend bash
 supervisorctl
 ```
-Note that module = configuration|clock|database|monitor|detection|observer|mitigation,
+Note that module = configuration|clock|database|monitor|detection|observer|listener|mitigation,
 and action=start|stop|status.
 
 Also note that the web application (frontend) and the backend operate in their own separate containers; 
@@ -376,9 +379,8 @@ group r1 {
 }
 ```
 
-Stop, rebuild and restart ARTEMIS:
+Start ARTEMIS with ExaBGP:
 ```
-docker-compose -f docker-compose.yaml -f docker-compose.<extra_service>.yaml down
 docker-compose -f docker-compose.yaml -f docker-compose.<extra_service>.yaml -f docker-compose.exabgp.yaml up -d
 ```
 
@@ -425,6 +427,10 @@ If everything went correctly, you will see that the migration process was succes
 # Exiting ARTEMIS
 
 Note that to gracefully terminate ARTEMIS and all its services you can use the following command:
+```
+docker-compose -f docker-compose.yaml -f docker-compose.<extra_service>.yaml stop
+```
+If you want to remove the containers as well:
 ```
 docker-compose -f docker-compose.yaml -f docker-compose.<extra_service>.yaml down
 ```
