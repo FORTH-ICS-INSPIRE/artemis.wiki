@@ -2,15 +2,15 @@ Welcome to the ARTEMIS wiki!
 
 Here you will find useful instructions on how to run ARTEMIS and more.
 
-* [The logic of ARTEMIS](#the-logic-of-artemis)
+* [The basic logic of ARTEMIS](#the-basic-logic-of-artemis)
 * [Configuring the web application](#configuring-the-web-application)
 * [Starting ARTEMIS](#starting-artemis)
-* [Accessing ARTEMIS logs](#accessing-artemis-logs)
+* [Configuring logging and accessing ARTEMIS logs](#configuring-logging-and-accessing-artemis-logs)
 * [Using the web application](#using-the-web-application)
 * [Registering users](#registering-users)
 * [Managing users (ADMIN-only)](#managing-users-admin-only)
 * [User account actions (ADMIN-VIEWER)](#user-account-actions-admin-viewer)
-* [Configuring and Controlling ARTEMIS through the web application (ADMIN-only)](#configuring-and-controlling-artemis-through-the-web-application-admin-only)
+* [Configuring and controlling ARTEMIS through the web application (ADMIN-only)](#configuring-and-controlling-artemis-through-the-web-application-admin-only)
 * [Viewing ARTEMIS Configurations](#viewing-artemis-configurations)
 * [Viewing ARTEMIS state](#viewing-artemis-state)
 * [Viewing BGP updates](#viewing-bgp-updates)
@@ -19,11 +19,11 @@ Here you will find useful instructions on how to run ARTEMIS and more.
 * [Invoking multiple detectors](#invoking-multiple-detectors)
 * [CLI controls [optional]](#cli-controls-optional)
 * [Receiving BGP feed from local router/route reflector/BGP monitor via exaBGP](#receiving-bgp-feed-from-local-routerroute-reflectorbgp-monitor-via-exabgp)
-* [Backups](#backups)
+* [Configuring backups](#configuring-backups)
 * [Migrating an existing DB to a new version](#migrating-an-existing-db-to-a-new-version)
 * [Exiting ARTEMIS](#exiting-artemis)
 
-# The Logic of ARTEMIS
+# The basic logic of ARTEMIS
 The philosophy behind the ARTEMIS architecture is the use of a message bus (MBUS) in its core,
 used for routing messages (RPC, pub/sub, etc.) between different processes/services
 and containers, using the kombu framework (https://github.com/celery/kombu) to interface
@@ -118,7 +118,7 @@ docker-compose -f docker.compose.yaml -f docker_compose.<extra_service>.yaml up 
 ```
 in detached mode (to run it as a daemon; recommended mode).
 
-# Accessing ARTEMIS logs
+# Configuring logging and accessing ARTEMIS logs
 Logging can be configured by editing the following files:
 ```
 frontend/webapp/configs/logging.yaml
@@ -396,7 +396,7 @@ monitors:
 **NOTE: We strongly recommend the use of eBGP instead of iBGP sessions between the
 exaBGP monitor and the local router(s).**
 
-# Backups
+# Configuring backups
 After booting ARTEMIS, please execute the following commands on the postgres container:
 ```
 docker-compose exec postgres bash
