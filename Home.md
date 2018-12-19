@@ -16,7 +16,7 @@ Here you will find useful instructions on how to run ARTEMIS and more.
 * [Viewing BGP updates](#viewing-bgp-updates)
 * [Viewing BGP hijacks](#viewing-bgp-hijacks)
 * [Actions on BGP hijacks (ADMIN-only)](#actions-on-bgp-hijacks-admin-only)
-* [Invoking multiple detectors](#invoking-multiple-detectors)
+* [Invoking multiple detectors [optional]](#invoking-multiple-detectors-optional)
 * [CLI controls [optional]](#cli-controls-optional)
 * [Receiving BGP feed from local router/route reflector/BGP monitor via exaBGP](#receiving-bgp-feed-from-local-routerroute-reflectorbgp-monitor-via-exabgp)
 * [Configuring backups](#configuring-backups)
