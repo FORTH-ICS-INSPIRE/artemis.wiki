@@ -55,7 +55,7 @@ Clock and observer modules are auxiliary, and take care of periodic clock signal
 change notifications, respectively. For brevity we do not elaborate more on further auxiliary modules.
 
 # Configuring ARTEMIS
-A comprehensive list of environment variables and their exact use can be found at [Environment variables].
+A comprehensive list of environment variables and their exact use can be found at [[Environment variables]].
 
 # Configuring the web application
 Before starting ARTEMIS, you should configure access to the web application
