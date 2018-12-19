@@ -26,7 +26,7 @@ Here you will find useful instructions on how to run ARTEMIS and more.
 # The basic logic of ARTEMIS
 The philosophy behind the ARTEMIS architecture is the use of a message bus (MBUS) in its core,
 used for routing messages (RPC, pub/sub, etc.) between different processes/services
-and containers, using the kombu framework (https://github.com/celery/kombu) to interface
+and containers, using the [kombu framework](https://github.com/celery/kombu) to interface
 between rabbitmq and the message senders/receivers (e.g., consumers). The controller/supervisor
 service is responsible for checking the status of the other backend services.
 In a nutshell, we have the following modules:
