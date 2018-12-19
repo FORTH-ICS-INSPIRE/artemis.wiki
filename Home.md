@@ -2,7 +2,7 @@ Welcome to the ARTEMIS wiki!
 
 Here you will find useful instructions on how to run ARTEMIS and more.
 
-* [The Logic of ARTEMIS](#the-logic-of-artemis)
+* [The logic of ARTEMIS](#the-logic-of-artemis)
 * [Configuring the web application](#configuring-the-web-application)
 * [Starting ARTEMIS](#starting-artemis)
 * [Accessing ARTEMIS logs](#accessing-artemis-logs)
@@ -16,6 +16,7 @@ Here you will find useful instructions on how to run ARTEMIS and more.
 * [Viewing BGP updates](#viewing-bgp-updates)
 * [Viewing BGP hijacks](#viewing-bgp-hijacks)
 * [Actions on BGP hijacks (ADMIN-only)](#actions-on-bgp-hijacks-admin-only)
+* [Invoking multiple detectors](#invoking-multiple-detectors)
 * [CLI controls [optional]](#cli-controls-optional)
 * [Receiving BGP feed from local router/route reflector/BGP monitor via exaBGP](#receiving-bgp-feed-from-local-routerroute-reflectorbgp-monitor-via-exabgp)
 * [Backups](#backups)
@@ -324,6 +325,11 @@ Note that only the following state transitions are enabled:
 **NOTE: Every hijack event should eventually be either resolved or ignored by an ADMIN user.** 
 
 The VIEWER use can see the status of a hijack but cannot activate any buttons.
+
+# Invoking multiple detectors [optional]
+```
+TBD
+```
 
 # CLI controls [optional]
 You can also control ARTEMIS (if required) via a CLI, by executing the following command(s):
