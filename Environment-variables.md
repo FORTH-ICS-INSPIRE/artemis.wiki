@@ -1,5 +1,4 @@
-# Docker specific configs
-# use only letters and numbers for the project name
+# Docker specific configs (use only letters and numbers for the project name)
 COMPOSE_PROJECT_NAME=artemis
 DB_VERSION=6
 
