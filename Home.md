@@ -3,7 +3,8 @@ Welcome to the ARTEMIS wiki! **DISCLAIMER: UNDER CONSTRUCTION!**
 Here you will find useful instructions on how to run ARTEMIS and more.
 
 * [The basic logic of ARTEMIS](#the-basic-logic-of-artemis)
-* [Configuring the web application](#configuring-the-web-application)
+* [Configuring ARTEMIS](#configuring-artemis)  
+  * [Configuring the web application](#configuring-the-web-application)
 * [Starting ARTEMIS](#starting-artemis)
 * [Configuring logging and accessing ARTEMIS logs](#configuring-logging-and-accessing-artemis-logs)
 * [Using the web application](#using-the-web-application)
@@ -57,7 +58,7 @@ Clock, listener and observer modules are auxiliary, and take care of periodic cl
 # Configuring ARTEMIS
 A comprehensive list of environment variables and their exact use can be found at [[Environment variables]].
 
-# Configuring the web application
+## Configuring the web application
 Before starting ARTEMIS, you should configure access to the web application
 (used to configure/control ARTEMIS and view its state),
 by editing the following file:
