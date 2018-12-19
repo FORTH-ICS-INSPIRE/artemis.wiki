@@ -54,6 +54,9 @@ stored in the DB, which is accessed by the web application (user interface).
 Clock and observer modules are auxiliary, and take care of periodic clock signaling and configuration
 change notifications, respectively. For brevity we do not elaborate more on further auxiliary modules.
 
+# Configuring ARTEMIS
+A comprehensive list of environment variables and their exact use can be found at [Environment variables].
+
 # Configuring the web application
 Before starting ARTEMIS, you should configure access to the web application
 (used to configure/control ARTEMIS and view its state),
