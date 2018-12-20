@@ -231,17 +231,17 @@ prefixes:
 
 # Start of Monitor Definitions
 monitors:
-  riperis: ['']
-  bgpstreamlive:
-    - routeviews
-    - ris
-  betabmp: betabmp
-  exabgp:
-    - ip: <IP_1>
-      port: <PORT_1>
-    - ip: ...
-      port: ...
-  bgpstreamhist: <path_to_csv_dir>
+  riperis: ['']      # please enable by uncommenting!
+  # bgpstreamlive:   # please enable by uncommenting!
+  #  - routeviews    # please enable by uncommenting!
+  #  - ris           # please enable by uncommenting!
+  # betabmp: betabmp # please enable by uncommenting!
+  # exabgp:
+  #  - ip: <IP_1>
+  #    port: <PORT_1>
+  #  - ip: ...
+  #    port: ...
+  # bgpstreamhist: <path_to_csv_dir>
 # End of Monitor Definitions
 
 # Start of ASN Definitions
