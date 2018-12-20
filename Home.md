@@ -30,7 +30,7 @@ used for routing messages (RPC, pub/sub, etc.) between different processes/servi
 and containers, using the [kombu framework](https://github.com/celery/kombu) to interface
 between rabbitmq and the message senders/receivers (e.g., consumers). The controller/supervisor
 service is responsible for checking the status of the other backend services.
-In a nutshell, we have the following modules:
+In a nutshell, we have the following micro-services:
 * Configuration
 * Monitoring
 * Detection
@@ -42,18 +42,18 @@ In a nutshell, we have the following modules:
 * User interface
 
 The operator (i.e., the “user”) interfaces with the system by filling in a configuration file
-and by interacting with the web application (UI) to control the various modules and
+and by interacting with the web application (UI) to control the various micro-services and
 see useful information related to monitoring entries and detected hijacks (including their
-current status). Configuration is imported in all modules since it is used for monitor
+current status). Configuration is imported in all micro-services since it is used for monitor
 filtering, detection tuning, mitigation configuration and other functions. The feed from
-the monitoring module (which can stem from multiple BGP monitoring sources around the world,
-including local monitors) is validated and transmitted to the detection and db access modules.
-The detection module reasons about whether what it sees is a hijack or not; if it is, it
+the monitoring micro-service (which can stem from multiple BGP monitoring sources around the world,
+including local monitors) is validated and transmitted to the detection and db access micro-services.
+The detection micro-service reasons about whether what it sees is a hijack or not; if it is, it
 generates a hijack entry which is in turn stored in the DB, together with the corresponding
 monitoring entries. Finally, using a web application, the operator can instruct the mitigation
-module to mitigate a hijack or mark it as resolved/ignored. All information is persistently
+micro-service to mitigate a hijack or mark it as resolved/ignored. All information is persistently
 stored in the DB, which is accessed by the web application (user interface).
-Clock, listener and observer modules are auxiliary, and take care of periodic clock signaling, supervisor events and configuration change notifications, respectively. For brevity we do not elaborate more on further auxiliary modules.
+Clock, listener and observer micro-services are auxiliary, and take care of periodic clock signaling, supervisor events and configuration change notifications, respectively. For brevity we do not elaborate more on further auxiliary micro-services.
 
 # Configuring ARTEMIS
 A comprehensive list of environment variables and their exact use can be found at [[Environment variables]],
@@ -199,7 +199,7 @@ https://<ARTEMIS_HOST>/actions/password_change
 ```
 https://<ARTEMIS_HOST>/admin/system
 ```
-Here the ADMIN may switch the Monitor, Detection and Mitigation modules of ARTEMIS on and off,
+Here the ADMIN may switch the Monitor, Detection and Mitigation micro-services of ARTEMIS on and off,
 as well as edit the configuration. The configuration file has the following (yaml) format:
 ```
 #
@@ -274,11 +274,11 @@ https://<ARTEMIS_HOST>/overview
 ```
 Here you can view info about:
 * your last login information (email address, time and IP address)
-* the system status (status of modules and uptime information)
+* the system status (status of micro-services and uptime information)
 * most recent ongoing BGP hijacks related to your network's prefixes
 * the ARTEMIS version you are running
 * statistics about the ARTEMIS db, in particular:
-  * Total number of BGP updates, as well as of unhandled (by the detection module) updates
+  * Total number of BGP updates, as well as of unhandled (by the detection micro-service) updates
   * Total number of detected BGP hijacks (as well as a break-down in "resolved",
 "under mitigation", "ongoing", "withdrawn", "outdated", "ignored" and "seen").
 
@@ -322,7 +322,7 @@ The following fields are supported:
 * Hijack AS
 * Number of Peers Seen (the ones that have seen the event)
 * Number of ASes Infected (the ones that seemingly route to the hijacker)
-* Time Detected (timestamp of the system time queried when the hijack was detected by the detection module).
+* Time Detected (timestamp of the system time queried when the hijack was detected by the detection micro-service).
 * Time Ended (this is set only for resolved or withdrawn hijacks)
 * Time Last Updated
 * Mitigation Started (this is set for hijacks under mitigation)
@@ -343,7 +343,7 @@ The ADMIN user can use the following buttons:
 * Resolve: The hijack has finished (by successful mitigation or other actions). It marks the Time Ended
 field and sets an ongoing or under mitigation hijack to resolved state.
 * Mitigate: Start the mitigation process for this hijack. It sets the Mitigation Started field and sets an ongoing
-hijack to under mitigation state. Note that the mitigation module should be active for this to work.
+hijack to under mitigation state. Note that the mitigation micro-service should be active for this to work.
 * Ignore: the hijack is a false positive. It sets an ongoing or under mitigation hijack to ignored state.
 * Acknowledge: mark the hijack as seen.
 
@@ -372,7 +372,7 @@ You can also control ARTEMIS (if required) via a CLI, by executing the following
 docker-compose exec backend bash
 supervisorctl
 ```
-Note that module = configuration|clock|database|monitor|detection|observer|listener|mitigation,
+Note that micro-service = configuration|clock|database|monitor|detection|observer|listener|mitigation,
 and action=start|stop|status.
 
 Also note that the web application (frontend) and the backend operate in their own separate containers; 
