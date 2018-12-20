@@ -73,14 +73,14 @@ ADMIN_USER=admin
 ADMIN_PASS=admin123
 ADMIN_EMAIL=admin@admin
 ```
-and modifying the secrets for your own deployment:
+and modifying the secrets for your own deployment (**critical**):
 ```
 JWT_SECRET_KEY
 FLASK_SECRET_KEY
 SECURITY_PASSWORD_SALT
 HASURA_SECRET_KEY
 ```
-Except for the `HASURA_SECRET_KEY`, which is a password used to login to the console, the other
+Except for the `HASURA_SECRET_KEY`, which is a master password for the graphql queries, the other
 keys need to be randomly generated with the following command (generates 32 random bytes base64 string):
 ```
 openssl rand -base64 32
