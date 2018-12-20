@@ -119,13 +119,13 @@ These parameters and their explanation can be found at [[Additional frontend env
 # Starting ARTEMIS
 You can now start ARTEMIS as a multi-container application by running:
 ```
-docker-compose -f docker.compose.yaml up -d
+docker-compose up -d
 ```
-or if you want additional tools:
+or if you want additional services:
 ```
 docker-compose -f docker.compose.yaml -f docker_compose.<extra_service>.yaml up -d
 ```
-in detached mode (to run it as a daemon; recommended mode).
+runs in detached mode (-d, to run it as a daemon; recommended mode).
 
 # Configuring logging and accessing ARTEMIS logs
 Logging can be configured by editing the following files:
@@ -142,6 +142,28 @@ If you need the logs from a particular running container, e.g., the backend, you
 docker-compose exec backend bash
 cd /var/logs/artemis
 ```
+Both containers use [Python's logging library](https://docs.python.org/3/library/logging.html) and can be configured as such. The tool supports SMTP, SMPTS and SYSLOG handlers for the loggers and can be defined like this:
+```
+smtps_handler:
+    class: utils.SMTPSHandler
+    level: INFO
+    formatter: simple
+    mailhost:
+    - smtp.server.com
+    - port
+    fromaddr: from
+    toaddrs: to
+    subject: subject
+    credentials:
+    - username
+    - password
+    secure: True
+```
+Then, you can attach them to the already defined loggers based on their purpose. For example, backend loggers include:
+* artemis_logger: Output of all services
+* mail_logger: Targeted information to avoid spamming for mail services (only triggered on hijack events)
+* hijack_logger: Same as above
+* taps_logger: Logger for the monitoring services
 
 # Using the web application
 Visually, you can now configure, control and view ARTEMIS by logging in to https://<ARTEMIS_HOST>/login.
@@ -336,9 +358,13 @@ Note that only the following state transitions are enabled:
 The VIEWER use can see the status of a hijack but cannot activate any buttons.
 
 # Invoking multiple detectors [optional]
+You can define the tool to run multiple instances of the detector micro-service in the supervisor's configuration. To do this you should modify the detection section in the configuration file that is located at `artemis/backend/supervisor.d/services.conf`. An simple example to initiate 4 detection instances:
 ```
-TBD
+[program:detection]
+process_name=%(program_name)s_%(process_num)
+numprocs=4
 ```
+For more information on the configuration head over to [Supervisor documentation](http://supervisord.org/).
 
 # CLI controls [optional]
 You can also control ARTEMIS (if required) via a CLI, by executing the following command(s):
