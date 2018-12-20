@@ -142,7 +142,7 @@ If you need the logs from a particular running container, e.g., the backend, you
 docker-compose exec backend bash
 cd /var/logs/artemis
 ```
-Both containers use [Python's logging library](https://docs.python.org/3/library/logging.html) and can be configured as such. The tool supports SMTP, SMPTS and SYSLOG handlers for the loggers and can be defined like this:
+Both containers use [Python's logging library](https://docs.python.org/3/library/logging.html) and can be configured as such. The tool supports SMTP, SMPTS and SYSLOG handlers for the loggers, which can be defined as follows:
 ```
 smtps_handler:
     class: utils.SMTPSHandler
@@ -358,13 +358,13 @@ Note that only the following state transitions are enabled:
 The VIEWER use can see the status of a hijack but cannot activate any buttons.
 
 # Invoking multiple detectors [optional]
-You can define the tool to run multiple instances of the detector micro-service in the supervisor's configuration. To do this you should modify the detection section in the configuration file that is located at `artemis/backend/supervisor.d/services.conf`. An simple example to initiate 4 detection instances:
+You can instruct the tool to run multiple instances of the detector micro-service in the supervisor's configuration. To do this you should modify the detection section in the configuration file that is located at `artemis/backend/supervisor.d/services.conf`. A simple example to initiate 4 detection instances:
 ```
 [program:detection]
 process_name=%(program_name)s_%(process_num)
 numprocs=4
 ```
-For more information on the configuration head over to [Supervisor documentation](http://supervisord.org/).
+For more information on the Supervisor configuration please visit [Supervisor documentation](http://supervisord.org/).
 
 # CLI controls [optional]
 You can also control ARTEMIS (if required) via a CLI, by executing the following command(s):
