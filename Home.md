@@ -14,8 +14,8 @@ Here you will find useful instructions on how to run ARTEMIS and more.
 * [Configuring and controlling ARTEMIS through the web application (ADMIN-only)](#configuring-and-controlling-artemis-through-the-web-application-admin-only)
 * [Viewing ARTEMIS Configurations](#viewing-artemis-configurations)
 * [Viewing ARTEMIS state](#viewing-artemis-state)
-* [Viewing BGP updates](#viewing-bgp-updates)
-* [Viewing BGP hijacks](#viewing-bgp-hijacks)
+* [Viewing BGP Updates](#viewing-bgp-updates)
+* [Viewing BGP Hijacks](#viewing-bgp-hijacks)
 * [Actions on BGP hijacks (ADMIN-only)](#actions-on-bgp-hijacks-admin-only)
 * [Invoking multiple detectors [optional]](#invoking-multiple-detectors-optional)
 * [CLI controls [optional]](#cli-controls-optional)
@@ -284,19 +284,19 @@ Here you can view info about:
 
 Please use the embedded mouse-hover info for more information on the fields.
 
-# Viewing BGP updates
+# Viewing BGP Updates
 All BGP updates captured by the monitoring system in real-time can be seen here:
 ```
 https://<ARTEMIS_HOST>/main/bgpupdates/
 ```
 The following fields are supported:
-* Prefix (IPv4/IPv6)
-* Origin AS
-* AS Path (only for BGP announcements)
-* Peer AS (from where the information was learned)
-* Service, in the format <data_source>--><collector_name>
+* Prefix (IPv4/IPv6) (The IPv4/IPv6 prefix related to the BGP update or hijack)
+* Origin AS (The AS that originated the BGP update)
+* AS Path (The AS-level path of the update. Only for BGP announcements)
+* Peer AS (The monitor AS that peers with the route collector service reporting the BGP update)
+* Service, in the format <data_source>--><collector_name> (The route collector service that is connected to the monitor AS that observed the BGP update)
 * Type (A|W - Announcement|Withdrawal)
-* Timestamp (displayed in local time zone)
+* Timestamp (The time when the BGP update was generated, as set by the BGP monitor or route collector)
 * Hijack (if present, redirects to a corresponding Hijack entry)
 * Status (blue if the detector has seen the update and the update is handled, grey if examination is pending)
 * Additional information: Communities ([...:...,...])
@@ -310,7 +310,7 @@ Please use the embedded mouse-hover info for more information on the fields.
 You can further download (filtered) bgp update tables in json format, as well as display all distinct
 values for the filterable fields.
 
-# Viewing BGP hijacks
+# Viewing BGP Hijacks
 All BGP hijacks detected by the detection system in real-time can be seen here:
 ```
 https://<ARTEMIS_HOST>/main/hijacks/
