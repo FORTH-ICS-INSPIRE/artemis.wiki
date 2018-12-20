@@ -1,4 +1,4 @@
-Welcome to the ARTEMIS wiki! **DISCLAIMER: UNDER CONSTRUCTION!**
+Welcome to the ARTEMIS wiki!
 
 Here you will find useful instructions on how to run ARTEMIS and more.
 
