@@ -127,6 +127,18 @@ docker-compose -f docker.compose.yaml -f docker_compose.<extra_service>.yaml up 
 ```
 runs in detached mode (-d, to run it as a daemon; recommended mode).
 
+Extra services that you can use with ARTEMIS are:
+* exabgp: local exaBGP monitor
+* migrate: for migration of already existing DBs in production deployments
+* grafana: visual interfaces
+
+*Note that while the bleeding-edge backend and frontend code is available in the repository, docker-compose is configured to pull the latest **stable** released images that are built remotely on [docker cloud](https://cloud.docker.com/). Optionally, you can run ARTEMIS with your own local code copy by uncommenting the following lines in docker-compose.yaml:*
+```
+# - ./backend/:/root/
+# - ./frontend/:/root/
+```
+*and then running as described above.*
+
 # Configuring logging and accessing ARTEMIS logs
 Logging can be configured by editing the following files:
 ```
