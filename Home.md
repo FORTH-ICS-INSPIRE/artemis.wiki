@@ -2,8 +2,9 @@ Welcome to the ARTEMIS wiki!
 
 Here you will find useful instructions on how to run ARTEMIS and more.
 
-**NOTE**: While we are doing our best to keep the wiki information in sync with ARTEMIS releases,
-we may miss something. Please feel free to contribute with up-to-date/complete information!
+**DISCLAIMER: While we are doing our best to keep the wiki information in sync with ARTEMIS releases,
+we may occasionally miss something or show deprecated information.
+Please feel free to contribute with up-to-date/complete information!**
 
 Table of Contents
 * [The basic logic of ARTEMIS](#the-basic-logic-of-artemis)
