@@ -2,7 +2,7 @@ Welcome to the ARTEMIS wiki!
 
 Here you will find useful instructions on how to run ARTEMIS and more.
 
-**NOTE**: While we are doing our best to keep the wiki information in perfect sync with ARTEMIS releases,
+**NOTE**: While we are doing our best to keep the wiki information in sync with ARTEMIS releases,
 we may miss something. Please feel free to contribute with up-to-date/complete information!
 
 Table of Contents
@@ -13,14 +13,14 @@ Table of Contents
 * [Configuring logging and accessing ARTEMIS logs](#configuring-logging-and-accessing-artemis-logs)
 * [Using the web application](#using-the-web-application)
 * [Registering users](#registering-users)
-* [Managing users (ADMIN-only)](#managing-users-admin-only)
+* [Managing users](#managing-users)
 * [User account actions (ADMIN-VIEWER)](#user-account-actions-admin-viewer)
-* [Configuring and controlling ARTEMIS through the web application (ADMIN-only)](#configuring-and-controlling-artemis-through-the-web-application-admin-only)
+* [Configuring and controlling ARTEMIS through the web application](#configuring-and-controlling-artemis-through-the-web-application)
 * [Viewing ARTEMIS Configurations](#viewing-artemis-configurations)
 * [Viewing ARTEMIS state](#viewing-artemis-state)
 * [Viewing BGP Updates](#viewing-bgp-updates)
 * [Viewing BGP Hijacks](#viewing-bgp-hijacks)
-* [Actions on BGP hijacks (ADMIN-only)](#actions-on-bgp-hijacks-admin-only)
+* [Actions on BGP hijacks](#actions-on-bgp-hijacks)
 * [Invoking multiple detectors [optional]](#invoking-multiple-detectors-optional)
 * [CLI controls [optional]](#cli-controls-optional)
 * [Receiving BGP feed from local router/route reflector/BGP monitor via exaBGP](#receiving-bgp-feed-from-local-routerroute-reflectorbgp-monitor-via-exabgp)
@@ -192,7 +192,7 @@ https://<ARTEMIS_HOST>/create_account
 Here you can input your credentials and request a new account. The new account has to be approved
 by an ADMIN user. The default role for new users is VIEWER.
 
-# Managing users (ADMIN-only)
+# Managing users
 ```
 https://<ARTEMIS_HOST>/admin/user_management
 ```
@@ -211,7 +211,7 @@ Currently the current account-specific actions are supported:
 https://<ARTEMIS_HOST>/actions/password_change
 ```
 
-# Configuring and Controlling ARTEMIS through the web application (ADMIN-only)
+# Configuring and Controlling ARTEMIS through the web application
 ```
 https://<ARTEMIS_HOST>/admin/system
 ```
@@ -354,7 +354,7 @@ Please use the embedded mouse-hover info for more information on the fields.
 You can further download (filtered) hijack tables in json format, as well as display all distinct
 values for the filterable fields.
 
-# Actions on BGP hijacks (ADMIN-only)
+# Actions on BGP hijacks
 The ADMIN user can use the following buttons:
 * Resolve: The hijack has finished (by successful mitigation or other actions). It marks the Time Ended
 field and sets an ongoing or under mitigation hijack to resolved state.
