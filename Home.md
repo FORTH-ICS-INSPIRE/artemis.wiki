@@ -21,8 +21,8 @@ Here you will find useful instructions on how to run ARTEMIS and more.
 * [CLI controls [optional]](#cli-controls-optional)
 * [Receiving BGP feed from local router/route reflector/BGP monitor via exaBGP](#receiving-bgp-feed-from-local-routerroute-reflectorbgp-monitor-via-exabgp)
 * [Configuring backups](#configuring-backups)
-* [Migrating an existing DB to a new version](#migrating-an-existing-db-to-a-new-version)
 * [Stopping and exiting ARTEMIS](#stopping-and-exiting-artemis)
+* [Migrating an existing DB to a new version](#migrating-an-existing-db-to-a-new-version)
 
 # The basic logic of ARTEMIS
 The philosophy behind the ARTEMIS architecture is the use of a message bus (MBUS) in its core,
@@ -443,13 +443,18 @@ monitors:
 exaBGP monitor and the local router(s).**
 
 # Configuring backups
-After booting ARTEMIS, please execute the following commands on the postgres container:
+After booting ARTEMIS, please execute the following commands:
 ```
 docker-compose exec postgres bash
 crond
 exit
 ```
 The DB will then be regularly backed up (daily) in folder postgres-data-backup.
+
+Restoring a backed up DB:
+```
+TBD
+```
 
 # Stopping and exiting ARTEMIS
 
