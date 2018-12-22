@@ -2,6 +2,10 @@ Welcome to the ARTEMIS wiki!
 
 Here you will find useful instructions on how to run ARTEMIS and more.
 
+**NOTE**: While we are doing our best to keep the wiki information in perfect sync with ARTEMIS releases,
+we may miss something. Please feel free to contribute with up-to-date/complete information!
+
+Table of Contents
 * [The basic logic of ARTEMIS](#the-basic-logic-of-artemis)
 * [Configuring ARTEMIS](#configuring-artemis)  
   * [Configuring the web application](#configuring-the-web-application)
@@ -378,14 +382,16 @@ numprocs=4
 ```
 For more information on the Supervisor configuration please visit [Supervisor documentation](http://supervisord.org/).
 
+**NOTE**: We are currently investigating scaling of other micro-services besides detection. For now please use scaling only on detectors.
+
 # CLI controls [optional]
-You can also control ARTEMIS (if required) via a CLI, by executing the following command(s):
+You can also control ARTEMIS micro-services (if required) via CLI, by executing the following command(s):
 ```
 docker-compose exec backend bash
-supervisorctl
+supervisorctl <action> <micro-service>
 ```
 Note that micro-service = configuration|clock|database|monitor|detection|observer|listener|mitigation,
-and action=start|stop|status.
+and action=start|stop|restart|status.
 
 Also note that the web application (frontend) and the backend operate in their own separate containers; 
 to e.g., restart them separately, please run the following command:
