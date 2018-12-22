@@ -22,7 +22,7 @@ Here you will find useful instructions on how to run ARTEMIS and more.
 * [Receiving BGP feed from local router/route reflector/BGP monitor via exaBGP](#receiving-bgp-feed-from-local-routerroute-reflectorbgp-monitor-via-exabgp)
 * [Configuring backups](#configuring-backups)
 * [Migrating an existing DB to a new version](#migrating-an-existing-db-to-a-new-version)
-* [Exiting ARTEMIS](#exiting-artemis)
+* [Stopping and exiting ARTEMIS](#stopping-and-exiting-artemis)
 
 # The basic logic of ARTEMIS
 The philosophy behind the ARTEMIS architecture is the use of a message bus (MBUS) in its core,
@@ -465,13 +465,19 @@ docker-compose -f docker-compose.yaml -f docker-compose.<extra_service>.yaml up 
 ```
 If everything went correctly, you will see that the migration process was successful.
 
-# Exiting ARTEMIS
+# Stopping and exiting ARTEMIS
 
 Note that to gracefully terminate ARTEMIS and all its services you can use the following command:
 ```
 docker-compose -f docker-compose.yaml -f docker-compose.<extra_service>.yaml stop
 ```
-If you want to remove the containers as well:
+If you want to remove the containers as well: (**warning**: whatever file/directory is not properly mapped to a persistent local file/directory will be erased after container tear-down):
 ```
 docker-compose -f docker-compose.yaml -f docker-compose.<extra_service>.yaml down
 ```
+In case you do not use any extra services during composition, you can simply use:
+```
+docker-compose stop
+docker-compose down
+```
+respectively.
