@@ -412,8 +412,8 @@ group r1 {
 
     neighbor <NEIGHBOR_IP> { # the IP of your BGP router/etc.
         local-address <LOCAL_LAN_IP>; # the local LAN IP of your ARTEMIS host
-        local-as <LOCAL_ASN>; # the local (private) ASN that you will use for peering
-        peer-as <PEER_ASN>; # your ASN from which the exaBGP monitor will received the feed
+        local-as <LOCAL_ASN>; # the local (private) exaBGP monitor ASN that you will use for peering
+        peer-as <PEER_ASN>; # your ASN from which the exaBGP monitor will receive the feed
     }
 }
 ```
