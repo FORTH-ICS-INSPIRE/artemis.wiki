@@ -30,11 +30,14 @@ Table of Contents
 * [Migrating an existing DB to a new version](#migrating-an-existing-db-to-a-new-version)
 
 # The basic logic of ARTEMIS
-The philosophy behind the ARTEMIS architecture is the use of a message bus (MBUS) in its core,
-used for routing messages (RPC, pub/sub, etc.) between different processes/services
-and containers, using the [kombu framework](https://github.com/celery/kombu) to interface
-between rabbitmq and the message senders/receivers (e.g., consumers). The controller/supervisor
-service is responsible for checking the status of the other backend services.
+ARTEMIS receives BGP update feeds from public or private monitors in real-time (streaming feed),
+cross-checks their information against a local configuration file and makes a reliable inference about
+a potential hijack event within seconds, enabling immediate mitigation.
+
+The basic philosophy behind the extensible ARTEMIS software architecture is the use of a message bus (MBUS),
+used for routing messages (RPC, pub/sub, etc.) between different micro-services
+within and across containers, interfacing with the MBUS between message producers and consumers.
+
 In a nutshell, we have the following micro-services:
 * Configuration
 * Monitoring
@@ -43,10 +46,10 @@ In a nutshell, we have the following micro-services:
 * DB access/management
 * Clock
 * Observer
-* Listener
+* Listener/Supervisor
 * User interface
 
-The operator (i.e., the “user”) interfaces with the system by filling in a configuration file
+The operator (i.e., the "user") interfaces with the system by filling in a configuration file
 and by interacting with the web application (UI) to control the various micro-services and
 see useful information related to monitoring entries and detected hijacks (including their
 current status). Configuration is imported in all micro-services since it is used for monitor
@@ -55,10 +58,11 @@ the monitoring micro-service (which can stem from multiple BGP monitoring source
 including local monitors) is validated and transmitted to the detection and db access micro-services.
 The detection micro-service reasons about whether what it sees is a hijack or not; if it is, it
 generates a hijack entry which is in turn stored in the DB, together with the corresponding
-monitoring entries. Finally, using a web application, the operator can instruct the mitigation
-micro-service to mitigate a hijack or mark it as resolved/ignored. All information is persistently
-stored in the DB, which is accessed by the web application (user interface).
-Clock, listener and observer micro-services are auxiliary, and take care of periodic clock signaling, supervisor events and configuration change notifications, respectively. For brevity we do not elaborate more on further auxiliary micro-services.
+monitoring entries. Finally, using the web application, the operator can instruct the mitigation
+micro-service to mitigate a hijack or mark it as resolved/ignored. 
+All information (configuration, updates, hijacks and micro-service state) is persistently
+stored in the DB, which is accessed by the web application.
+Clock, listener/supervisor and observer micro-services are auxiliary, and take care of periodic clock signaling, micro-service status change events and configuration change notifications, respectively. For brevity we do not elaborate more on further auxiliary micro-services. In case you are interested in more details please check the source code under backend/core or contact the ARTEMIS team.
 
 # Configuring ARTEMIS
 A comprehensive list of environment variables and their exact use can be found at [[Environment variables]],
