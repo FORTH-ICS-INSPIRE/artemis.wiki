@@ -451,10 +451,7 @@ exit
 ```
 The DB will then be regularly backed up (daily) in folder postgres-data-backup.
 
-Restoring a backed up DB:
-```
-TBD
-```
+Restoring a backed up DB: Please check [[Restoring DB from backup]].
 
 # Stopping and exiting ARTEMIS
 
