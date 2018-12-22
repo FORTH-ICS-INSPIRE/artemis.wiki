@@ -1,4 +1,4 @@
-**WARNING*: We have tested the following progress in an older DB version. In case you encounter any issues please contact the ARTEMIS team. Feel free to edit this page accordingly.
+**WARNING**: We have tested the following progress in an older DB version. In case you encounter any issues please contact the ARTEMIS team. Feel free to edit this page accordingly.
 ```
 # stop/exit ARTEMIS
 # ...
