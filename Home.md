@@ -451,20 +451,6 @@ exit
 ```
 The DB will then be regularly backed up (daily) in folder postgres-data-backup.
 
-# Migrating an existing DB to a new version
-While developing ARTEMIS, we may change also the DB schema. 
-To migrate to a new DB state, please
-execute the following commands:
-```
-docker-compose -f docker-compose.yaml -f docker-compose.<extra_service>.yaml down
-git pull origin master
-docker-compose -f docker-compose.migrate.yaml up
-# wait until successful migration completes
-Ctrl+C
-docker-compose -f docker-compose.yaml -f docker-compose.<extra_service>.yaml up -d
-```
-If everything went correctly, you will see that the migration process was successful.
-
 # Stopping and exiting ARTEMIS
 
 Note that to gracefully terminate ARTEMIS and all its services you can use the following command:
@@ -481,3 +467,29 @@ docker-compose stop
 docker-compose down
 ```
 respectively.
+
+# Migrating an existing DB to a new version
+While developing ARTEMIS, we may also need to change the DB schema.
+In general, we aim to always remain backwards compatible; however
+you will probably be not able to run new code on an old schema.
+For this reason, we have developed a custom migration process that takes
+care of such migrations. 
+To migrate to a new DB state that is in sync with the current code, simply execute the following commands:
+```
+# make sure that there is a fresh backup of your DB in postgres-data-backup
+ls -lt postgres-data-backup
+# stop/exit ARTEMIS
+# ...
+# pull the latest release
+# ...
+# initiate migration check
+docker-compose -f docker-compose.migrate.yaml up
+# wait until successful migration completes
+# ...
+# exit
+Ctrl+C
+# start ARTEMIS
+# ...
+```
+If everything rolled down correctly, you will see that the migration process was successful.
+If something fails, please contact the ARTEMIS team.
