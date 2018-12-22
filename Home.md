@@ -395,12 +395,10 @@ docker-compose restart backend
 ```
 
 # Receiving BGP feed from local router/route reflector/BGP monitor via exaBGP
-First, comment out all exabgp-related lines in the docker-compose.yaml file.
-
-Then, edit the backend/configs/exabgp.conf file as follows:
+Edit the backend/configs/exabgp.conf file as follows:
 ```
 group r1 {
-    router-id <PUBLIC_IP>;
+    router-id <PUBLIC_IP>; # the public IP of your ARTEMIS host
 
     process message-logger {
         encoder json;
@@ -412,20 +410,22 @@ group r1 {
         run /usr/lib/python2.7.14/bin/python /home/server.py;
     }
 
-    neighbor <NEIGHBOR_IP> {
-        local-address <LOCAL_LAN_IP>;
-        local-as <LOCAL_ASN>;
-        peer-as <PEER_ASN>;
+    neighbor <NEIGHBOR_IP> { # the IP of your BGP router/etc.
+        local-address <LOCAL_LAN_IP>; # the local LAN IP of your ARTEMIS host
+        local-as <LOCAL_ASN>; # the local (private) ASN that you will use for peering
+        peer-as <PEER_ASN>; # your ASN from which the exaBGP monitor will received the feed
     }
 }
 ```
-
-Start ARTEMIS with ExaBGP:
+Stop the current ARTEMIS instance:
 ```
-docker-compose -f docker-compose.yaml -f docker-compose.<extra_service>.yaml -f docker-compose.exabgp.yaml up -d
+docker-compose stop
 ```
-
-Login and configure the monitor using the web application form in
+Start ARTEMIS with ExaBGP enabled:
+```
+docker-compose -f docker-compose.yaml -f docker-compose.exabgp.yaml up -d
+```
+Login to the UI and configure the monitor using the web application form in
 ```
 https://<ARTEMIS_HOST>/admin/system
 ```
@@ -436,11 +436,12 @@ monitors:
   ...
   exabgp:
     - ip: exabgp # this will automatically be resolved to the exabgp container's IP
-      port: 5000
+      port: 5000 # default port
 ...
 ```
 **NOTE: We strongly recommend the use of eBGP instead of iBGP sessions between the
-exaBGP monitor and the local router(s).**
+exaBGP monitor and the local router(s), in order to have information that can be better
+used by the detection system.**
 
 # Configuring backups
 After booting ARTEMIS, please execute the following commands:
