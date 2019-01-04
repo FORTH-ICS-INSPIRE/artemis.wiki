@@ -460,8 +460,9 @@ ARTEMIS can optionally replay historical records downloaded via tools like BGPSt
 The following steps need to be done for ARTEMIS to replay these records in a streaming fashion:
 * Collect the files with the BGP updates in a csv directory. Each file should have the following bgpstream-compatible format:
   ```
-  TBD
+  <prefix>|<origin_asn>|<peer_asn>|<blank_separated_as_path>|<project>|<collector>|<update_type_A_or_W>|<bgpstream_community_json_dump>|<timestamp>
   ```
+  For convenience, we plan to publish a bgpstream-to-csv parser/converter soon. For now you can use custom parsers to comply to the needed format.
 * Stop ARTEMIS
 * In docker-compose, in the backend container mappings, map the directory containing the csv files to a proper backend location, e.g.,:
   ```
