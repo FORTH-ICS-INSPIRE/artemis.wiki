@@ -472,10 +472,7 @@ The following steps need to be done for ARTEMIS to replay these records in a str
     ...
   ]
   ```
-
-  *For convenience, we plan to publish a bgpstream-to-csv parser/converter soon. For now you can use custom parsers to comply to the needed format.* 
-
-Note the following pseudocode for mapping bgpstream elements to csv rows:
+  *For convenience, we plan to publish a bgpstream-to-csv parser/converter soon. For now you can use custom parsers to comply to the needed format. Check out the following auxiliary pseudocode for mapping bgpstream elements to csv rows.*
   ```
   if elem.type == "A":
       elem_csv_list = [
