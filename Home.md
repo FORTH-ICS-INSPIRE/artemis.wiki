@@ -502,8 +502,8 @@ The following steps need to be done for ARTEMIS to replay these records in a str
    ```
 * Start ARTEMIS normally
 * Edit ARTEMIS configuration to use the extra monitor:
-monitors:
   ```
+  monitors:
   ... # other monitors (optional)
   bgpstreamhist: /tmp/csv_dir
   ```
