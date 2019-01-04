@@ -25,6 +25,7 @@ Table of Contents
 * [Invoking multiple detectors [optional]](#invoking-multiple-detectors-optional)
 * [CLI controls [optional]](#cli-controls-optional)
 * [Receiving BGP feed from local router/route reflector/BGP monitor via exaBGP](#receiving-bgp-feed-from-local-routerroute-reflectorbgp-monitor-via-exabgp)
+* [Replaying history](#replaying-history)
 * [Configuring backups](#configuring-backups)
 * [Stopping and exiting ARTEMIS](#stopping-and-exiting-artemis)
 * [Migrating an existing DB to a new version](#migrating-an-existing-db-to-a-new-version)
@@ -453,6 +454,27 @@ monitors:
 **NOTE: We strongly recommend the use of eBGP instead of iBGP sessions between the
 exaBGP monitor and the local router(s), in order to have information that can be better
 used by the detection system.**
+
+# Replaying history
+ARTEMIS can optionally replay historical records downloaded via tools like BGPStream.
+The following steps need to be done for ARTEMIS to replay these records in a streaming fashion:
+* Collect the files with the BGP updates in a csv directory. Each file should have the following bgpstream-compatible format:
+  ```
+  TBD
+  ```
+* Stop ARTEMIS
+* In docker-compose, in the backend container mappings, map the directory containing the csv files to a proper backend location, e.g.,:
+  ```
+  volumes:
+      ... # other mappings
+      - ./csv_dir/:/tmp/csv_dir/
+      ... # other mappings
+   ```
+* Edit ARTEMIS configuration to use the extra monitor:
+monitors:
+  ... # other monitors (optional)
+  bgpstreamhist: /tmp/csv_dir
+* Start ARTEMIS normally and activate monitoring
 
 # Configuring backups
 After booting ARTEMIS, please execute the following commands:
