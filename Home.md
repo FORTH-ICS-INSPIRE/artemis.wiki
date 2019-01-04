@@ -470,13 +470,14 @@ The following steps need to be done for ARTEMIS to replay these records in a str
       - ./csv_dir/:/tmp/csv_dir/
       ... # other mappings
    ```
+* Start ARTEMIS normally
 * Edit ARTEMIS configuration to use the extra monitor:
 monitors:
   ```
   ... # other monitors (optional)
   bgpstreamhist: /tmp/csv_dir
   ```
-* Start ARTEMIS normally and activate monitoring
+* Activate monitoring and other modules if required
 
 # Configuring backups
 After booting ARTEMIS, please execute the following commands:
