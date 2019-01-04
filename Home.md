@@ -472,8 +472,10 @@ The following steps need to be done for ARTEMIS to replay these records in a str
    ```
 * Edit ARTEMIS configuration to use the extra monitor:
 monitors:
+  ```
   ... # other monitors (optional)
   bgpstreamhist: /tmp/csv_dir
+  ```
 * Start ARTEMIS normally and activate monitoring
 
 # Configuring backups
