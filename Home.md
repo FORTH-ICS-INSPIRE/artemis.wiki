@@ -462,9 +462,20 @@ The following steps need to be done for ARTEMIS to replay these records in a str
   ```
   <prefix>|<origin_asn>|<peer_asn>|<blank_separated_as_path>|<project>|<collector>|<update_type_A_or_W>|<bgpstream_community_json_dump>|<timestamp>
   ```
-  Note that withdrawal ('W') updates do not need to have the origin asn and as path specified (these can be empty strings).
+  Note that withdrawal ('W') updates do not need to have the origin asn and as path specified (these can be empty strings), while 'A' updates require all fields. The format for community json dumps is as follows:
+  ```
+  [
+    {
+      'asn': <asn>,
+      'value': <value>
+    },
+    ...
+  ]
+  ```
 
-  For convenience, we plan to publish a bgpstream-to-csv parser/converter soon. For now you can use custom parsers to comply to the needed format. Note the following pseudocode for mapping bgpstream elements to csv rows:
+  *For convenience, we plan to publish a bgpstream-to-csv parser/converter soon. For now you can use custom parsers to comply to the needed format.* 
+
+Note the following pseudocode for mapping bgpstream elements to csv rows:
   ```
   if elem.type == "A":
       elem_csv_list = [
@@ -478,7 +489,7 @@ The following steps need to be done for ARTEMIS to replay these records in a str
           ujson.dumps(elem.fields['communities']),
           str(elem.time),
       ]
-  else:
+  elif elem.type == "W":
       elem_csv_list = [
           str(elem.fields['prefix']),
           "",
@@ -504,8 +515,8 @@ The following steps need to be done for ARTEMIS to replay these records in a str
 * Edit ARTEMIS configuration to use the extra monitor:
   ```
   monitors:
-  ... # other monitors (optional)
-  bgpstreamhist: /tmp/csv_dir
+    ... # other monitors (optional)
+    bgpstreamhist: /tmp/csv_dir
   ```
 * Activate monitoring and other modules if required
 
