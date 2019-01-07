@@ -554,8 +554,22 @@ git pull origin master
 ```
 This will pull the latest master code and will correctly
 set docker-compose.yaml versions.
-If the change requires a DB upgrade (will be noted in the release), please check the next
-section before doing:
+
+Note that if you want to work with the bleeding edge on master you need
+to comment out the lines:
+```
+image: inspiregroup/artemis-backend:release-${SYSTEM_VERSION}
+image: inspiregroup/artemis-frontend:release-${SYSTEM_VERSION}
+```
+in docker-compose.yaml, and replace them with:
+```
+image: inspiregroup/artemis-backend:latest
+image: inspiregroup/artemis-frontend:latest
+```
+The default SYSTEM_VERSION is set in .env.
+
+*WARNING: If the change requires a DB upgrade (will be noted in the release), please check the next
+section before doing:*
 ```
 docker-compose up -d
 ```
