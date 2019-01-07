@@ -28,6 +28,7 @@ Table of Contents
 * [Replaying history](#replaying-history)
 * [Configuring backups](#configuring-backups)
 * [Stopping and exiting ARTEMIS](#stopping-and-exiting-artemis)
+* [Upgrading ARTEMIS to a new version](#upgrading-artemis-to-a-new-version)
 * [Migrating an existing DB to a new version](#migrating-an-existing-db-to-a-new-version)
 
 # The basic logic of ARTEMIS
@@ -544,6 +545,20 @@ docker-compose stop
 docker-compose down
 ```
 respectively.
+
+# Upgrading ARTEMIS to a new version
+```
+docker-compose down
+# pull the latest release
+git pull origin master
+```
+This will pull the latest master code and will correctly
+set docker-compose.yaml versions.
+If the change requires a DB upgrade (will be noted in the release), please check the next
+section before doing:
+```
+docker-compose up -d
+```
 
 # Migrating an existing DB to a new version
 While developing ARTEMIS, we may also need to change the DB schema.
