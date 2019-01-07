@@ -602,4 +602,4 @@ If everything rolled down correctly, you will see that the migration process was
 If something fails, please contact the ARTEMIS team.
 
 # Screenshots
-Please check [[Screenshots]] (under construction)
+Please check [[UI-how-to-and-screenshots]] (under construction).
