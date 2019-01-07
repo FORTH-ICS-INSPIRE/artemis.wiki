@@ -30,6 +30,7 @@ Table of Contents
 * [Stopping and exiting ARTEMIS](#stopping-and-exiting-artemis)
 * [Upgrading ARTEMIS to a new version](#upgrading-artemis-to-a-new-version)
 * [Migrating an existing DB to a new version](#migrating-an-existing-db-to-a-new-version)
+* [Screenshots](#screenshots)
 
 # The basic logic of ARTEMIS
 ARTEMIS receives BGP update feeds from public or private monitors in real-time (streaming feed),
@@ -599,3 +600,6 @@ Ctrl+C
 ```
 If everything rolled down correctly, you will see that the migration process was successful.
 If something fails, please contact the ARTEMIS team.
+
+# Screenshots
+Please check [[Screenshots]] (under construction)
