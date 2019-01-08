@@ -110,8 +110,33 @@ the following files:
 cert.pem
 key.pem
 ```
-If you want to use e.g., "let's encrypt" certificates you can edit the nginx configuration file
-detailed below.
+If you want to use e.g., "let's encrypt" certificates you can do the followint steps:
+1. edit the file
+   ```
+   other/lets_encrypt.sh
+   ```
+  according to your setup, and then run it with sudo
+2. edit the nginx section of the file
+   ```
+   docker-compose.yaml
+   ```
+   to include the following volume mappings instead of the default certs one (comment that one out):
+   ```
+   - /etc/letsencrypt/live/<domain>/fullchain.pem:/etc/nginx/certs/cert.pem
+   - /etc/letsencrypt/live/<domain>/privkey.pem:/etc/nginx/certs/key.pem
+   - /etc/letsencrypt/options-ssl-nginx.conf:/etc/nginx/options-ssl-nginx.conf
+   - /etc/letsencrypt/ssl-dhparams.pem:/etc/nginx/ssl-dhparams.pem
+   ```
+3.. edit the nginx configuration file
+   ```
+   frontend/webapp/configs/nginx.conf
+   ```
+   to include the following lines
+   ```
+   ssl_dhparam /etc/nginx/ssl-dhparams.pem;
+   include /etc/nginx/options-ssl-nginx.conf;
+   ```
+
 Also, if you require selective access to the UI from certain IP ranges, please adjust and comment out
 the nginx ACL-related lines in:
 ```
