@@ -127,7 +127,7 @@ If you want to use e.g., "let's encrypt" certificates you can do the followint s
    - /etc/letsencrypt/options-ssl-nginx.conf:/etc/nginx/options-ssl-nginx.conf
    - /etc/letsencrypt/ssl-dhparams.pem:/etc/nginx/ssl-dhparams.pem
    ```
-3.. edit the nginx configuration file
+3. edit the nginx configuration file
    ```
    frontend/webapp/configs/nginx.conf
    ```
