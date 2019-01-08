@@ -110,15 +110,15 @@ the following files:
 cert.pem
 key.pem
 ```
-If you want to use e.g., "let's encrypt" certificates you can do the followint steps:
+If you want to use e.g., "let's encrypt" certificates you can do the following steps:
 
-1. edit the file
+1. edit the file:
    ```
    other/lets_encrypt.sh
    ```
-  according to your setup, and then run it with sudo
+  according to your setup, and then run it with sudo (after making sure it is executable).
 
-2. edit the nginx section of the file
+2. edit the nginx section of the file:
    ```
    docker-compose.yaml
    ```
@@ -130,11 +130,11 @@ If you want to use e.g., "let's encrypt" certificates you can do the followint s
    - /etc/letsencrypt/ssl-dhparams.pem:/etc/nginx/ssl-dhparams.pem
    ```
 
-3. edit the nginx configuration file
+3. edit the nginx configuration file:
    ```
    frontend/webapp/configs/nginx.conf
    ```
-   to include the following lines
+   to include the following lines:
    ```
    ssl_dhparam /etc/nginx/ssl-dhparams.pem;
    include /etc/nginx/options-ssl-nginx.conf;
