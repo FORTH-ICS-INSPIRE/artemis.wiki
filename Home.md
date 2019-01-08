@@ -520,6 +520,9 @@ The following steps need to be done for ARTEMIS to replay these records in a str
 * Activate monitoring and other modules if required
 
 # Configuring backups
+Before booting ARTEMIS, make sure that the other/postgres-backup.sh script
+is configured with the proper DB_USER and DB_NAME (if not, please adjust accordingly).
+
 After booting ARTEMIS, please execute the following commands:
 ```
 docker-compose exec postgres bash
