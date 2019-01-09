@@ -163,7 +163,7 @@ docker-compose up -d
 ```
 or if you want additional services:
 ```
-docker-compose -f docker-compose.yaml -f docker_compose.<extra_service>.yaml up -d
+docker-compose -f docker-compose.yaml -f docker-compose.<extra_service>.yaml up -d
 ```
 runs in detached mode (-d, to run it as a daemon; recommended mode).
 
