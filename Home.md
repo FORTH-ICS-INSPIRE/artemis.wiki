@@ -413,7 +413,7 @@ The VIEWER use can see the status of a hijack but cannot activate any buttons.
 You can instruct the tool to run multiple instances of the detector micro-service in the supervisor's configuration. To do this you should modify the detection section in the configuration file that is located at `artemis/backend/supervisor.d/services.conf`. A simple example to initiate 4 detection instances:
 ```
 [program:detection]
-process_name=%(program_name)s_%(process_num)
+process_name=%(program_name)s_%(process_num)02d
 numprocs=4
 ```
 For more information on the Supervisor configuration please visit [Supervisor documentation](http://supervisord.org/).
