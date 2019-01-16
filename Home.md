@@ -638,10 +638,11 @@ Please check [[UI-how-to-and-screenshots]] (under construction).
 
 # Issues and Fixes
 * IPv4 DNS resolvers
-  ```
-  TBD
-  ```
-* browser support and compatibility
-  ```
-  TBD
-  ```
+
+For the RIPE RIS monitors to work, you need to have an IPv4 DNS resolver on the machine that runs the backend docker container.
+
+* Browser support and compatibility
+
+Some older version of browsers do not use session cookies by default on the Fetch API. This means that communication with GraphQL will not work and you will have parseJSON syntax error on the console of the browser. 
+
+To fix this, either update your browser or download the newest version of the tool.
