@@ -31,6 +31,7 @@ Table of Contents
 * [Upgrading ARTEMIS to a new version](#upgrading-artemis-to-a-new-version)
 * [Migrating an existing DB to a new version](#migrating-an-existing-db-to-a-new-version)
 * [Screenshots](#screenshots)
+* [Issues and Fixes](#issues-and-fixes)
 
 # The basic logic of ARTEMIS
 ARTEMIS receives BGP update feeds from public or private monitors in real-time (streaming feed),
@@ -634,3 +635,13 @@ If something fails, please contact the ARTEMIS team.
 
 # Screenshots
 Please check [[UI-how-to-and-screenshots]] (under construction).
+
+# Issues and Fixes
+* IPv4 DNS resolvers
+  ```
+  TBD
+  ```
+* browser support and compatibility
+  ```
+  TBD
+  ```
