@@ -636,6 +636,9 @@ If something fails, please contact the ARTEMIS team.
 # Screenshots
 Please check [[UI-how-to-and-screenshots]] (under construction).
 
+Tool UI overview:
+![](http://inspire.edu.gr/artemis/gifs/overview.gif)
+
 # Issues and Fixes
 * IPv4 DNS resolvers
 
