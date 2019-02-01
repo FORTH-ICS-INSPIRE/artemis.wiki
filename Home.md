@@ -30,6 +30,7 @@ Table of Contents
 * [Stopping and exiting ARTEMIS](#stopping-and-exiting-artemis)
 * [Upgrading ARTEMIS to a new version](#upgrading-artemis-to-a-new-version)
 * [Migrating an existing DB to a new version](#migrating-an-existing-db-to-a-new-version)
+* [Add a new ARTEMIS test](#add-a-new-artemis-test)
 * [Screenshots](#screenshots)
 * [Issues and Fixes](#issues-and-fixes)
 
@@ -632,6 +633,9 @@ Ctrl+C
 ```
 If everything rolled down correctly, you will see that the migration process was successful.
 If something fails, please contact the ARTEMIS team.
+
+# Add a new ARTEMIS test
+TBD
 
 # Screenshots
 Please check [[UI-how-to-and-screenshots]] (under construction).
