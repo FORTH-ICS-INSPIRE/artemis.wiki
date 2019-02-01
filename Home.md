@@ -160,7 +160,7 @@ These parameters and their explanation can be found at [[Additional frontend env
 # Starting ARTEMIS
 You can now start ARTEMIS as a multi-container application by running:
 ```
-docker-compose up -d
+docker-compose up -d --abort-on-container-exit
 ```
 or if you want additional services:
 ```
@@ -466,7 +466,7 @@ docker-compose stop
 ```
 Start ARTEMIS with ExaBGP enabled:
 ```
-docker-compose -f docker-compose.yaml -f docker-compose.exabgp.yaml up -d
+docker-compose -f docker-compose.yaml -f docker-compose.exabgp.yaml up -d --abort-on-container-exit
 ```
 Login to the UI and configure the monitor using the web application form in
 ```
@@ -604,7 +604,7 @@ The default SYSTEM_VERSION is set in .env.
 *WARNING: If the change requires a DB upgrade (will be noted in the release), please check the next
 section before doing:*
 ```
-docker-compose up -d
+docker-compose up -d --abort-on-container-exit
 ```
 
 # Migrating an existing DB to a new version
@@ -622,7 +622,7 @@ ls -lt postgres-data-backup
 # pull the latest release
 # ...
 # initiate migration check
-docker-compose -f docker-compose.migrate.yaml up
+docker-compose -f docker-compose.migrate.yaml up --abort-on-container-exit
 # wait until successful migration completes
 # ...
 # exit
