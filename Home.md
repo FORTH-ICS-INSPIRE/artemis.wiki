@@ -592,8 +592,8 @@ set docker-compose.yaml versions.
 Note that if you want to work with the bleeding edge on master you need
 to comment out the lines:
 ```
-image: inspiregroup/artemis-backend:release-${SYSTEM_VERSION}
-image: inspiregroup/artemis-frontend:release-${SYSTEM_VERSION}
+image: inspiregroup/artemis-backend:${SYSTEM_VERSION}
+image: inspiregroup/artemis-frontend:${SYSTEM_VERSION}
 ```
 in docker-compose.yaml, and replace them with:
 ```
@@ -612,30 +612,16 @@ docker-compose up -d
 While developing ARTEMIS, we may also need to change the DB schema.
 In general, we aim to always remain backwards compatible; however
 you will probably be not able to run new code on an old schema.
-For this reason, we have developed a custom migration process that takes
+For this reason, we have developed an automated migration process that takes
 care of such migrations. 
-To migrate to a new DB state that is in sync with the current code, simply execute the following commands:
-```
-# make sure that there is a fresh backup of your DB in postgres-data-backup
-ls -lt postgres-data-backup
-# stop/exit ARTEMIS
-# ...
-# pull the latest release
-# ...
-# initiate migration check
-docker-compose -f docker-compose.migrate.yaml up --abort-on-container-exit
-# wait until successful migration completes
-# ...
-# exit
-Ctrl+C
-# start ARTEMIS
-# ...
-```
-If everything rolled down correctly, you will see that the migration process was successful.
+To migrate to a new DB state that is in sync with the current code, simply execute the 
+ARTEMIS version upgrade workflow.
+If everything rolled down correctly, you will see that the migration process was successful
+and ARTEMIS will be able to start correctly with "up -d".
 If something fails, please contact the ARTEMIS team.
 
 # Adding new ARTEMIS tests
-TBD
+The following [file](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/backend/testing/messages.json) needs to be updated. Details to follow.
 
 # Screenshots
 Please check [[UI-how-to-and-screenshots]] (under construction).
