@@ -627,7 +627,7 @@ The following [file](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/ba
 Please check [[UI-how-to-and-screenshots]] (under construction).
 
 Tool UI overview:
-![](http://inspire.edu.gr/artemis/gifs/overview.gif)
+![ARTEMIS - Login Page](http://inspire.edu.gr/artemis/img/screenshots/login.png)
 
 # Issues and Fixes
 * IPv4 DNS resolvers
