@@ -1,26 +1,26 @@
 Tool UI overview:
 
 
-Login
+-Login
 ![ARTEMIS - Login Page](http://inspire.edu.gr/artemis/img/screenshots/login.png)
 
-Register
+-Register
 ![ARTEMIS - Register Page](http://inspire.edu.gr/artemis/img/screenshots/register.png)
 
-Overview
+-Overview
 ![ARTEMIS - Overview Page](http://inspire.edu.gr/artemis/img/screenshots/overview.png)
 
-BGP Updates
+-BGP Updates
 ![ARTEMIS - BGP Updates Page](http://inspire.edu.gr/artemis/img/screenshots/bgp_updates.png)
 
-Hijack
+-Hijack
 ![ARTEMIS - Hijacks Page](http://inspire.edu.gr/artemis/img/screenshots/hijacks.png)
 
-View specific hijack
+-View specific hijack
 ![ARTEMIS - View Hijack Page](http://inspire.edu.gr/artemis/img/screenshots/view_hijack.png)
 
-System
+-System
 ![ARTEMIS - System Page](http://inspire.edu.gr/artemis/img/screenshots/system.png)
 
-User management
+-User management
 ![ARTEMIS - User Management Page](http://inspire.edu.gr/artemis/img/screenshots/user_management.png)
