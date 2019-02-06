@@ -1,3 +1,7 @@
-User Interface Overview:
+Tool UI overview:
 
-![](http://inspire.edu.gr/artemis/gifs/overview.gif)
+![ARTEMIS - Login Page](http://inspire.edu.gr/artemis/img/screenshots/login.png)
+
+![ARTEMIS - Register Page](http://inspire.edu.gr/artemis/img/screenshots/register.png)
+
+![ARTEMIS - Overview Page](http://inspire.edu.gr/artemis/img/screenshots/overview.png)
