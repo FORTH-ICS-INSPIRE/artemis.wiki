@@ -624,10 +624,7 @@ If something fails, please contact the ARTEMIS team.
 The following [file](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/backend/testing/messages.json) needs to be updated. Details to follow.
 
 # Screenshots
-Please check [[UI-how-to-and-screenshots]] (under construction).
-
-Tool UI overview:
-![ARTEMIS - Login Page](http://inspire.edu.gr/artemis/img/screenshots/login.png)
+Please check [[UI-how-to-and-screenshots]].
 
 # Issues and Fixes
 * IPv4 DNS resolvers
