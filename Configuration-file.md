@@ -101,5 +101,18 @@ asns:
 ```
 
 ## 4. Rules
+RUles are the "heart" of the ARTEMIS configuration logic, since they constitute the "ground truth" against which ARTEMIS checks incoming BGP updates to detect hijacks. A rule is composed of the following subsections:
+* prefixes
+* 
 
 TBD
+```
+- prefixes:
+    - *my_prefix
+  origin_asns:
+    - *my_asn
+  neighbors:
+    - *my_neighbor
+  mitigation:
+manual
+```
