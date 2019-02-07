@@ -27,8 +27,52 @@ prefixes:
 ```
 
 ## 2. Monitors
-
-TBD
+This sections contains all monitors that will be used to provides feeds of BGP updates to the monitoring and detection components of ARTEMIS. Currently the following feeds are supported:
+* [RIPE RIS](http://stream-dev.ris.ripe.net/demo2)
+  ```
+  riperis: ['']
+  ```
+  means: "select or available RIPE RIS RRCs" (you can specify specific RRCs within the list if you like, as follows:
+  ```
+  riperis: [rrc19,rrc21]
+  ```
+* [BGPStream](https://bgpstream.caida.org/) (live) offering access to RIPE RIS and RouteViews [RRCs](https://bgpstream.caida.org/data) 
+  ```
+  bgpstreamlive:
+      - routeviews
+      - ris
+  ```
+  means: "select all available RRCs from RouteViews and RIPE RIS projects". You can specify one of the two or both projects.  
+* [BetaBMP](https://bgpstream.caida.org/v2-beta#bmp)
+  ```
+  betabmp: betabmp
+  ```
+   means: "select all current RRCs gathering BetaBMP feed"
+* [ExaBGP](https://github.com/Exa-Networks/exabgp)
+  ```
+  TBD
+  ```
+* Historical BGPStream records 
+  ```
+  bgpstreamhist: <csv_dir_with_formatted_BGP_updates>
+  ```
+  means: "replay all recorded BGP updates found in all .csv files in this directory". W.r.t. the format of the updates   
+  in the files, please consult this [wiki section](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki#replaying-history).
+Full example:
+```
+monitors:
+    riperis: ['']
+    bgpstreamlive:
+        - routeviews
+        - ris
+    betabmp: betabmp
+    exabgp:
+        - ip: ip_to_exabgp_1
+          port: port_1
+        - ip: ip_to_exabgp_2
+          port: port_2
+    bgpstreamhist: <csv_dir_with_formatted_BGP_updates>
+```
 
 ## 3. ASNs
 
