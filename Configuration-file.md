@@ -27,8 +27,8 @@ prefixes:
 
 ## Monitors
 This sections contains all monitors that will be used to provide feeds of BGP updates to the monitoring and detection components of ARTEMIS. Currently the following feeds are supported:
-* [RIPE RIS](http://stream-dev.ris.ripe.net/demo2)
-  The line:
+* [RIPE RIS](http://stream-dev.ris.ripe.net/demo2).
+  The following line:
   ```
   riperis: ['']
   ```
@@ -36,22 +36,22 @@ This sections contains all monitors that will be used to provide feeds of BGP up
   ```
   riperis: [rrc19,rrc21]
   ```
-* [BGPStream](https://bgpstream.caida.org/) (live) offering access to [RIPE RIS and RouteViews RRCs](https://bgpstream.caida.org/data) 
-  The line:
+* [BGPStream](https://bgpstream.caida.org/) (live) offering access to [RIPE RIS and RouteViews RRCs](https://bgpstream.caida.org/data).
+  The following line:
   ```
   bgpstreamlive:
       - routeviews
       - ris
   ```
   means: "select all available RRCs from RouteViews and RIPE RIS projects". You can specify one of the two or both projects.  
-* [BetaBMP](https://bgpstream.caida.org/v2-beta#bmp)
-  The line:
+* [BetaBMP](https://bgpstream.caida.org/v2-beta#bmp).
+  The following line:
   ```
   betabmp: betabmp
   ```
   means: "select all current RRCs gathering BetaBMP feed".
-* [ExaBGP](https://github.com/Exa-Networks/exabgp)
-  The line:
+* [ExaBGP](https://github.com/Exa-Networks/exabgp).
+  The following line:
   ```
   exabgp:
       - ip: ip_to_exabgp_1
@@ -61,7 +61,7 @@ This sections contains all monitors that will be used to provide feeds of BGP up
         port: port_N
   ```
   means: "receive feed from the N exaBGP monitors configured on these IPs and ports" (default IP="exabgp", default port=5000). To configure exaBGP sessions with your local routers please consult this [wiki section](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki#receiving-bgp-feed-from-local-routerroute-reflectorbgp-monitor-via-exabgp).
-* Historical BGPStream records 
+* Historical BGPStream records. The following line:
   ```
   bgpstreamhist: <csv_dir_with_formatted_BGP_updates>
   ```
