@@ -255,7 +255,8 @@ https://<ARTEMIS_HOST>/actions/password_change
 https://<ARTEMIS_HOST>/admin/system
 ```
 Here the ADMIN may switch the Monitor, Detection and Mitigation micro-services of ARTEMIS on and off,
-as well as edit the configuration. The configuration file has the following (yaml) format:
+as well as edit the configuration. The configuration file has the following (yaml) format (please check 
+[this page](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki) for details on the different sections):
 ```
 #
 # ARTEMIS Configuration File
