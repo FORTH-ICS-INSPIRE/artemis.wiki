@@ -154,20 +154,24 @@ Full example:
 ### Rule (and hijack) examples
 
 #### Fake origin (+ exact-prefix)
-Rule:
-```
-- prefixes:
-    - P
-  origin_asns:
-    - A
-  neighbors:
-    - B
-  mitigation: manual
-```
-Sample BGP update triggering the hijack:
-```
-[...,C,P]
-```
+* Rule:
+  ```
+  - prefixes:
+      - P
+    origin_asns:
+      - A
+    neighbors:
+      - B
+    mitigation: manual
+  ```
+* Sample BGP update triggering the hijack:
+  ```
+  [...,C,P]
+  ```
+* Sample legal BGP update:
+  ```
+  [...,B,A,P]
+  ```
 
 #### Legal origin, fake first hop neighbor (+exact-prefix)
 * Rule:
@@ -187,6 +191,7 @@ Sample BGP update triggering the hijack:
   ```
   [...,B,A,P]
   ```
+
 #### Sub-prefix
 * Rule:
   ```
@@ -205,6 +210,7 @@ Sample BGP update triggering the hijack:
   ```
   [...,B,A,P]
   ```
+
 #### Squatting
 * Rule:
   ```
@@ -219,6 +225,7 @@ Sample BGP update triggering the hijack:
   ```
   None
   ```
+
 #### Legal wildcarded origin (with sub-prefix hijack)
 * Rule:
   ```
@@ -235,7 +242,7 @@ Sample BGP update triggering the hijack:
   [...,P]
   ```
 
-### Caveats
+### Caveats and Tips
 **Note**: if there are different combinations of origin(s)-neighbor(s) for a prefix (or prefixes), please consider breaking into multiple rules to avoid an erroneous cross-product check. For example, assume that you advertise prefix P from origin A with neighbor B, and from origin C with neighbor D. If you configure:
 ```
 - prefixes:
