@@ -132,7 +132,12 @@ RUles are the "heart" of the ARTEMIS configuration logic, since they constitute 
     - *neighbor_asn_list
   ```
   Note that if you want neighbor checks to be wildcarded, you can simply omit this section; however, you will not receive hijack alerts involving fake first hops since in this case, all first hops are considered legal.
-* **mitigation**: TBD
+* **mitigation**: the action that you want to do when you press "Mitigate" in a hijack view page. By default it is set to "manual" (even if you omit this section), which resorts to essentially nothing (ARTEMIS as a passive monitoring and detection tool). However, you can also set here the location of a script that runs the code you need, with the following requirements:
+  1. It should be the location of an executable
+  2. The executable should support a '-i' input option (mandatory), that takes as input a json representation of a hijack event. This contains:
+     ```
+     ```
+
 
 Full example:
 ```
@@ -157,7 +162,6 @@ Full example:
   ...
 ```
 then the combinations A-D and C-B are also considered legal, even if they do not exist in reality! The correct way to configure ARTEMIS in that case would be using 2 rules:
-```
 ```
 - prefixes:
       - P
