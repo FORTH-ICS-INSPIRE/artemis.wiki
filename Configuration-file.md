@@ -6,7 +6,7 @@ backend/configs
 but we highly advise you to copy the default file to a new location of your choice and update the volume mapping in
 [docker-compose.yaml](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/docker-compose.yaml#L28).
 
-The file is composed of 4 sections (Prefixes, Monitors, ASNs, and Rules) described in detail in the following.
+The file is composed of 4 sections (Prefixes, Monitors, ASNs, and Rules) described next in detail.
 
 ## Prefixes
 This section contains all declared ARTEMIS prefixes. Note that even if a prefix is declared here, it does not mean
@@ -26,7 +26,7 @@ prefixes:
 ```
 
 ## Monitors
-This sections contains all monitors that will be used to provides feeds of BGP updates to the monitoring and detection components of ARTEMIS. Currently the following feeds are supported:
+This sections contains all monitors that will be used to provide feeds of BGP updates to the monitoring and detection components of ARTEMIS. Currently the following feeds are supported:
 * [RIPE RIS](http://stream-dev.ris.ripe.net/demo2)
   ```
   riperis: ['']
