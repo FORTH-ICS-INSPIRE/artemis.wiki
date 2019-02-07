@@ -57,7 +57,7 @@ This sections contains all monitors that will be used to provides feeds of BGP u
       - ip: ip_to_exabgp_N
         port: port_N
   ```
-  means: "receive feed from the N exaBGP monitors configured on these IPs and ports" (default IP="exabgp", default port=5000). To configure exaBGP sessions with your local routers please consult this [wiki section](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki#receiving-bgp-feed-from-local-routerroute-reflectorbgp-monitor-via-exabgp)
+  means: "receive feed from the N exaBGP monitors configured on these IPs and ports" (default IP="exabgp", default port=5000). To configure exaBGP sessions with your local routers please consult this [wiki section](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki#receiving-bgp-feed-from-local-routerroute-reflectorbgp-monitor-via-exabgp).
 * Historical BGPStream records 
   ```
   bgpstreamhist: <csv_dir_with_formatted_BGP_updates>
@@ -102,8 +102,29 @@ asns:
 
 ## 4. Rules
 RUles are the "heart" of the ARTEMIS configuration logic, since they constitute the "ground truth" against which ARTEMIS checks incoming BGP updates to detect hijacks. A rule is composed of the following subsections:
-* prefixes
-* 
+* **prefixes**: the list of prefixes involved in this rule (can be lists themselves). Example:
+  ```
+  prefixes:
+      - *my_prefix_1
+      - ...
+      - *my_prefix_N
+      - *my_prefix_list
+   ```
+* **origin_asns**: the list of origin ASNs of the networks that are allowed to advertise the aforementioned prefixes (can be lists themselves). Example:
+  ```
+  origin_asns:
+    - *my_asn_1
+    - ...
+    - *my_asn_N
+    - *my_asn_list
+  ```
+  Note that omitting this section signals ARTEMIS to check for squatting attacks (i.e., is equivalent to a statement like "No ASN is allowed to advertise these prefixes". However, you can also wildcard the field by using:
+  ```
+  origin_asns: '*'
+  ```
+   This will monitor the selected prefixes but will not issue any hijack alerts other than potential sub-prefix hijacks (where the hijacked prefix is a sub-prefix of one of the selected ones).
+* **neighbors**: 
+* **mitigation**
 
 TBD
 ```
