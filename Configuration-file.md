@@ -121,7 +121,7 @@ Rules are the "heart" of the ARTEMIS configuration logic, since they constitute 
     - *my_asn_N
     - *my_asn_list
   ```
-  Note that omitting this section signals ARTEMIS to check for squatting attacks (i.e., is equivalent to a statement like "No ASN is allowed to advertise these prefixes". However, you can also wildcard the field by using:
+  Note that omitting this section signals ARTEMIS to check for squatting attacks (i.e., it is equivalent to a statement like "No ASN is allowed to advertise these prefixes"). However, you can also wildcard the field by using:
   ```
   origin_asns: '*'
   ```
