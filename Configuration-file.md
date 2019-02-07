@@ -134,9 +134,12 @@ RUles are the "heart" of the ARTEMIS configuration logic, since they constitute 
   Note that if you want neighbor checks to be wildcarded, you can simply omit this section; however, you will not receive hijack alerts involving fake first hops since in this case, all first hops are considered legal.
 * **mitigation**: the action that you want to do when you press "Mitigate" in a hijack view page. By default it is set to "manual" (even if you omit this section), which resorts to essentially nothing (ARTEMIS as a passive monitoring and detection tool). However, you can also set here the location of a script that runs the code you need, with the following requirements:
   1. It should be the location of an executable
-  2. The executable should support a '-i' input option (mandatory), that takes as input a json representation of a hijack event. This contains:
+  2. The executable should support a '-i' input option (mandatory), that takes as input a json representation of a hijack event (provided by ARTEMIS). This representation contains the following information:
      ```
+     'key': <unique_hijack_id>,
+     'prefix': <hijacked_prefix>
      ```
+     Based on this information, you can run a custom script that de-aggregates the prefix (is possible), or outsources mitigation to an external domain (TBD).
 
 
 Full example:
