@@ -9,7 +9,6 @@ Please feel free to contribute with up-to-date/complete information!**
 Table of Contents
 * [The basic logic of ARTEMIS](#the-basic-logic-of-artemis)
 * [Configuring ARTEMIS](#configuring-artemis)  
-  * [Configuring the web application](#configuring-the-web-application)
 * [Starting ARTEMIS](#starting-artemis)
 * [Configuring logging and accessing ARTEMIS logs](#configuring-logging-and-accessing-artemis-logs)
 * [Using the web application](#using-the-web-application)
@@ -73,7 +72,6 @@ Clock, listener/supervisor and observer micro-services are auxiliary, and take c
 A comprehensive list of environment variables and their exact use can be found at [[Environment variables]],
 detailing all variables used in the .env file used for ARTEMIS system configuration (non-hijack-related).
 
-## Configuring the web application
 Before starting ARTEMIS, you should configure access to the web application
 (used to configure/control ARTEMIS and view its state),
 by editing the following file:
