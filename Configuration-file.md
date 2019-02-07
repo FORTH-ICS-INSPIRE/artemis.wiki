@@ -1,3 +1,4 @@
+## Overview
 The ARTEMIS configuration file (config.yaml) is written in YAML (for an ultra-fast intro to its syntax, please check [here](https://learn.getgrav.org/advanced/yaml). It is contained by default under:
 ```
 backend/configs
@@ -5,9 +6,9 @@ backend/configs
 but we highly advise you to copy the default file to a new location of your choice and update the volume mapping in
 [docker-compose.yaml](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/docker-compose.yaml#L28).
 
-The file is composed of 4 sections:
+The file is composed of 4 sections, described in the following sections.
 
-## 1. Prefixes
+## Prefixes
 This section contains all declared ARTEMIS prefixes. Note that even if a prefix is declared here, it does not mean
 it will be monitored by ARTEMIS; only prefixes that are involved with at least one rule (see later section)
 are actually monitored and checked for hijacks. You can create prefix references by prefixing them with "&", which you can later access using the "*" prefix. You can reference both single prefixes as well as lists of prefixes. Both IPv4 and IPv6 are supported. Be careful to properly reference prefixes that you use in the rules later.
@@ -24,7 +25,7 @@ prefixes:
         - <IPv4|IPv6_prefix_N>
 ```
 
-## 2. Monitors
+## Monitors
 This sections contains all monitors that will be used to provides feeds of BGP updates to the monitoring and detection components of ARTEMIS. Currently the following feeds are supported:
 * [RIPE RIS](http://stream-dev.ris.ripe.net/demo2)
   ```
@@ -80,7 +81,7 @@ monitors:
 ```
 You can comment any monitor you do not want to be used.
 
-## 3. ASNs
+## ASNs
 This section contains all declared ARTEMIS ASNs. You can create ASN references by prefixing them with "&", which you can later access using the "*" prefix. You can reference both single ASNs as well as lists of ASNs.
 Be careful to properly reference ASNs that you use in the rules later.
 Example:
@@ -98,7 +99,7 @@ asns:
         - 444
 ```
 
-## 4. Rules
+## Rules
 RUles are the "heart" of the ARTEMIS configuration logic, since they constitute the "ground truth" against which ARTEMIS checks incoming BGP updates to detect hijacks. A rule is composed of the following subsections:
 * **prefixes**: the list of prefixes involved in this rule (can be lists themselves). Example:
   ```
@@ -150,6 +151,91 @@ Full example:
     - *my_neighbor_list
   mitigation: manual
 ```
+### Rule (and hijack) examples
+
+#### Fake origin (+ exact-prefix)
+Rule:
+```
+- prefixes:
+    - P
+  origin_asns:
+    - A
+  neighbors:
+    - B
+  mitigation: manual
+```
+Sample BGP update triggering the hijack:
+```
+[...,C,P]
+```
+
+#### Legal origin, fake first hop neighbor (+exact-prefix)
+* Rule:
+  ```
+  - prefixes:
+      - P
+    origin_asns:
+      - A
+    neighbors:
+      - B
+    mitigation: manual
+  ```
+* Sample BGP update triggering the hijack:
+  ```
+  [...,C,A,P]
+* Sample legal BGP update:
+  ```
+  [...,B,A,P]
+  ```
+#### Sub-prefix
+* Rule:
+  ```
+  - prefixes:
+      - P
+    origin_asns:
+      - A
+    neighbors:
+      - B
+    mitigation: manual
+  ```
+* Sample BGP update triggering the hijack:
+  ```
+  [...,SUB_P]
+* Sample legal BGP update:
+  ```
+  [...,B,A,P]
+  ```
+#### Squatting
+* Rule:
+  ```
+  - prefixes:
+      - P
+    mitigation: manual
+  ```
+* Sample BGP update triggering the hijack:
+  ```
+  [...,P]
+* Sample legal BGP update:
+  ```
+  None
+  ```
+#### Legal wildcarded origin (with sub-prefix hijack)
+* Rule:
+  ```
+  - prefixes:
+      - P
+    origin_asns: '*'
+    mitigation: manual
+  ```
+* Sample BGP update triggering the hijack:
+  ```
+  [...,SUB_P]
+* Sample legal BGP update:
+  ```
+  [...,P]
+  ```
+
+### Caveats
 **Note**: if there are different combinations of origin(s)-neighbor(s) for a prefix (or prefixes), please consider breaking into multiple rules to avoid an erroneous cross-product check. For example, assume that you advertise prefix P from origin A with neighbor B, and from origin C with neighbor D. If you configure:
 ```
 - prefixes:
