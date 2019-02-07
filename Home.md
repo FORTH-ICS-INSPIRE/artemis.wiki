@@ -255,13 +255,13 @@ https://<ARTEMIS_HOST>/actions/password_change
 https://<ARTEMIS_HOST>/admin/system
 ```
 Here the ADMIN may switch the Monitor, Detection and Mitigation micro-services of ARTEMIS on and off,
-as well as edit the configuration. The configuration file has the following (yaml) format (please check 
-[this page](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki) for details on the different sections):
+as well as edit the configuration. The configuration file has the following (yaml) format (**please check 
+[this page](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki/Configuration-file) for details on the different sections**):
 ```
 #
 # ARTEMIS Configuration File
 #
-
+#
 # Start of Prefix Definitions
 prefixes:
   <prefix_group_1>: &prefix_group_1
@@ -272,22 +272,22 @@ prefixes:
   ...: &...
     - ...
 # End of Prefix Definitions
-
+#
 # Start of Monitor Definitions
 monitors:
-  riperis: ['']      # please enable by uncommenting!
-  # bgpstreamlive:   # please enable by uncommenting!
-  #  - routeviews    # please enable by uncommenting!
-  #  - ris           # please enable by uncommenting!
-  # betabmp: betabmp # please enable by uncommenting!
+  riperis: ['']      
+  bgpstreamlive:   
+      - routeviews    
+      - ris           
+  betabmp: betabmp 
   # exabgp:
-  #  - ip: <IP_1>
-  #    port: <PORT_1>
-  #  - ip: ...
-  #    port: ...
+  #     - ip: <IP_1>
+  #       port: <PORT_1>
+  #     - ip: ...
+  #       port: ...
   # bgpstreamhist: <path_to_csv_dir>
 # End of Monitor Definitions
-
+#
 # Start of ASN Definitions
 asns:
   <asn_group_1>: &asn_group_1
@@ -298,7 +298,7 @@ asns:
     - ...
     - ...
 # End of ASN Definitions
-
+#
 # Start of Rule Definitions
 rules:
 - prefixes:
