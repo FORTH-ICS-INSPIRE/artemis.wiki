@@ -101,6 +101,9 @@ openssl rand -base64 32
 ```
 **NOTE: For security reasons, we highly recommend randomizing these keys (no defaults), and using strong passwords.**
 
+**Then copy your default backend/configs/config.yaml file to a new location and update the volume mapping
+[accordingly](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/docker-compose.yaml#L28).** You can do this in general for any configuration file to avoid it carrying changes from the upstream master branch (e.g., when you pull the latest versions).
+
 The ARTEMIS web application supports https to ensure secure access to the application.
 We use a nginx reverse proxy to terminate SSL connections before forwarding the requests
 to Flask. To configure your own (e.g., self-signed) certificates, please place in the following folder:
@@ -581,8 +584,8 @@ docker-compose down
 respectively.
 
 # Upgrading ARTEMIS to a new version
-Before upgrading, we recommend that you ensure the following
-1. There is a recent (at mots a day old) backup db.tar of the database under postgres-data-backup
+Before upgrading, we recommend that you ensure the following:
+1. There is a recent (at most a day old) backup db.tar of the database under postgres-data-backup
 2. You have copied your backend/configs/config.yaml file to a new location and have updated the volume mapping
 [accordingly](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/docker-compose.yaml#L28).
 Then, do the following:
