@@ -1,5 +1,3 @@
-**UNDER CONSTRUCTION**
-
 The ARTEMIS configuration file (config.yaml) is written in YAML (for an ultra-fast intro to its syntax, please check [here](https://learn.getgrav.org/advanced/yaml). It is contained by default under:
 ```
 backend/configs
