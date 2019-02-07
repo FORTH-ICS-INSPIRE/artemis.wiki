@@ -142,7 +142,7 @@ Rules are the "heart" of the ARTEMIS configuration logic, since they constitute 
      'key': <unique_hijack_id>,
      'prefix': <hijacked_prefix>
      ```
-     Based on this information, you can run a custom script that de-aggregates the prefix (is possible), or outsources mitigation to an external domain (TBD).
+     Based on this information, you can run a custom script that de-aggregates the prefix (if possible), or outsources mitigation to an external domain. **These functions are not supported for all networks, but should be customly built by the operator, in case automated mitigation is required.**
 
 
 Full example:
