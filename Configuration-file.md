@@ -6,7 +6,7 @@ backend/configs
 but we highly advise you to copy the default file to a new location of your choice and update the volume mapping in
 [docker-compose.yaml](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/docker-compose.yaml#L28).
 
-The file is composed of 4 sections, described in the following sections.
+The file is composed of 4 sections (Prefixes, Monitors, ASNs, and Rules) described in detail in the following.
 
 ## Prefixes
 This section contains all declared ARTEMIS prefixes. Note that even if a prefix is declared here, it does not mean
