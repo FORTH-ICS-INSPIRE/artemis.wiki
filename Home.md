@@ -581,9 +581,14 @@ docker-compose down
 respectively.
 
 # Upgrading ARTEMIS to a new version
+Before upgrading, we recommend that you ensure the following
+1. There is a recent (at mots a day old) backup db.tar of the database under postgres-data-backup
+2. You have copied your backend/configs/config.yaml file to a new location and have updated the volume mapping
+[accordingly](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/docker-compose.yaml#L28).
+Then, do the following:
 ```
 docker-compose down
-# pull the latest release
+# pull the latest release (if auto-merge fails, please resolve local conflicts)
 git pull origin master
 ```
 This will pull the latest master code and will correctly
@@ -616,7 +621,7 @@ For this reason, we have developed an automated migration process that takes
 care of such migrations. 
 To migrate to a new DB state that is in sync with the current code, simply execute the 
 ARTEMIS version upgrade workflow.
-If everything rolled down correctly, you will see that the migration process was successful
+If everything rolled down correctly (according to the logs), you will see that the migration process was successful
 and ARTEMIS will be able to start correctly with "up -d".
 If something fails, please contact the ARTEMIS team.
 
