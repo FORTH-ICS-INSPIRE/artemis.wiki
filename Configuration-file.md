@@ -122,18 +122,56 @@ RUles are the "heart" of the ARTEMIS configuration logic, since they constitute 
   ```
   origin_asns: '*'
   ```
-   This will monitor the selected prefixes but will not issue any hijack alerts other than potential sub-prefix hijacks (where the hijacked prefix is a sub-prefix of one of the selected ones).
-* **neighbors**: 
-* **mitigation**
+   This will monitor the selected prefixes but **will not issue any hijack alerts other than potential sub-prefix hijacks** (where the hijacked prefix is a sub-prefix of one of the selected ones). **Note**: the wildcard support is under work in [this PR](https://github.com/FORTH-ICS-INSPIRE/artemis/pull/62).
+* **neighbors**: the list of the ASNs of the neighbors of the aforementioned networks (owning the origin ASNs) that are allowed to advertise the aforementioned prefixes (can be lists themselves). Example:
+  ```
+  neighbors:
+    - *neighbor_asn_1
+    - ...
+    - *neighbor_asn_N
+    - *neighbor_asn_list
+  ```
+  Note that if you want neighbor checks to be wildcarded, you can simply omit this section; however, you will not receive hijack alerts involving fake first hops since in this case, all first hops are considered legal.
+* **mitigation**: TBD
 
-TBD
+Full example:
 ```
 - prefixes:
-    - *my_prefix
+    - *my_prefix_list
   origin_asns:
-    - *my_asn
+    - *my_asn_list
   neighbors:
-    - *my_neighbor
-  mitigation:
-manual
+    - *my_neighbor_list
+  mitigation: manual
+```
+**Note**: if there are different combinations of origin(s)-neighbor(s) for a prefix (or prefixes), please consider breaking into multiple rule to avoid an erroneous cross-product check. For example, assume that you advertise prefix P from origin A with neighbor B, and from origin C with neighbor D. If you configure:
+```
+- prefixes:
+      - P
+  origin_asns:
+      - A
+      - C
+  neighbors:
+      - B
+      - D
+  ...
+```
+then the combinations A-D and C-B are also considered legal, even if they do not exist in reality! The correct way to configure ARTEMIS in that case would be using 2 rules:
+```
+```
+- prefixes:
+      - P
+  origin_asns:
+      - A
+  neighbors:
+      - B
+  ...
+...
+- prefixes:
+      - P
+  origin_asns:
+      - C
+  neighbors:
+      - D
+  ...
 ```
