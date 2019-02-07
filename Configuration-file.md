@@ -12,7 +12,7 @@ The file is composed of 4 sections:
 ## 1. Prefixes
 This section contains all declared ARTEMIS prefixes. Note that even if a prefix is declared here, it does not mean
 it will be monitored by ARTEMIS; only prefixes that are involved with at least one rule (see later section)
-are actually monitored and checked for hijacks. You can create prefix references by prefixing them with "&", which you can later access using the "*" prefix. You can reference both single prefixes as well as lists of prefixes. Both IPv4 and IPv6 are supported.
+are actually monitored and checked for hijacks. You can create prefix references by prefixing them with "&", which you can later access using the "*" prefix. You can reference both single prefixes as well as lists of prefixes. Both IPv4 and IPv6 are supported. Be careful to properly reference prefixes that you use in the rules later.
 Example:
 ```
 prefixes:
@@ -36,7 +36,7 @@ This sections contains all monitors that will be used to provides feeds of BGP u
   ```
   riperis: [rrc19,rrc21]
   ```
-* [BGPStream](https://bgpstream.caida.org/) (live) offering access to RIPE RIS and RouteViews [RRCs](https://bgpstream.caida.org/data) 
+* [BGPStream](https://bgpstream.caida.org/) (live) offering access to [RIPE RIS and RouteViews RRCs](https://bgpstream.caida.org/data) 
   ```
   bgpstreamlive:
       - routeviews
@@ -47,17 +47,23 @@ This sections contains all monitors that will be used to provides feeds of BGP u
   ```
   betabmp: betabmp
   ```
-   means: "select all current RRCs gathering BetaBMP feed"
+  means: "select all current RRCs gathering BetaBMP feed".
 * [ExaBGP](https://github.com/Exa-Networks/exabgp)
   ```
-  TBD
+  exabgp:
+      - ip: ip_to_exabgp_1
+        port: port_1
+      - ...
+      - ip: ip_to_exabgp_N
+        port: port_N
   ```
+  means: "receive feed from the N exaBGP monitors configured on these IPs and ports" (default IP="exabgp", default port=5000). To configure exaBGP sessions with your local routers please consult this [wiki section](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki#receiving-bgp-feed-from-local-routerroute-reflectorbgp-monitor-via-exabgp)
 * Historical BGPStream records 
   ```
   bgpstreamhist: <csv_dir_with_formatted_BGP_updates>
   ```
-  means: "replay all recorded BGP updates found in all .csv files in this directory". W.r.t. the format of the updates   
-  in the files, please consult this [wiki section](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki#replaying-history).
+  means: "replay all recorded BGP updates found in all .csv files in this directory". W.r.t. the format of the updates in the files, please consult this [wiki section](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki#replaying-history).
+
 Full example:
 ```
 monitors:
@@ -69,14 +75,30 @@ monitors:
     exabgp:
         - ip: ip_to_exabgp_1
           port: port_1
-        - ip: ip_to_exabgp_2
-          port: port_2
+        - ...
+        - ip: ip_to_exabgp_N
+          port: port_N
     bgpstreamhist: <csv_dir_with_formatted_BGP_updates>
 ```
+You can comment any monitor you do not want to be used.
 
 ## 3. ASNs
-
-TBD
+This section contains all declared ARTEMIS ASNs. You can create ASN references by prefixing them with "&", which you can later access using the "*" prefix. You can reference both single ASNs as well as lists of ASNs.
+Be careful to properly reference ASNs that you use in the rules later.
+Example:
+```
+asns:
+    my_asn: &my_asn
+        1234
+    my_asns: &my_asns
+        - 321
+        - 432
+    my_neighbor: &my_neighbor
+        222
+    my_neighbors: &my_neighbors
+        - 333
+        - 444
+```
 
 ## 4. Rules
 
