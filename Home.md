@@ -99,14 +99,48 @@ openssl rand -base64 32
 ```
 **NOTE: For security reasons, we highly recommend randomizing these keys (no defaults), and using strong passwords.**
 
-**Then copy your default backend/configs/config.yaml file and backend/configs directory to a new location and update the source volume mapping
-[accordingly](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/docker-compose.yaml#L28).** You can do this in general for any configuration file to avoid it carrying changes from the upstream master branch (e.g., when you pull the latest versions).
+**Then decouple your configs from the default ones (that are under version control), by doing the following in your local artemis directory:
+```
+mkdir -p local_configs
+mkdir -p local_configs/backend
+mkdir -p local_configs/frontend
+cp -r backend/configs/* local_configs/backend
+cp -r backend/supervisor.d local_configs/backend
+cp -r frontend/webapp/configs/* local_configs/frontend
+```
+and then change the following source mappings:
+* [here](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/docker-compose.yaml#L28) to:
+```
+- ./local_configs/backend/:/etc/artemis/
+```
+* [here](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/docker-compose.yaml#L29) to:
+```
+- ./local_configs/backend/supervisor.d/:/etc/supervisor/conf.d/
+```
+* [here](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/docker-compose.yaml#L61) to:
+```
+- ./local_configs/frontend/:/etc/artemis/
+```
+* [here](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/docker-compose.yaml#L79) to:
+```
+- ./local_configs/frontend/nginx.conf:/etc/nginx/nginx.conf
+```
+* [here](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/docker-compose.yaml#L80) to:
+```
+- ./local_configs/frontend/certs/:/etc/nginx/certs/
+```
+The local_configs folder is NOT under version control. The same applies to:
+```
+postgres-data-current
+postgres-data-backup
+frontend/db
+```
 
 The ARTEMIS web application supports https to ensure secure access to the application.
 We use a nginx reverse proxy to terminate SSL connections before forwarding the requests
 to Flask. To configure your own (e.g., self-signed) certificates, please place in the following folder:
 ```
-frontend/webapp/configs/certs
+local_configs/frontend/certs
 ```
 the following files:
 ```
@@ -135,7 +169,7 @@ If you want to use e.g., "let's encrypt" certificates you can do the following s
 
 3. edit the nginx configuration file:
    ```
-   frontend/webapp/configs/nginx.conf
+   local_configs/frontend/nginx.conf
    ```
    to include the following lines:
    ```
@@ -146,7 +180,7 @@ If you want to use e.g., "let's encrypt" certificates you can do the following s
 Also, if you require selective access to the UI from certain IP ranges, please adjust and comment out
 the nginx ACL-related lines in:
 ```
-frontend/webapp/configs/nginx.conf
+local_configs/frontend/nginx.conf
 ```
 **NOTE: For security reasons, we highly recommend replacing the default certificates, as well as restricting access to the nginx server.**
 
@@ -154,7 +188,7 @@ You do not need to modify any other configuration files and variables for now.
 
 Optionally, you may edit the file:
 ```
-frontend/webapp/configs/webapp.cfg
+local_configs/frontend/webapp.cfg
 ```
 to circumvent other default parameters used in the frontend.
 These parameters and their explanation can be found at [[Additional frontend env variables]].
@@ -185,8 +219,8 @@ Extra services that you can use with ARTEMIS are:
 # Configuring logging and accessing ARTEMIS logs
 Logging can be configured by editing the following files:
 ```
-frontend/webapp/configs/logging.yaml
-backend/configs/logging.yaml
+local_configs/frontend/logging.yaml
+local_configs/backend/logging.yaml
 ```
 Logs (which are useful for debugging) can be accessed as follows:
 ```
@@ -434,7 +468,7 @@ docker-compose restart backend
 ```
 
 # Receiving BGP feed from local router/route reflector/BGP monitor via exaBGP
-Edit the backend/configs/exabgp.conf file as follows:
+Edit the local_configs/backend/exabgp.conf file as follows:
 ```
 group r1 {
     router-id <PUBLIC_IP>; # the public IP of your ARTEMIS host
@@ -578,7 +612,7 @@ respectively.
 # Upgrading ARTEMIS to a new version
 Before upgrading, we recommend that you ensure the following:
 1. There is a recent (at most a day old) backup db.tar of the database under postgres-data-backup
-2. You have copied your backend/configs/config.yaml file (and parent backend/configs directory) to a new location and have updated the source volume mapping
+2. You have copied the default configs directories under local_configs and have updated the source volume mappings
 [accordingly](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/docker-compose.yaml#L28).
 Then, do the following:
 ```
