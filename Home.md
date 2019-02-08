@@ -104,9 +104,9 @@ openssl rand -base64 32
 mkdir -p local_configs
 mkdir -p local_configs/backend
 mkdir -p local_configs/frontend
-cp -r backend/configs/* local_configs/backend
-cp -r backend/supervisor.d local_configs/backend
-cp -r frontend/webapp/configs/* local_configs/frontend
+cp -rn backend/configs/* local_configs/backend
+cp -rn backend/supervisor.d local_configs/backend
+cp -rn frontend/webapp/configs/* local_configs/frontend
 ```
 and then change the following source mappings:
 * [here](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/docker-compose.yaml#L28) to:
