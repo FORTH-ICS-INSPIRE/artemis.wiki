@@ -101,11 +101,11 @@ openssl rand -base64 32
 
 **Then decouple your configs from the default ones (that are under version control), by doing the following in your local artemis directory**:
 ```
-mkdir -p local_configs
-mkdir -p local_configs/backend
-mkdir -p local_configs/frontend
-cp -rn backend/configs/* local_configs/backend
-cp -rn backend/supervisor.d local_configs/backend
+mkdir -p local_configs && \
+mkdir -p local_configs/backend && \
+mkdir -p local_configs/frontend && \
+cp -rn backend/configs/* local_configs/backend && \
+cp -rn backend/supervisor.d local_configs/backend && \
 cp -rn frontend/webapp/configs/* local_configs/frontend
 ```
 and then change the following source mappings:
@@ -468,6 +468,10 @@ docker-compose restart backend
 ```
 
 # Receiving BGP feed from local router/route reflector/BGP monitor via exaBGP
+Change the following source mapping from [here](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/docker-compose.exabgp.yaml#L10) to:
+```
+- ./local_configs/backend/exabgp.conf:/home/config/exabgp.conf
+```
 Edit the local_configs/backend/exabgp.conf file as follows:
 ```
 group r1 {
