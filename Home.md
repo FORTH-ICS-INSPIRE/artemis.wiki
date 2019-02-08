@@ -397,7 +397,7 @@ values for the filterable fields.
 # Actions on BGP hijacks
 The ADMIN user can use the following buttons:
 * Resolve: The hijack has finished (by successful mitigation or other actions). It marks the Time Ended
-field and sets an ongoing or under mitigation hijack to resolved state.
+field and sets an ongoing or under mitigation hijack to resolved state. A resolve action is an implicit confirmation of the hijack event as a true positive.
 * Mitigate: Start the mitigation process for this hijack. It sets the Mitigation Started field and sets an ongoing
 hijack to under mitigation state. Note that the mitigation micro-service should be active for this to work.
 * Ignore: the hijack is a false positive. It sets an ongoing or under mitigation hijack to ignored state.
