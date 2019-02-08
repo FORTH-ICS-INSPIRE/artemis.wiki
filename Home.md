@@ -99,7 +99,7 @@ openssl rand -base64 32
 ```
 **NOTE: For security reasons, we highly recommend randomizing these keys (no defaults), and using strong passwords.**
 
-**Then decouple your configs from the default ones (that are under version control), by doing the following in your local artemis directory:
+**Then decouple your configs from the default ones (that are under version control), by doing the following in your local artemis directory**:
 ```
 mkdir -p local_configs
 mkdir -p local_configs/backend
