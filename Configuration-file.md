@@ -3,9 +3,11 @@ The ARTEMIS configuration file (config.yaml) is written in YAML (for an ultra-fa
 ```
 backend/configs
 ```
-but we highly advise you to copy the default file to a new location of your choice and update the volume mapping in
-[docker-compose.yaml](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/docker-compose.yaml#L28).
-
+but we highly advise you to copy the default file to the local_configs/backend location and update the volume mapping in
+[docker-compose.yaml](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/docker-compose.yaml#L28). Detailed instructions on the exact steps can be found [here](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki#configuring-artemis). The local location of your file should eventually be:
+```
+local_configs/backend/config.yaml
+```
 The file is composed of 4 sections (Prefixes, Monitors, ASNs, and Rules) described next in detail.
 
 ## Prefixes
