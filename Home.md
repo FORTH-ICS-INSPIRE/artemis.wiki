@@ -345,7 +345,7 @@ All BGP updates captured by the monitoring system in real-time can be seen here:
 ```
 https://<ARTEMIS_HOST>/main/bgpupdates/
 ```
-The following fields are supported:
+The fields that are supported can be found at [[BGP update information]].
 * **Prefix** (IPv4/IPv6):
   The IPv4/IPv6 prefix related to the BGP update or hijack
 * **Origin AS**:
