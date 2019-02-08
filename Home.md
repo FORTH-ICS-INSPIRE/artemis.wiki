@@ -345,13 +345,17 @@ All BGP updates captured by the monitoring system in real-time can be seen here:
 ```
 https://<ARTEMIS_HOST>/main/bgpupdates/
 ```
-Please use the embedded mouse-hover info for more information on the fields.
+For information on the fields, please check [[BGP update information]].
+You can use the embedded mouse-hover tooltip for more information on the fields.
 Regarding the BGP Updates table, the following actions are supported:
 * (De)activate "Live Update" via the button at the top right of the page.
-* Select past time threshold for viewing BGP updates, based on their Timestamp field using the controls at the top left of the page.
-* Download current (filtered or not) table using the Download Table button at the top right of the page.
-You can further download (filtered) bgp update tables in json format, as well as display all distinct
-values for the filterable fields.
+* Select past time threshold for viewing BGP updates, based on their *Timestamp* field using the controls at the top left of the page (Past 1h,..,Custom).
+* Download current (filtered or not) table in json format using the *Download Table* button at the top right of the page.
+* Tune the number of shown BGP update entries using the control *Show* at the top left of the page.
+* Select the configured prefix that you want to filter the BGP updates against (sub-prefixes are also accounted for) using the control *Select prefix* at the top left of the page.
+* Use the filters on *Prefix*, *Origin AS*, *Peer AS*, *Service* and *Type* to filter the BGP updates against, using the empty fields under the table.
+* Display all distinct values for the prefixes, origins, peers and services that are present in the BGP updates.
+* Get information on the current timezone based on which timestamps are displayed at the bottom right of the table.
 
 # Viewing BGP Hijacks
 All BGP hijacks detected by the detection system in real-time can be seen here:
