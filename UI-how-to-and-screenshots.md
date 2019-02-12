@@ -24,3 +24,6 @@ Tool UI overview:
 
 - User management
 ![ARTEMIS - User Management Page](http://inspire.edu.gr/artemis/img/screenshots/user_management.png)
+
+- Config Comparison
+![ARTEMIS - User Management Page](http://inspire.edu.gr/artemis/img/screenshots/config_comparison.png)
