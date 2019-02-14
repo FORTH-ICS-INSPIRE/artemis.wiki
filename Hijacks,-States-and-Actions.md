@@ -3,7 +3,7 @@ Table of Contents
 * [Classification of hijacks](#classification-of-hijacks)  
 * [Hijack states](#hijack-states)
 * [Hijack actions](#hijack-actions)
-* [Examples](#examples)
+* [Example workflows](#example-workflows)
 
 ## BGP hijack information
 * **Time Detected**:
@@ -96,7 +96,7 @@ ARTEMIS currently detects the following combinations:
   The event was triggered by a configuration that is now deprecated, i.e., the hijack is no longer active according to    
   the current configuration (all related hijack updates are now benign). It is set automatically.
 
-Note that **Acknowledged** is a special (orthogonal) state denoting whether a hijack event is considered a true or false positive by the administrator.
+Note that **Acknowledged** is a special (orthogonal) state denoting whether a hijack event is considered a true or false positive by the administrator. Note that an ongoing not acknowledged hijack is not necessarily a false positive (in fact, if the configuration is correct and complete, it is 100% a true positive). However, only the user can explicitly mark this.
 
 Allowed state transitions (parenthesis denotes optional states):
 * ongoing (--> under mitigation) (--> outdated) --> resolved
@@ -112,7 +112,7 @@ Upon viewing a selected hijack event, the ADMIN user can execute the following a
   under mitigation state. A mitigate action is an implicit confirmation of the hijack  
   event as a true positive (sets "acknowledge" to true). Note that the mitigation micro-service should be active for 
   the action to work.
-* **Resove**:
+* **Resolve**:
   The hijack has finished (by successful mitigation or other actions). It marks the Time Ended field and sets an 
   ongoing or under mitigation hijack to resolved state. A resolve action is an implicit confirmation of the hijack  
   event as a true positive (sets "acknowledge" to true). If the hijack is in withdrawn or outdated state already, it is 
@@ -131,9 +131,17 @@ Upon viewing a selected hijack event, the ADMIN user can execute the following a
 
 The VIEWER use can see the status of a hijack but cannot execute any actions (e.g., activate any buttons).
 
-## Examples
+## Example workflows
+**UNDER CONSTRUCTION!**
 
 ### Example 1: S|0|- hijack with manual mitigation
+1. Operator configures ARTEMIS rule:
+   TBD
+2. ARTEMIS receives a BGP update of the form:
+   TBD
+3. A hijack of type ... is generated.
+4. The operator is...
+
 TBD
 
 ### Example 2: False E|0|- hijack (false configuration)
