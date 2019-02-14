@@ -346,7 +346,7 @@ https://<ARTEMIS_HOST>/main/bgpupdates/
 ```
 For information on the fields, please check [[BGP update information]].
 You can use the embedded mouse-hover tooltip for more information on the fields.
-Regarding the BGP Updates table, the following actions are supported:
+Regarding the BGP Updates table, the following auxiliary actions are supported:
 * (De)activate "Live Update" via the button at the top right of the page.
 * Select past time threshold for viewing BGP updates, based on their *Timestamp* field using the controls at the top left of the page (Past 1h,..,Custom).
 * Download current (filtered or not) table in json format using the *Download Table* button at the top right of the page.
@@ -363,7 +363,7 @@ https://<ARTEMIS_HOST>/main/hijacks/
 ```
 For information on the fields, state and actions please check [[Hijacks, States and Actions]].
 
-You can use the embedded mouse-hover tooltip for more information on the fields. Regarding the Hijacks table, the following actions are supported:
+You can use the embedded mouse-hover tooltip for more information on the fields. Regarding the Hijacks table, the following auxiliary actions are supported:
 * Select and perform actions on multiple hijacks using the control above the table (Apply/Clear).
 * (De)activate "Live Update" via the button at the top right of the page.
 * Select past time threshold for viewing Hijacks, based on their Time Detected field using the controls at the top left of the page (Past 1h,..,Custom).
