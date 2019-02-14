@@ -4,38 +4,41 @@
 * **Time Detected**:
   The time when a hijack event was first detected by the system.
 * **Status**:
-  TBD
+  See [[Hijack states]](hijack-states).
 * **Prefix** (IPv4/IPv6):
-  TBD
+  The hijacked prefix.
 * **Type**:
   See [Classification of hijacks](#classification-of-hijacks).
 * **Hijacker AS**:
-  TBD
+  The AS that is possibly responsible for the hijack (*note that this is an experimental field*).
 * **Number of Peers Seen**:
-  TBD
+  Number of peers/monitors (i.e., ASes) that have seen hijack updates.
 * **Number of ASes Infected**:
-  TBD
+  Nmber of infected ASes that seem to route traffic towards the hijacker AS, according to control plane information (*note that this is an experimental field*).
 * Additional information under "More" tab:
     * **Matched**:
-      TBD
+      The prefix that was (best) matched in the configuration (*note: this might differ from the actually hijacked prefix in the case of sub-prefix hijacks*).
     * **Config**:
-      TBD
+      The timestamp (i.e., unique ID) of the configuration based on which this hijack event was triggered.
     * **Key**:
-      TBD
+      The unique key of a hijack event.
     * **Time Started**:
-      TBD
+      The timestamp of the oldest known (to the system) BGP update that is related to the hijack.
     * **Time Ended**:
-      TBD
+      The timestamp when the hijack was ended. It can be set in the following ways: (i) manually, when the user presses   
+      the "resolved" button; (ii) automatically, when a hijack is completely withdrawn (all monitors that saw hijack 
+      updates for a certain prefix have seen the respective withdrawals).
     * **Last Update**:
-      TBD
+      The timestamp of the newest known (to the system) BGP update that is related to the hijack.
     * **Mitigation Started**:
-      TBD
+      The timestamp when the mitigation was triggered by the user ("mitigate" button).
     * **Display Peers**:
-      TBD
+      The peer/monitors that either saw hijack updates, or received explicit withdrawals of the hijacked prefix.
     * **Comment**:
-      TBD
+      Text written by the user (accompanies the hijack event).
     * **Relaed BGP Updates**:
-      TBD
+      Table with the BGP updates (both announcements and withdrawals) that are related to the hijack event (information 
+      is the same as [[here]](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki/BGP-update-information)).
 
 ## Classification of hijacks
 In general, we classify hijack events according to the 3D taxonomy that we describe in [our paper](https://www.inspire.edu.gr/wp-content/pdfs/artemis_TON2018.pdf), as we explain in the following.
@@ -73,7 +76,7 @@ ARTEMIS currently detects the following combinations:
 * **Q|0|-**: squatting hijack (is always '0' on the path dimension since any origin is illegal).
 * **E|-|-**: *not a hijack.*
 
-## States
+## Hijack states
 * **Ongoing**:
   TBD
 * **Under mitigation**:
