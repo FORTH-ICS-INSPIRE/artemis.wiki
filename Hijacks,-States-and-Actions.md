@@ -78,23 +78,26 @@ ARTEMIS currently detects the following combinations:
 
 ## Hijack states
 * **Ongoing**:
-  TBD
+  The hijack has not been ignored, resolved or withdrawn. It is set automatically for every active hijack.
 * **Under mitigation**:
-  TBD
+  The hijack is currently under mitigation. This is set when user presses the "mitigate" button.
 * **Ignored**:
-  TBD
+  The event is ignored by the user (implicit false positive, requires configuration update).
 * **Resolved**:
-  TBD
+  The event is resolved by the user (implicit true positive).
 * **Withdrawn**:
-  TBD
+  All monitors that saw hijack updates for a certain (hijacked) prefix have seen the respective withdrawals. It is set automatically.
 * **Outdated**:
-  TBD
+  The event was triggered by a configuration that is now deprecated, i.e., the hijack is no longer active according to    
+  the current configuration (all related hijack updates are now benign). It is set automatically.
 
 Note that **Acknowledged** is a special (orthogonal) state denoting whether a hijack event is considered a true or false positive by the administrator.
 
-Potential state transitions:
-* TBD
-* ...
+Allowed state transitions (parenthesis denotes optional states):
+* ongoing (--> under mitigation) (--> outdated) --> resolved
+* ongoing (--> under mitigation) (--> outdated) --> ignored
+* ongoing (--> under mitigation) --> withdrawn (--> outdated) --> resolved
+* ongoing (--> under mitigation) --> withdrawn (--> outdated) --> ignored
 
 ## Actions
 * **Mitigate**:
