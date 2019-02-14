@@ -25,6 +25,7 @@ Table of Contents
 * [CLI controls [optional]](#cli-controls-optional)
 * [Receiving BGP feed from local router/route reflector/BGP monitor via exaBGP](#receiving-bgp-feed-from-local-routerroute-reflectorbgp-monitor-via-exabgp)
 * [Replaying history](#replaying-history)
+* [GraphQL API](#graphql-api)
 * [Configuring backups](#configuring-backups)
 * [Stopping and exiting ARTEMIS](#stopping-and-exiting-artemis)
 * [Upgrading ARTEMIS to a new version](#upgrading-artemis-to-a-new-version)
@@ -546,6 +547,9 @@ The following steps need to be done for ARTEMIS to replay these records in a str
     bgpstreamhist: /tmp/csv_dir
   ```
 * Activate monitoring and other modules if required
+
+# GraphQL API
+Please check [[GraphQL API]].
 
 # Configuring backups
 Before booting ARTEMIS, make sure that the other/postgres-backup.sh script
