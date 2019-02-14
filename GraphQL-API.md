@@ -33,7 +33,7 @@ You can access the GraphQL API endpoint at `/api/graphql`. The schemas are auto-
 Query on `bgp_updates` table for all fields:
 
 ```
-curl -k -X POST -H "Content-Type: application/json" -H "Authorization":"Bearer "$access_token https://url/jwt/auth -d @query.json
+curl -k -X POST -H "Content-Type: application/json" -H "Authorization":"Bearer "$access_token https://url/api/graphql -d @query.json
 ```
 
 Where `query.json` file includes:
@@ -63,7 +63,7 @@ Where `query.json` file includes:
 Query on `hijacks` table for all fields:
 
 ```
-curl -k -X POST -H "Content-Type: application/json" -H "Authorization":"Bearer "$access_token https://url/jwt/auth -d @query.json
+curl -k -X POST -H "Content-Type: application/json" -H "Authorization":"Bearer "$access_token https://url/api/graphql -d @query.json
 ```
 
 Where `query.json` file includes:
