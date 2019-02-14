@@ -361,6 +361,8 @@ All BGP hijacks detected by the detection system in real-time can be seen here:
 ```
 https://<ARTEMIS_HOST>/main/hijacks/
 ```
+For information on the fields, state and actions please check [[Hijacks, States and Actions]]. (**note: that page is under construction**).
+
 The following fields are supported:
 * Status (ongoing|under mitigation|ignored|resolved|withdrawn|outdated)
 * Prefix (IPv4/IPv6)
@@ -379,10 +381,16 @@ The following fields are supported:
 
 Note that after the details of a hijack, you can also see details on the BGP updates that triggered it.
 
-Please use the embedded mouse-hover info for more information on the fields.
-
-You can further download (filtered) hijack tables in json format, as well as display all distinct
-values for the filterable fields.
+You can use the embedded mouse-hover tooltip for more information on the fields. Regarding the Hijacks table, the following actions are supported:
+* Select and perform actions on multiple hijacks using the control above the table (Apply/Clear).
+* (De)activate "Live Update" via the button at the top right of the page.
+* Select past time threshold for viewing Hijacks, based on their Time Detected field using the controls at the top left of the page (Past 1h,..,Custom).
+* Download current (filtered or not) table in json format using the Download Table button at the top right of the page.
+* Tune the number of shown hijack entries using the control Show at the top left of the page.
+* Select the configured prefix that you want to filter the hijacks against (sub-prefixes are also accounted for) using the control Select prefix at the top left of the page.
+* Use the filters on Prefix, Type and Hijacker AS to filter the hijacks against, using the empty fields under the table.
+* Display all distinct values for the prefixes and hijacker ASes that are present in the hijacks.
+* Get information on the current timezone based on which timestamps are displayed at the bottom right of the table.
 
 Upon viewing a selected hijack event, the ADMIN user can use the following buttons:
 * Resolve: The hijack has finished (by successful mitigation or other actions). It marks the Time Ended
@@ -401,8 +409,6 @@ Note that only the following state transitions are enabled:
 **NOTE: Every hijack event should eventually be either resolved or ignored by an ADMIN user.** 
 
 The VIEWER use can see the status of a hijack but cannot activate any buttons.
-
-More detailed information can be found at [[Hijacks, States and Actions]].
 
 # Invoking multiple detectors [optional]
 You can instruct the tool to run multiple instances of the detector micro-service in the supervisor's configuration. To do this you should modify the detection section in the configuration file that is located at `local_configs/backend/supervisor.d/services.conf`. A simple example to initiate 4 detection instances:
