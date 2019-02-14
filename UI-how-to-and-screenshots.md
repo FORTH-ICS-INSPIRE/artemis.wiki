@@ -1,5 +1,4 @@
-Tool UI overview:
-
+UI overview:
 
 - Login
 ![ARTEMIS - Login Page](http://inspire.edu.gr/artemis/img/screenshots/login.png)
@@ -13,7 +12,7 @@ Tool UI overview:
 - BGP Updates
 ![ARTEMIS - BGP Updates Page](http://inspire.edu.gr/artemis/img/screenshots/bgp_updates.png)
 
-- Hijack
+- Hijacks
 ![ARTEMIS - Hijacks Page](http://inspire.edu.gr/artemis/img/screenshots/hijacks.png)
 
 - View specific hijack
@@ -25,5 +24,5 @@ Tool UI overview:
 - User management
 ![ARTEMIS - User Management Page](http://inspire.edu.gr/artemis/img/screenshots/user_management.png)
 
-- Config Comparison
-![ARTEMIS - User Management Page](http://inspire.edu.gr/artemis/img/screenshots/config_comparison.png)
+- Config comparison
+![ARTEMIS - Config Comparison Page](http://inspire.edu.gr/artemis/img/screenshots/config_comparison.png)
