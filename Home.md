@@ -19,8 +19,7 @@ Table of Contents
 * [Viewing ARTEMIS Configurations](#viewing-artemis-configurations)
 * [Viewing ARTEMIS state](#viewing-artemis-state)
 * [Viewing BGP Updates](#viewing-bgp-updates)
-* [Viewing BGP Hijacks](#viewing-bgp-hijacks)
-* [Actions on BGP hijacks](#actions-on-bgp-hijacks)
+* [Viewing and Acting on BGP Hijacks](#viewing-and-acting-on-bgp-hijacks)
 * [Invoking multiple detectors [optional]](#invoking-multiple-detectors-optional)
 * [CLI controls [optional]](#cli-controls-optional)
 * [Receiving BGP feed from local router/route reflector/BGP monitor via exaBGP](#receiving-bgp-feed-from-local-routerroute-reflectorbgp-monitor-via-exabgp)
@@ -385,8 +384,7 @@ Please use the embedded mouse-hover info for more information on the fields.
 You can further download (filtered) hijack tables in json format, as well as display all distinct
 values for the filterable fields.
 
-# Actions on BGP hijacks
-The ADMIN user can use the following buttons:
+Upon viewing a selected hijack event, the ADMIN user can use the following buttons:
 * Resolve: The hijack has finished (by successful mitigation or other actions). It marks the Time Ended
 field and sets an ongoing or under mitigation hijack to resolved state. A resolve action is an implicit confirmation of the hijack event as a true positive (sets "acknowledge" to true).
 * Mitigate: Start the mitigation process for this hijack. It sets the Mitigation Started field and sets an ongoing
