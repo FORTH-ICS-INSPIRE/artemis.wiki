@@ -1,4 +1,9 @@
-**UNDER CONSTRUCTION**
+Table of Contents
+* [BGP hijack information](#bgp-hijack-information)
+* [Classification of hijacks](#classification-of-hijacks)  
+* [Hijack states](#hijack-states)
+* [Hijack actions](#hijack-actions)
+* [Examples](#examples)
 
 ## BGP hijack information
 * **Time Detected**:
@@ -99,15 +104,8 @@ Allowed state transitions (parenthesis denotes optional states):
 * ongoing (--> under mitigation) --> withdrawn (--> outdated) --> resolved
 * ongoing (--> under mitigation) --> withdrawn (--> outdated) --> ignored
 
-## Actions
+## Hijack actions
 Upon viewing a selected hijack event, the ADMIN user can execute the following actions:
-
-    Ignore: 
-    Acknowledge: mark the hijack as a true positive (orthogonal to the other actions). When it is set to false it is considered a false positive until mitigated, resolved or marked explicitly.
-
-NOTE: Every hijack event should eventually be either resolved or ignored by an ADMIN user.
-
-The VIEWER use can see the status of a hijack but cannot activate any buttons.
 
 * **Mitigate**:
   Start the mitigation process for this hijack. It sets the Mitigation Started field and sets an ongoing hijack to 
