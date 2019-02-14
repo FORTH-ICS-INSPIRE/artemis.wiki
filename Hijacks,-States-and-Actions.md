@@ -74,10 +74,39 @@ ARTEMIS currently detects the following combinations:
 * **E|-|-**: *not a hijack.*
 
 ## States
-TBD
+* **Ongoing**:
+  TBD
+* **Under mitigation**:
+  TBD
+* **Ignored**:
+  TBD
+* **Resolved**:
+  TBD
+* **Withdrawn**:
+  TBD
+* **Outdated**:
+  TBD
+
+Note that **Acknowledged** is a special (orthogonal) state denoting whether a hijack event is considered a true or false positive by the administrator.
+
+Potential state transitions:
+* TBD
+* ...
 
 ## Actions
-TBD
+* **Mitigate**:
+  TBD
+* **Resove**:
+  TBD
+* **Ignore**:
+  TBD
+* **Acknowledge**:
+  TBD
 
 ## Examples
+
+### Example 1: S|0|- hijack with manual mitigation
+TBD
+
+### Example 2: False E|0|- hijack (false configuration)
 TBD
