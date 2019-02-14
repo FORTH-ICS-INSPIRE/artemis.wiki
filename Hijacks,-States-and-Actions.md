@@ -100,14 +100,38 @@ Allowed state transitions (parenthesis denotes optional states):
 * ongoing (--> under mitigation) --> withdrawn (--> outdated) --> ignored
 
 ## Actions
+Upon viewing a selected hijack event, the ADMIN user can execute the following actions:
+
+    Ignore: 
+    Acknowledge: mark the hijack as a true positive (orthogonal to the other actions). When it is set to false it is considered a false positive until mitigated, resolved or marked explicitly.
+
+NOTE: Every hijack event should eventually be either resolved or ignored by an ADMIN user.
+
+The VIEWER use can see the status of a hijack but cannot activate any buttons.
+
 * **Mitigate**:
-  TBD
+  Start the mitigation process for this hijack. It sets the Mitigation Started field and sets an ongoing hijack to 
+  under mitigation state. A mitigate action is an implicit confirmation of the hijack  
+  event as a true positive (sets "acknowledge" to true). Note that the mitigation micro-service should be active for 
+  the action to work.
 * **Resove**:
-  TBD
+  The hijack has finished (by successful mitigation or other actions). It marks the Time Ended field and sets an 
+  ongoing or under mitigation hijack to resolved state. A resolve action is an implicit confirmation of the hijack  
+  event as a true positive (sets "acknowledge" to true). If the hijack is in withdrawn or outdated state already, it is 
+  appended as another state tag.
 * **Ignore**:
-  TBD
+  The hijack may have finished or not, but the user chooses to ignore it. It sets an ongoing or under mitigation hijack 
+  to ignored state. An ignore action is an implicit confirmation of the hijack event as a false positive (sets 
+  "acknowledge" to false). If the hijack is in withdrawn or outdated state already, it is appended as another state 
+  tag.
 * **Acknowledge**:
-  TBD
+  Mark the hijack as a true positive (orthogonal to the other actions). When it is set to false it is considered a 
+  false positive until mitigated, resolved or marked explicitly. Note that acknowledging a hijack does not change any 
+  of its other states (e.g., if it is ongoing, it remains so).
+
+**NOTE: Every hijack event should eventually be either resolved or ignored by an ADMIN user.** 
+
+The VIEWER use can see the status of a hijack but cannot execute any actions (e.g., activate any buttons).
 
 ## Examples
 
