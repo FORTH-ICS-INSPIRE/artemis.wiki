@@ -388,11 +388,11 @@ values for the filterable fields.
 # Actions on BGP hijacks
 The ADMIN user can use the following buttons:
 * Resolve: The hijack has finished (by successful mitigation or other actions). It marks the Time Ended
-field and sets an ongoing or under mitigation hijack to resolved state. A resolve action is an implicit confirmation of the hijack event as a true positive.
+field and sets an ongoing or under mitigation hijack to resolved state. A resolve action is an implicit confirmation of the hijack event as a true positive (sets "acknowledge" to true).
 * Mitigate: Start the mitigation process for this hijack. It sets the Mitigation Started field and sets an ongoing
 hijack to under mitigation state. Note that the mitigation micro-service should be active for this to work.
-* Ignore: the hijack is a false positive. It sets an ongoing or under mitigation hijack to ignored state.
-* Acknowledge: mark the hijack as seen.
+* Ignore: the hijack may have finished or not, but the user chooses to ignore it. It sets an ongoing or under mitigation hijack to ignored state. An ignore action is an implicit confirmation of the hijack event as a false positive (sets "acknowledge" to false: *note that the latter is under development in [this PR](https://github.com/FORTH-ICS-INSPIRE/artemis/pull/73)*, for now it is set to true until the new release).
+* Acknowledge: mark the hijack as a true positive (orthogonal to the other actions). When it is set to false it is considered a false positive until mitigated, resolved or marked explicitly.
 
 Note that only the following state transitions are enabled:
 * ongoing (--> under mitigation) (--> outdated) --> resolved
