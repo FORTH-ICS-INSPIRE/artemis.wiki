@@ -361,25 +361,7 @@ All BGP hijacks detected by the detection system in real-time can be seen here:
 ```
 https://<ARTEMIS_HOST>/main/hijacks/
 ```
-For information on the fields, state and actions please check [[Hijacks, States and Actions]]. (**note: that page is under construction**).
-
-The following fields are supported:
-* Status (ongoing|under mitigation|ignored|resolved|withdrawn|outdated)
-* Prefix (IPv4/IPv6)
-* Type (S - Subprefix|Q - Squatting|0 - Origin|1 - fake first hop)
-* Hijack AS
-* Number of Peers Seen (the ones that have seen the event)
-* Number of ASes Infected (the ones that seemingly route to the hijacker)
-* Time Detected (timestamp of the system time queried when the hijack was detected by the detection micro-service).
-* Time Ended (this is set only for resolved or withdrawn hijacks)
-* Time Last Updated
-* Mitigation Started (this is set for hijacks under mitigation)
-* Matched Prefix (the prefix that best matched configuration, if applicable)
-* Config Matched (the timestamp of the configuration against which the hijack was generated)
-* Key (unique hijack key)
-* Comment text
-
-Note that after the details of a hijack, you can also see details on the BGP updates that triggered it.
+For information on the fields, state and actions please check [[Hijacks, States and Actions]].
 
 You can use the embedded mouse-hover tooltip for more information on the fields. Regarding the Hijacks table, the following actions are supported:
 * Select and perform actions on multiple hijacks using the control above the table (Apply/Clear).
