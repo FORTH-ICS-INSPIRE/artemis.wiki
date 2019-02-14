@@ -19,7 +19,7 @@ Table of Contents
 * [Viewing ARTEMIS Configurations](#viewing-artemis-configurations)
 * [Viewing ARTEMIS state](#viewing-artemis-state)
 * [Viewing BGP Updates](#viewing-bgp-updates)
-* [Viewing and Acting on BGP Hijacks](#viewing-and-acting-on-bgp-hijacks)
+* [Viewing and acting on BGP Hijacks](#viewing-and-acting-on-bgp-hijacks)
 * [Invoking multiple detectors [optional]](#invoking-multiple-detectors-optional)
 * [CLI controls [optional]](#cli-controls-optional)
 * [Receiving BGP feed from local router/route reflector/BGP monitor via exaBGP](#receiving-bgp-feed-from-local-routerroute-reflectorbgp-monitor-via-exabgp)
@@ -356,7 +356,7 @@ Regarding the BGP Updates table, the following actions are supported:
 * Display all distinct values for the prefixes, origins, peers and services that are present in the BGP updates.
 * Get information on the current timezone based on which timestamps are displayed at the bottom right of the table.
 
-# Viewing BGP Hijacks
+# Viewing and acting on BGP Hijacks
 All BGP hijacks detected by the detection system in real-time can be seen here:
 ```
 https://<ARTEMIS_HOST>/main/hijacks/
