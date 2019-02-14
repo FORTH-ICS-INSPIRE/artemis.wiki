@@ -345,6 +345,7 @@ All BGP updates captured by the monitoring system in real-time can be seen here:
 https://<ARTEMIS_HOST>/main/bgpupdates/
 ```
 For information on the fields, please check [[BGP update information]].
+
 You can use the embedded mouse-hover tooltip for more information on the fields.
 Regarding the BGP Updates table, the following auxiliary actions are supported:
 * (De)activate "Live Update" via the button at the top right of the page.
@@ -361,9 +362,13 @@ All BGP hijacks detected by the detection system in real-time can be seen here:
 ```
 https://<ARTEMIS_HOST>/main/hijacks/
 ```
+Specific hijacks can be examined by pressing "View" under the "More" tab, redirecting to a webpage of the following form:
+```
+https://<ARTEMIS_HOST>/main/hijack?key=....
+```
 For information on the fields, state and actions please check [[Hijacks, States and Actions]].
 
-You can use the embedded mouse-hover tooltip for more information on the fields. Regarding the Hijacks table, the following auxiliary actions are supported:
+You can use the embedded mouse-hover tooltip for more information on the fields, states and actions. Regarding the Hijacks table, the following auxiliary actions are supported:
 * Select and perform actions on multiple hijacks using the control above the table (Apply/Clear).
 * (De)activate "Live Update" via the button at the top right of the page.
 * Select past time threshold for viewing Hijacks, based on their Time Detected field using the controls at the top left of the page (Past 1h,..,Custom).
@@ -373,18 +378,6 @@ You can use the embedded mouse-hover tooltip for more information on the fields.
 * Use the filters on Prefix, Type and Hijacker AS to filter the hijacks against, using the empty fields under the table.
 * Display all distinct values for the prefixes and hijacker ASes that are present in the hijacks.
 * Get information on the current timezone based on which timestamps are displayed at the bottom right of the table.
-
-Upon viewing a selected hijack event, the ADMIN user can use the following buttons:
-* Resolve: The hijack has finished (by successful mitigation or other actions). It marks the Time Ended
-field and sets an ongoing or under mitigation hijack to resolved state. A resolve action is an implicit confirmation of the hijack event as a true positive (sets "acknowledge" to true).
-* Mitigate: Start the mitigation process for this hijack. It sets the Mitigation Started field and sets an ongoing
-hijack to under mitigation state. Note that the mitigation micro-service should be active for this to work.
-* Ignore: the hijack may have finished or not, but the user chooses to ignore it. It sets an ongoing or under mitigation hijack to ignored state. An ignore action is an implicit confirmation of the hijack event as a false positive (sets "acknowledge" to false: *note that the latter is under development in [this PR](https://github.com/FORTH-ICS-INSPIRE/artemis/pull/73)*, for now it is set to true until the new release).
-* Acknowledge: mark the hijack as a true positive (orthogonal to the other actions). When it is set to false it is considered a false positive until mitigated, resolved or marked explicitly.
-
-**NOTE: Every hijack event should eventually be either resolved or ignored by an ADMIN user.** 
-
-The VIEWER use can see the status of a hijack but cannot activate any buttons.
 
 # Invoking multiple detectors [optional]
 You can instruct the tool to run multiple instances of the detector micro-service in the supervisor's configuration. To do this you should modify the detection section in the configuration file that is located at `local_configs/backend/supervisor.d/services.conf`. A simple example to initiate 4 detection instances:
