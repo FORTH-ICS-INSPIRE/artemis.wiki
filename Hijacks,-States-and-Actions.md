@@ -1,7 +1,41 @@
 **UNDER CONSTRUCTION**
 
-## Overview
-TBD
+## BGP hijack information
+* **Time Detected**:
+  The time when a hijack event was first detected by the system.
+* **Status**:
+  TBD
+* **Prefix** (IPv4/IPv6):
+  TBD
+* **Type**:
+  See [Classification of hijacks](#classification-of-hijacks).
+* **Hijacker AS**:
+  TBD
+* **Number of Peers Seen**:
+  TBD
+* **Number of ASes Infected**:
+  TBD
+* Additional information under "More" tab:
+    * **Matched**:
+      TBD
+    * **Config**:
+      TBD
+    * **Key**:
+      TBD
+    * **Time Started**:
+      TBD
+    * **Time Ended**:
+      TBD
+    * **Last Update**:
+      TBD
+    * **Mitigation Started**:
+      TBD
+    * **Display Peers**:
+      TBD
+    * **Comment**:
+      TBD
+    * **Relaed BGP Updates**:
+      TBD
 
 ## Classification of hijacks
 In general, we classify hijack events according to the 3D taxonomy that we describe in [our paper](https://www.inspire.edu.gr/wp-content/pdfs/artemis_TON2018.pdf), as we explain in the following.
