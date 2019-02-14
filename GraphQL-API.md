@@ -30,7 +30,7 @@ You can access the GraphQL API endpoint at `/api/graphql`. The schemas are auto-
 
 **Examples**
 
-Query on `bgp_updates` table:
+Query on `bgp_updates` table for all fields:
 
 ```
 curl -k -X POST -H "Content-Type: application/json" -H "Authorization":"Bearer "$access_token https://url/jwt/auth -d @query.json
@@ -60,13 +60,96 @@ Where `query.json` file includes:
 }
 ```
 
+Query on `hijacks` table for all fields:
+
+```
+curl -k -X POST -H "Content-Type: application/json" -H "Authorization":"Bearer "$access_token https://url/jwt/auth -d @query.json
+```
+
+Where `query.json` file includes:
+
+```
+{
+"query": 
+"query {
+  view_hijacks(limit: 10, order_by: {time_last: desc}) {
+    active
+    comment
+    configured_prefix
+    hijack_as
+    ignored
+    key
+    mitigation_started
+    num_asns_inf
+    num_peers_seen
+    outdated
+    peers_seen
+    peers_withdrawn
+    prefix
+    resolved
+    seen
+    time_detected
+    time_ended
+    time_last
+    time_started
+    timestamp_of_config
+    type
+    under_mitigation
+    withdrawn
+  }
+}"
+}
+```
+
 For subscriptions you need to use WebSockets.
-
-
-### UNDER CONSTRUCTION
 
 **GraphQL Console**
 
-You can enabled GraphQL console in `.env` by setting `HASURA_CONSOLE` to `true`. Afterwards, you can restart your tool and access the console at `/api/console`.
+You can enable GraphQL console in `.env` by setting `HASURA_CONSOLE` to `true`. Afterwards, you should configure `nginx.conf` to proxy to the console on a specific port and `docker-compose.yaml` to map the `nginx` container port to the supervisors.
 
-There you can generate your queries that you are going to use and mess around with the table definitions.
+Changes in `nginx.conf` to proxy hasura console to port 32000:
+
+```
+    server {
+        listen 32000 ssl;
+        resolver localhost;
+        error_page 497  https://$host:$server_port$request_uri;
+
+        location / {
+            proxy_pass http://graphql:8080/;
+            proxy_redirect off;
+            proxy_http_version 1.1;
+            proxy_set_header Host $host:$server_port;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header Upgrade $http_upgrade;
+            proxy_set_header Connection "upgrade";
+            proxy_set_header X-Forwarded-Ssl on;
+        }
+
+        ssl_certificate /etc/nginx/certs/cert.pem;
+        ssl_certificate_key /etc/nginx/certs/key.pem;
+
+        gzip on;
+        gzip_proxied any;
+        gzip_types
+            text/css
+            text/javascript
+            text/xml
+            text/plain
+            application/javascript
+            application/x-javascript
+            application/json;
+    }
+```
+
+Changes to `docker-compose.yaml` to map port and make it accessible.
+
+```
+            - 32000
+        ports:
+            - "80:80"
+            - "443:443"
+            - "32000:32000"
+```
+
+After these changes you can connect to the console using the `X-Hasura-Access-Key` when prompt. There you can generate your queries that you are going to use and mess around with the table definitions.
