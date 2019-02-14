@@ -601,17 +601,12 @@ This will pull the latest master code and will correctly
 set docker-compose.yaml versions.
 
 Note that if you want to work with the bleeding edge on master you need
-to comment out the lines:
+to set the SYSTEM_VERSION in .env equal to "latest".
+Make sure that you also do a 
 ```
-image: inspiregroup/artemis-backend:${SYSTEM_VERSION}
-image: inspiregroup/artemis-frontend:${SYSTEM_VERSION}
+docker-compose pull
 ```
-in docker-compose.yaml, and replace them with:
-```
-image: inspiregroup/artemis-backend:latest
-image: inspiregroup/artemis-frontend:latest
-```
-The default SYSTEM_VERSION is set in .env.
+to make sure that you are not running an outdated version of the tool.
 
 *WARNING: If the change requires a DB upgrade (will be noted in the release), please check the next
 section before doing:*
