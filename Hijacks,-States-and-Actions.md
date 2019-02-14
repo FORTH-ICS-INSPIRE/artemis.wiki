@@ -4,7 +4,7 @@
 * **Time Detected**:
   The time when a hijack event was first detected by the system.
 * **Status**:
-  See [[Hijack states]](hijack-states).
+  See [Hijack states](#hijack-states).
 * **Prefix** (IPv4/IPv6):
   The hijacked prefix.
 * **Type**:
