@@ -127,7 +127,7 @@ Rules are the "heart" of the ARTEMIS configuration logic, since they constitute 
   ```
   origin_asns: '*'
   ```
-   This will monitor the selected prefixes but **will not issue any hijack alerts other than potential sub-prefix hijacks** (where the hijacked prefix is a sub-prefix of one of the selected ones). **Note**: the wildcard support is under work in [this PR](https://github.com/FORTH-ICS-INSPIRE/artemis/pull/62).
+   This will monitor the selected prefixes but **will not issue any hijack alerts other than potential sub-prefix hijacks** (where the hijacked prefix is a sub-prefix of one of the selected ones).
 * **neighbors**: the list of the ASNs of the neighbors of the aforementioned networks (owning the origin ASNs) that are allowed to advertise the aforementioned prefixes (can be lists themselves). Example:
   ```
   neighbors:
