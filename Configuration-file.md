@@ -1,3 +1,11 @@
+Table of Contents
+* [Overview](#overview)
+* [Prefixes](#prefixes)
+* [Monitors](#monitors)
+* [ASNs](#asns)
+* [Rules](#rules)
+  * [Examples](#examples)
+
 ## Overview
 The ARTEMIS configuration file (config.yaml) is written in YAML (for an ultra-fast intro to its syntax, please check [here](https://learn.getgrav.org/advanced/yaml)). It is contained by default under:
 ```
@@ -157,7 +165,7 @@ Full example:
     - *my_neighbor_list
   mitigation: manual
 ```
-### Rule (and hijack) examples
+### Examples
 
 #### Fake origin (+ exact-prefix)
 * Rule:
