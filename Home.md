@@ -382,12 +382,6 @@ hijack to under mitigation state. Note that the mitigation micro-service should 
 * Ignore: the hijack may have finished or not, but the user chooses to ignore it. It sets an ongoing or under mitigation hijack to ignored state. An ignore action is an implicit confirmation of the hijack event as a false positive (sets "acknowledge" to false: *note that the latter is under development in [this PR](https://github.com/FORTH-ICS-INSPIRE/artemis/pull/73)*, for now it is set to true until the new release).
 * Acknowledge: mark the hijack as a true positive (orthogonal to the other actions). When it is set to false it is considered a false positive until mitigated, resolved or marked explicitly.
 
-Note that only the following state transitions are enabled:
-* ongoing (--> under mitigation) (--> outdated) --> resolved
-* ongoing (--> under mitigation) (--> outdated) --> ignored
-* ongoing (--> under mitigation) --> withdrawn (--> outdated) (--> resolved)
-* ongoing (--> under mitigation) --> withdrawn (--> outdated) (--> ignored)
-
 **NOTE: Every hijack event should eventually be either resolved or ignored by an ADMIN user.** 
 
 The VIEWER use can see the status of a hijack but cannot activate any buttons.
