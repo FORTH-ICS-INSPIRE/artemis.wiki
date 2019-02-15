@@ -567,10 +567,14 @@ docker-compose down
 git pull origin master
 ```
 This will pull the latest master code and will correctly
-set docker-compose.yaml versions.
+set docker-compose.yaml versions. **Note that to avoid merge conflicts in general
+we have recommended decoupling your local configurations from the upstream changes.
+However, we would recommend keeping an eye out for any upstream changes that are related
+to best practices for the configuration files.**
 
 Note that if you want to work with the bleeding edge on master you need
-to set the SYSTEM_VERSION in .env equal to "latest".
+to set the SYSTEM_VERSION in .env equal to "latest". However, stability is not guaranteed
+in this context!
 Make sure that you also do a 
 ```
 docker-compose pull
@@ -580,18 +584,18 @@ to make sure that you are not running an outdated version of the tool.
 *WARNING: If the change requires a DB upgrade (will be noted in the release), please check the next
 section before doing:*
 ```
-docker-compose up -d
+docker-compose -f ... up -d
 ```
 
-If you want to change things at your local source code, and need to build your custom containers,
-you can use the following lines instead (for backend and frontend containers, respectively):
+**OPTIONAL**: If you want to change things at your local source code, and need to build your custom 
+frontend and backenf containers, you can use the following lines instead (for backend and frontend containers, respectively):
 ```
 build: ./backend
 build: ./frontend
 ```
 Custom building can be triggered with:
 ```
-docker-compose build
+docker-compose -f ... build
 ```
 
 # Migrating an existing DB to a new version
