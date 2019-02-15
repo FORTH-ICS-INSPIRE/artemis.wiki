@@ -32,7 +32,7 @@ smtps_handler:
 ```
 Then, you can attach them to the already defined loggers based on their purpose. For example, backend loggers include:
 * artemis_logger: Output of all services
-* mail_logger: Triggered on new hijack events (targeted information to avoid spamming for mail services - **only** triggered on hijack events). For its current use, check [this line](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/backend/core/detection.py#L589).
+* mail_logger: Triggered on new hijack events (targeted information to avoid spamming for mail services - **only** triggered on hijack events). For its current use, check [this line](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/backend/core/detection.py#L642).
 * hijack_logger: Same as above
 * taps_logger: Logger for the monitoring services
 
