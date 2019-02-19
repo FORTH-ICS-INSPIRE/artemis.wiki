@@ -567,7 +567,10 @@ docker-compose down
 git pull origin master
 ```
 This will pull the latest master code and will correctly
-set docker-compose.yaml versions. **Note that to avoid merge conflicts in general
+set docker-compose.yaml versions. Alternatively, you can simply set the 
+SYSTEM_VERSION in the .env file to "release-XXXX".
+
+**Note that to avoid merge conflicts in general
 we have recommended decoupling your local configurations from the upstream changes.
 However, we would recommend keeping an eye out for any upstream changes that are related
 to best practices for the configuration files.**
@@ -609,6 +612,13 @@ ARTEMIS version upgrade workflow.
 If everything rolled down correctly (according to the logs), you will see that the migration process was successful
 and ARTEMIS will be able to start correctly with "up -d".
 If something fails, please contact the ARTEMIS team.
+
+After booting ARTEMIS, please do not forget to re-execute the following commands in case you need backups:
+```
+docker-compose exec postgres bash
+crond
+exit
+```
 
 # Adding new ARTEMIS tests
 The following [file](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/backend/testing/messages.json) needs to be updated. Details to follow.
