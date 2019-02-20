@@ -12,7 +12,7 @@ Ctrl-c
 docker-compose run postgres
 # from new terminal, attach to running container:
 docker exec -ti artemis_postgres_run_1 bash
-# make the restoration
+# make the restoration (ATTENTION: check that [this file](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/other/db/data/restore.sql) has the correct credentials, db name and db.tar location first!)
 psql -U <artemis_user> -d <artemis_db> < docker-entrypoint-initdb.d/data/restore.sql
 # from new terminal, stop and remove postgres container:
 docker stop artemis_postgres_run_1
