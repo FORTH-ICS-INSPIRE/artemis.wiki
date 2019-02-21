@@ -39,12 +39,21 @@ Then, follow the next steps:
    ```
    bash-4.4# psql -U <artemis_user> -d <artemis_db> < docker-entrypoint-initdb.d/data/restore.sql
    ```
-
-# from new terminal, stop and remove postgres container:
-docker stop artemis_postgres_run_1
-docker rm artemis_postgres_run_1
-# make sure everything is clean
-docker-compose down
-# start ARTEMIS normally
-# ...
-```
+   ignore the presented errors.
+8. exit the postgres container:
+   ```
+   bash-4.4# exit 
+   ```
+9. stop and remove postgres container:
+   ```
+   docker stop artemis_postgres_run_1
+   docker rm artemis_postgres_run_1
+   ```
+10. make sure everything is clean
+    ``` 
+    docker-compose down
+    ```
+11. start ARTEMIS normally
+    ```
+    docker-compose -f ... up -d
+    ```
