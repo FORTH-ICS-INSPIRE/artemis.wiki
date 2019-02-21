@@ -42,7 +42,13 @@ Then, follow the next steps:
    ```
    bash-4.4# psql -U <artemis_user> -d <artemis_db> < docker-entrypoint-initdb.d/data/restore.sql
    ```
-   ignore the presented errors.
+   Ignore the presented errors, since they do not affect the correctness of the db. You should see something like the following:
+   ```
+   WARNING: errors ignored on restore: ...
+   You are now connected to database "artemis_db" as user "artemis_user".
+   ALTER DATABASE
+   bash-4.4#
+   ```
 8. exit the postgres container:
    ```
    bash-4.4# exit 
