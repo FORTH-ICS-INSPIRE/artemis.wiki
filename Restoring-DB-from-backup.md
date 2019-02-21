@@ -1,21 +1,45 @@
-**WARNING**: We have tested the following progress in an older DB version. In case you encounter any issues please contact the ARTEMIS team. Feel free to edit this page accordingly.
+In case you encounter any issues please contact the ARTEMIS team. Feel free to edit this page accordingly.
 
-ATTENTION: First, check that [this file](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/other/db/data/restore.sql) has the correct credentials, db name and db.tar location. Make sure that you apply a volume mapping for the file in the postgres container.
-```
-# stop/exit ARTEMIS
-docker-compose down
-# start backend container to use for data cleaning
-docker run --rm -ti --entrypoint="bash" -v "$(pwd)/postgres-data-current:/tmp/data" artemis_backend
-# delete postgres-data folders from within the container
-rm -rf /tmp/data/*
-# exit the container
-Ctrl-c 
-# initiate postgres container
-docker-compose run postgres
-# from new terminal, attach to running container:
-docker exec -ti artemis_postgres_run_1 bash
-# make the restoration
-psql -U <artemis_user> -d <artemis_db> < docker-entrypoint-initdb.d/data/restore.sql
+ATTENTION: First, check that [this file](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/other/db/data/restore.sql) has the correct credentials, db name and db.tar location. Volume mappings exist already in the [docker-compose file](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/docker-compose.yaml#L123) (for backup and current data, as well as db configuration and scripts).
+
+Then, follow the next steps:
+1. shutdown ARTEMIS
+   ```
+   docker-compose down
+   ```
+2. start backend container to use for cleaning the current data (docker has root access already) (*NOTE: if you already have root access as a user, just do rm -rf postgres-data-current/* and proceed to step 5*):
+   ```
+   docker run --rm -ti --entrypoint="bash" -v "$(pwd)/postgres-data-current:/tmp/data" artemis_backend
+   ```
+3. delete postgres-data folders from within the container
+   ```
+   root@4b9830aa0fff:~# rm -rf /tmp/data/*
+   ```
+4. exit the container
+   ```
+   root@4b9830aa0fff:~# exit
+   ```
+5. initiate postgres container
+   ```
+   docker-compose run postgres
+   ```
+   Now the postgres container is running. Leave the current terminal open.
+6. from a new terminal, attach to running postgres container. To first see the name of the container, do:
+   ```
+   $ docker-compose ps
+         Name                       Command              State    Ports  
+   -------------------------------------------------------------------------
+   artemis_postgres_run_1   docker-entrypoint.sh postgres   Up      5432/tcp
+   ```
+   and then attach:
+   ```
+   docker exec -ti artemis_postgres_run_1 bash
+   ```
+7. perform the restoration:
+   ```
+   bash-4.4# psql -U <artemis_user> -d <artemis_db> < docker-entrypoint-initdb.d/data/restore.sql
+   ```
+
 # from new terminal, stop and remove postgres container:
 docker stop artemis_postgres_run_1
 docker rm artemis_postgres_run_1
