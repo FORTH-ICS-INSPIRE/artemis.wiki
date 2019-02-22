@@ -35,6 +35,12 @@ prefixes:
         - ...
         - <IPv4|IPv6_prefix_N>
 ```
+Note that from release 1.1.1 onwards, you can use prefix aggregation operators, as defined in [RFC2622](https://tools.ietf.org/html/rfc2622), to minimize the number of prefixes you have to define in the configuration.
+Currently the following operators are supported (**ATTENTION**: use these operators with caution (e.g., a /8^- contains 2^(32-8) prefixes!)):
+* ^- is the exclusive more specifics operator; it stands for the more specifics of the address prefix excluding the address prefix itself.  For example, 128.9.0.0/16^- contains all the more specifics of 128.9.0.0/16 excluding 128.9.0.0/16. 
+* ^+ is the inclusive more specifics operator; it stands for the more specifics of the address prefix including the address prefix itself.  For example, 5.0.0.0/8^+ contains all the more specifics of 5.0.0.0/8 including 5.0.0.0/8.
+* ^n where n is an integer, stands for all the length n specifics of the address prefix.  For example, 30.0.0.0/8^16 contains all the more specifics of 30.0.0.0/8 which are of length 16 such as 30.9.0.0/16.
+* ^n-m where n and m are integers, stands for all the length n to length m specifics of the address prefix.  For example, 30.0.0.0/8^24-32 contains all the more specifics of 30.0.0.0/8 which are of length 24 to 32 such as 30.9.9.96/28.
 
 ## Monitors
 This sections contains all monitors that will be used to provide feeds of BGP updates to the monitoring and detection components of ARTEMIS. Currently the following feeds are supported:
