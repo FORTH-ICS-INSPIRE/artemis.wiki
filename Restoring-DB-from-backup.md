@@ -32,15 +32,15 @@ Then, follow the next steps:
    $ docker-compose ps
          Name                       Command              State    Ports  
    -------------------------------------------------------------------------
-   artemis_postgres_run_1   docker-entrypoint.sh postgres   Up      5432/tcp
+   artemis_postgres_run_{container_id}   docker-entrypoint.sh postgres   Up      5432/tcp
    ```
    and then attach:
    ```
-   docker exec -ti artemis_postgres_run_1 bash
+   docker exec -ti artemis_postgres_run_{container_id} bash
    ```
 7. perform the restoration:
    ```
-   bash-4.4# psql -U <artemis_user> -d <artemis_db> < docker-entrypoint-initdb.d/data/restore.sql
+   bash-4.4# psql -U artemis_user -d artemis_db < docker-entrypoint-initdb.d/data/restore.sql
    ```
    Ignore the presented errors, since they do not affect the correctness of the db. You should see something like the following:
    ```
@@ -55,8 +55,8 @@ Then, follow the next steps:
    ```
 9. stop and remove postgres container:
    ```
-   docker stop artemis_postgres_run_1
-   docker rm artemis_postgres_run_1
+   docker stop artemis_postgres_run_{container_id}
+   docker rm artemis_postgres_run_{container_id}
    ```
 10. make sure everything is clean
     ``` 
