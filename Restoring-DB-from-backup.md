@@ -7,10 +7,11 @@ Then, follow the next steps:
    ```
    docker-compose down
    ```
-2. start backend container to use for cleaning the current data (docker has root access already) (*NOTE: if you already have root access as a user, just do the following command and proceed to step 5:*) 
+2. If you already have root access, just do the following command and proceed to step 5:
    ```
    rm -rf postgres-data-current/*
-   ``` 
+   ```
+   otherwise start backend container to use for cleaning the current data (docker has root access already), and proceed:
    ```
    docker run --rm -ti --entrypoint="bash" -v "$(pwd)/postgres-data-current:/tmp/data"  inspiregroup/artemis-backend
    ```
