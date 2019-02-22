@@ -12,7 +12,7 @@ Then, follow the next steps:
    rm -rf postgres-data-current/*
    ``` 
    ```
-   docker run --rm -ti --entrypoint="bash" -v "$(pwd)/postgres-data-current:/tmp/data" artemis_backend
+   docker run --rm -ti --entrypoint="bash" -v "$(pwd)/postgres-data-current:/tmp/data"  inspiregroup/artemis-backend
    ```
 3. delete postgres-data folders from within the container
    ```
