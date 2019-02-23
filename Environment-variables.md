@@ -42,7 +42,7 @@ SUPERVISOR_HOST=backend
 SUPERVISOR_PORT=9001
 ```
 
-# Monitor-specific configs
+## Monitor-specific configs
 Unique ID to be used for RIPE RIS BGP update streaming (recommended: use ASN)
 ```
 RIS_ID=8522
@@ -113,3 +113,4 @@ Note that at the current time, it is not advised to move the `.env` file to anot
 ```
 env $(cat path/to/env) docker-compose up
 ```
+For more information please check also [this issue](https://github.com/FORTH-ICS-INSPIRE/artemis/issues/96).
