@@ -1,7 +1,7 @@
 This page contains information about the env variables set in the [.env file](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/.env).
 
-## Docker specific configs (use only letters and numbers for the project name)
-Prefix for the container names:
+## Docker specific configs
+Prefix for the container name (use only letters and numbers for the project name):
 ```
 COMPOSE_PROJECT_NAME=artemis
 ```
