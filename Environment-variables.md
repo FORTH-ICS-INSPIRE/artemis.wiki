@@ -1,3 +1,5 @@
+This page contains information about the env variables set in the [.env file](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/.env).
+
 ## Docker specific configs (use only letters and numbers for the project name)
 Prefix for the container names:
 ```
@@ -5,7 +7,15 @@ COMPOSE_PROJECT_NAME=artemis
 ```
 Current version of the Database; used for migrations:
 ```
-DB_VERSION=6
+DB_VERSION=8
+```
+Enabled GUI:
+```
+GUI_ENABLED=true
+```
+System version (tags are automatically appended to the containers):
+```
+SYSTEM_VERSION=release-1.1.0
 ```
 
 ## Global configs
@@ -22,15 +32,20 @@ Postgres IP:
 ```
 POSTGRES_HOST=postgres
 ```
-Webapp IP and PORT:
+Webapp IP:
 ```
 WEBAPP_HOST=frontend
-FLASK_PORT=8000
 ```
 Supervisor IP and PORT:
 ```
 SUPERVISOR_HOST=backend
 SUPERVISOR_PORT=9001
+```
+
+# Monitor-specific configs
+Unique ID to be used for RIPE RIS BGP update streaming (recommended: use ASN)
+```
+RIS_ID=8522
 ```
 
 ## DB connection details (used by all containers)
@@ -48,15 +63,15 @@ DB_SCHEMA=public
 ```
 
 ## Frontend details
-Artemis version:
-```
-SYSTEM_VERSION=1.0
-```
 Listening address for frontend container (this is mapped from nginx so it can be left as is):
 ```
 MACHINE_IP=0.0.0.0
 ```
-Default credentials for admin user:
+Port where Flask listens to:
+```
+FLASK_PORT=8000
+```
+Default credentials for admin user (**WARNING: please change the default ones before deploying!**):
 ```
 ADMIN_USER=admin
 ADMIN_PASS=admin123
@@ -68,26 +83,33 @@ JS_VERSION=0.1.0
 ```
 
 ## Rabbitmq
-RabbitMQ user and password (WARNING: if you change you should update the connection credentials in source code):
+RabbitMQ user and password:
 ```
 RABBITMQ_DEFAULT_USER=guest
 RABBITMQ_DEFAULT_PASS=guest
 ```
 
 ## Hasura
-Enable/Disable hasura CLI page:
+Enable/Disable hasura CLI:
 ```
 HASURA_CONSOLE=false
 ```
 
 ## Secret Keys
-Master password for Hasura:
+Master password for Hasura (**WARNING: please change the default one before deploying!**):
 ```
 HASURA_SECRET_KEY=@rt3m1s.
 ```
-Secret keys and password salt (WARNING: please change the default ones before deploying):
+Secret keys and password salt (**WARNING: please change the default ones before deploying**):
 ```
 JWT_SECRET_KEY=44fe431cdc896ccab691ad0599f4e0a12690ce1ededebe57b825823bc6b4d24f
 FLASK_SECRET_KEY=76f8bae45e807865955344c1a58882d38c8ceb4f855f58091642b7d48290af97
 SECURITY_PASSWORD_SALT=06a4b397fc7045eac527c2aec3ff46cee5ce30016c760f238c26e79902fe67b6
+```
+
+## Notes on decoupling env file from current location
+Note that at the current time, it is not advised to move the `.env` file to another folder because it is still an ongoing issue to support external .env files in the docker-compose repository
+[docker/compose#6170](https://github.com/docker/compose/issues/6170). However, since we deal with environment variables, you can delete the `.env` file and actually import them through another script that is located somewhere else. if [this issue](https://github.com/docker/compose/pull/6535) gets merged, then you can use a different env file with --env-file. Otherwise, you can run it with something like:
+```
+env $(cat path/to/env) docker-compose up
 ```
