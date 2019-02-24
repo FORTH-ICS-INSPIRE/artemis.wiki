@@ -20,7 +20,7 @@ Table of Contents
 * [Viewing ARTEMIS state](#viewing-artemis-state)
 * [Viewing BGP Updates](#viewing-bgp-updates)
 * [Viewing and acting on BGP Hijacks](#viewing-and-acting-on-bgp-hijacks)
-* [Invoking multiple detectors [optional]](#invoking-multiple-detectors-optional)
+* [Invoking multiple detectors/db clients [optional]](#invoking-multiple-detectorsdb-clients-optional)
 * [CLI controls [optional]](#cli-controls-optional)
 * [Receiving BGP feed from local router/route reflector/BGP monitor via exaBGP](#receiving-bgp-feed-from-local-routerroute-reflectorbgp-monitor-via-exabgp)
 * [Replaying history](#replaying-history)
@@ -379,10 +379,16 @@ You can use the embedded mouse-hover tooltip for more information on the fields,
 * Display all distinct values for the prefixes and hijacker ASes that are present in the hijacks.
 * Get information on the current timezone based on which timestamps are displayed at the bottom right of the table.
 
-# Invoking multiple detectors [optional]
-You can instruct the tool to run multiple instances of the detector micro-service in the supervisor's configuration. To do this you should modify the detection section in the configuration file that is located at `local_configs/backend/supervisor.d/services.conf`. A simple example to initiate 4 detection instances:
+# Invoking multiple detectors/db clients [optional]
+You can instruct the tool to run multiple instances of the detector/database micro-service in the supervisor's configuration. To do this you should modify the detection section in the configuration file that is located at `local_configs/backend/supervisor.d/services.conf`. A simple example to initiate 4 detection instances:
 ```
 [program:detection]
+process_name=%(program_name)s_%(process_num)02d
+numprocs=4
+```
+or for database:
+```
+[program:database]
 process_name=%(program_name)s_%(process_num)02d
 numprocs=4
 ```
