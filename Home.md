@@ -26,6 +26,7 @@ Table of Contents
 * [Replaying history](#replaying-history)
 * [GraphQL API](#graphql-api)
 * [Configuring backups](#configuring-backups)
+* [Auto-clean non-hijack BGP Updates](#auto-clean-non-hijack-BGP-updates)
 * [Stopping and exiting ARTEMIS](#stopping-and-exiting-artemis)
 * [Upgrading ARTEMIS to a new version](#upgrading-artemis-to-a-new-version)
 * [Migrating an existing DB to a new version](#migrating-an-existing-db-to-a-new-version)
