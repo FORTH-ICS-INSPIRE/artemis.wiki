@@ -48,7 +48,7 @@ Unique ID to be used for RIPE RIS BGP update streaming (recommended: use ASN)
 RIS_ID=8522
 ```
 
-## DB connection details (used by all containers)
+## DB details (used by all containers)
 Database IP and PORT:
 ```
 DB_HOST=postgres
@@ -60,6 +60,11 @@ DB_NAME=artemis_db
 DB_USER=artemis_user
 DB_PASS=Art3m1s
 DB_SCHEMA=public
+```
+Database auto-backup (true or false) and auto-clean (how many hours before to remove)  of non-hijack BGP updates:
+```
+DB_AUTOCLEAN=24
+DB_BACKUP=true
 ```
 
 ## Frontend details
