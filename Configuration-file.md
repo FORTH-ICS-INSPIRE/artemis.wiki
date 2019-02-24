@@ -142,7 +142,7 @@ Rules are the "heart" of the ARTEMIS configuration logic, since they constitute 
   ```
   origin_asns: '*'
   ```
-   This will monitor the selected prefixes but **will not issue any hijack alerts other than potential sub-prefix hijacks** (where the hijacked prefix is a sub-prefix of one of the selected ones).
+   This will monitor the selected prefixes but **will not issue any hijack alerts other than potential sub-prefix or policy violation hijacks** (where the hijacked prefix is a sub-prefix of one of the selected ones).
 * **neighbors**: the list of the ASNs of the neighbors of the aforementioned networks (owning the origin ASNs) that are allowed to advertise the aforementioned prefixes (can be lists themselves). Example:
   ```
   neighbors:
@@ -160,6 +160,20 @@ Rules are the "heart" of the ARTEMIS configuration logic, since they constitute 
      'prefix': <hijacked_prefix>
      ```
      Based on this information, you can run a custom script that de-aggregates the prefix (if possible), or outsources mitigation to an external domain. **These functions are not supported for all networks, but should be customly built by the operator, in case automated mitigation is required.**
+* **policies**: the policies that apply to this rule. Currently we support the no-export policy, which can be configured as follows:
+   ```
+   policies:
+      - 'no-export'
+   ```
+   This means that if we see a path with length > 3, of the form:
+   ```
+   [origin, neighbor, other_as, monitor]
+   ```
+   we trigger an alert on the 4th hijack dimension (policies), since this means that the neighbor of the origin leaked the prefix to an AS that it should not. Paths with length <= 23 are not triggering any alerts since such paths:
+   ```
+   [origin, neighbor, monitor]
+   ```
+   are considered benign (the neighbor is allowed to export the route to a passive monitoring service). **NOTE: since this is a new feature, we would appreciate feedback on how it should work in different operational environments.**
 
 
 Full example:
@@ -174,7 +188,7 @@ Full example:
 ```
 ### Examples
 
-#### Fake origin (+ exact-prefix)
+#### Fake origin (+ exact-prefix): E|0|-|-
 * Rule:
   ```
   - prefixes:
@@ -194,7 +208,7 @@ Full example:
   [...,B,A,P]
   ```
 
-#### Legal origin, fake first hop neighbor (+exact-prefix)
+#### Legal origin, fake first hop neighbor (+exact-prefix): E|1|-|-
 * Rule:
   ```
   - prefixes:
@@ -213,7 +227,7 @@ Full example:
   [...,B,A,P]
   ```
 
-#### Sub-prefix
+#### Sub-prefix: S|*|-|-
 * Rule:
   ```
   - prefixes:
@@ -232,7 +246,7 @@ Full example:
   [...,B,A,P]
   ```
 
-#### Squatting
+#### Squatting: Q|0|-|-
 * Rule:
   ```
   - prefixes:
@@ -246,6 +260,23 @@ Full example:
   ```
   None
   ```
+
+### No export policy violation: : *|*|-|L
+* Rule:
+  ```
+  - prefixes:
+      - P
+    origin_asns:
+      - A
+    neighbors:
+      - B
+    policies:
+      - 'no-export'
+    mitigation: manual
+  ```
+* Sample BGP update triggering the hijack:
+  ```
+  [...,D,B,A,P]
 
 #### Legal wildcarded origin (with sub-prefix hijack)
 * Rule:
