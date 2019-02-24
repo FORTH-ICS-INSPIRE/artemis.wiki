@@ -46,7 +46,7 @@ Table of Contents
       is the same as [[here]](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki/BGP-update-information)).
 
 ## Classification of hijacks
-In general, we classify hijack events according to the 3D taxonomy that we describe in [our paper](https://www.inspire.edu.gr/wp-content/pdfs/artemis_TON2018.pdf), as we explain in the following.
+In general, we classify hijack events according to the 3D taxonomy that we describe in [our paper](https://www.inspire.edu.gr/wp-content/pdfs/artemis_TON2018.pdf), plus an additional "policy violation" dimension, as we explain in the following.
 
 ### Prefix dimension
 How a hijacker manipulates a prefix. Can be:
