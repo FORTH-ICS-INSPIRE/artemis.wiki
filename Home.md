@@ -616,7 +616,7 @@ If something fails, please contact the ARTEMIS team.
 After booting ARTEMIS, please do not forget to re-execute the following commands in case you need backups:
 ```
 docker-compose exec postgres bash
-crond
+cron
 exit
 ```
 
