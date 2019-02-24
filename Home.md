@@ -532,16 +532,22 @@ Please check [[GraphQL API]].
 
 # Configuring backups
 
-You can enable daily backups by changed the `DB_BACKUP` environment variable inside `.env` to true:
-
+You can enable daily backups by changing the `DB_BACKUP` environment variable inside `.env` to true:
+```
+DB_BACKUP=true
+```
 The DB will then be regularly backed up (daily) in folder postgres-data-backup.
 
 Restoring a backed up DB: Please check [[Restoring DB from backup]].
 
 # Auto-clean non-hijack BGP Updates
 
-You can decide if you want to delete all unwanted BGP updates by setting `DB_AUTOCLEAN` environment variable
-a time window (in hours) in which ARTEMIS keeps benign BGP updates.
+You can decide if you want to delete all old unwanted (non-hijack) BGP updates by setting the `DB_AUTOCLEAN` environment variable; this marks a time window (in hours) in which ARTEMIS keeps benign BGP updates. E.g.,
+```
+DB_AUTOCLEAN=24
+```
+means that any non-hijack updates older than 24 hours will be deleted by the system.
+The default value is false (no deletion).
 
 # Stopping and exiting ARTEMIS
 
