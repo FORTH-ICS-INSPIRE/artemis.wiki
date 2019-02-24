@@ -8,7 +8,7 @@ Please feel free to contribute with up-to-date/complete information!**
 
 Table of Contents
 * [The basic logic of ARTEMIS](#the-basic-logic-of-artemis)
-* [Configuring ARTEMIS](#configuring-artemis)  
+* [Configuring ARTEMIS](#configuring-artemis)
 * [Starting ARTEMIS](#starting-artemis)
 * [Configuring logging and accessing ARTEMIS logs](#configuring-logging-and-accessing-artemis-logs)
 * [Using the web application](#using-the-web-application)
@@ -525,18 +525,17 @@ The following steps need to be done for ARTEMIS to replay these records in a str
 Please check [[GraphQL API]].
 
 # Configuring backups
-Before booting ARTEMIS, make sure that the other/postgres-backup.sh script
-is configured with the proper DB_USER and DB_NAME (if not, please adjust accordingly).
 
-After booting ARTEMIS, please execute the following commands:
-```
-docker-compose exec postgres bash
-crond
-exit
-```
+You can enable daily backups by changed the `DB_BACKUP` environment variable inside `.env` to true:
+
 The DB will then be regularly backed up (daily) in folder postgres-data-backup.
 
 Restoring a backed up DB: Please check [[Restoring DB from backup]].
+
+# Auto-clean non-hijack BGP Updates
+
+You can decide if you want to delete all unwanted BGP updates by setting `DB_AUTOCLEAN` environment variable
+a time window (in hours) in which ARTEMIS keeps benign BGP updates.
 
 # Stopping and exiting ARTEMIS
 
