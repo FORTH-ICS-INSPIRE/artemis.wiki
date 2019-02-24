@@ -625,13 +625,6 @@ If everything rolled down correctly (according to the logs), you will see that t
 and ARTEMIS will be able to start correctly with "up -d".
 If something fails, please contact the ARTEMIS team.
 
-After booting ARTEMIS, please do not forget to re-execute the following commands in case you need backups:
-```
-docker-compose exec postgres bash
-crond
-exit
-```
-
 # Adding new ARTEMIS tests
 The following [file](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/backend/testing/messages.json) needs to be updated. Details to follow.
 
