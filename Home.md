@@ -579,13 +579,20 @@ docker-compose down
 git pull origin master
 ```
 This will pull the latest master code and will correctly
-set docker-compose.yaml versions. Alternatively, you can simply set the 
-SYSTEM_VERSION in the .env file to "release-XXXX" (preferred: latest).
+set docker-compose.yaml versions.
 
-**Note that to avoid merge conflicts in general
+**ATTENTION: To work on a specific release the master code and the release version need to be compatible.
+Therefore, if you do not want to have access to the latest code, but work on a previous stable release, you need to do:**
+```
+git checkout tags/<release_id>
+```
+**Then, you can simply set the 
+SYSTEM_VERSION in the .env file to "release-XXXX".**
+
+Note that to avoid merge conflicts in general
 we have recommended decoupling your local configurations from the upstream changes.
 However, we would recommend keeping an eye out for any upstream changes that are related
-to best practices for the configuration files.**
+to best practices for the configuration files.
 
 **Make sure that you also do a** 
 ```
