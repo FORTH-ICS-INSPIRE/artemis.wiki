@@ -586,8 +586,8 @@ Therefore, if you do not want to have access to the latest code, but work on a p
 ```
 git checkout tags/<release_id>
 ```
-**Then, you can simply set the 
-SYSTEM_VERSION in the .env file to "release-XXXX".**
+**This will automatically set the
+SYSTEM_VERSION in the .env file to "release-XXXX", and sync the DB_VERSION. Always upgrade, never downgrade!**
 
 Note that to avoid merge conflicts in general
 we have recommended decoupling your local configurations from the upstream changes.
