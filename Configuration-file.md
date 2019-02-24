@@ -169,11 +169,11 @@ Rules are the "heart" of the ARTEMIS configuration logic, since they constitute 
    ```
    [origin, neighbor, other_as, monitor]
    ```
-   we trigger an alert on the 4th hijack dimension (policies), since this means that the neighbor of the origin leaked the prefix to an AS that it should not. Paths with length <= 23 are not triggering any alerts since such paths:
+   we trigger an alert on the 4th hijack dimension (policies), since this means that the neighbor of the origin leaked the prefix to an AS that it should not. Paths with length <= 3 are not triggering any alerts since such paths:
    ```
    [origin, neighbor, monitor]
    ```
-   are considered benign (the neighbor is allowed to export the route to a passive monitoring service). **NOTE: since this is a new feature, we would appreciate feedback on how it should work in different operational environments.**
+   are considered benign (the neighbor is allowed to export the route to a passive monitoring service). **NOTE: since this is a new feature, we would appreciate feedback on how it should work in different operational environments.** You can also omit this section, if not of interest to your setup.
 
 
 Full example:
