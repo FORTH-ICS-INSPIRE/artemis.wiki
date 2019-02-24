@@ -531,7 +531,7 @@ is configured with the proper DB_USER and DB_NAME (if not, please adjust accordi
 After booting ARTEMIS, please execute the following commands:
 ```
 docker-compose exec postgres bash
-cron
+crond
 exit
 ```
 The DB will then be regularly backed up (daily) in folder postgres-data-backup.
@@ -616,7 +616,7 @@ If something fails, please contact the ARTEMIS team.
 After booting ARTEMIS, please do not forget to re-execute the following commands in case you need backups:
 ```
 docker-compose exec postgres bash
-cron
+crond
 exit
 ```
 
