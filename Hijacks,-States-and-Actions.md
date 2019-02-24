@@ -61,25 +61,43 @@ How a hijacker manipulates the path to a prefix. Can be:
 * **Type-N (0)** hijack: the attacker fakes a link deep in the path (N=2: the 2nd hop is illegal, N=3: the 3rd hop is illegal, etc.)
 * **Type-U (0)** hijack: the attacker does not change the path at all (can be combined with a sub-prefix hijack).
 
+Currently, ARTEMIS issues '-' for Type-N/U attacks (not supported).
+
 ### Data plane dimension
 How an attacker manipulates the traffic leading to a prefix. Can be:
 * **Blackholing (B)** hijack: the attacker drops packets en-route.
 * **Imposture (I)** hijack: the attacker impersonates the services of a victim.
 * **Man-in-the-Middle (M)** hijack: the attacker intercepts (and potentially alters) traffic en-route.
 
+Currently, ARTEMIS issues '-' for these types of attacks (control-plane tool).
+
+### Policy dimension
+How an attacker manipulates BGP policies related to a prefix. Can be:
+* **Route leak due to no-export violation (L)** hijack: the attacker announces a no-export route to another (non-monitor) AS.
+
+Currently, besides 'L' (no-export violations), ARTEMIS issues '-' for other types of policy violations.
+
+
 ### Combinining dimensions
 In general, any potential hijack can be represented as a combination of the aforementioned dimensions:
 ```
-Prefix | Path | Data plane
+Prefix | Path | Data plane | Policy
 ```
 ARTEMIS currently detects the following combinations:
-* **S|0|-**: sub-prefix announced by illegal origin.
-* **S|1|-**: sub-prefix announced by seemingly legal origin, but with an illegal first hop.
-* **S|-|-**: not S|0|- or S|1|-, potential type-N or type-U hijack.
-* **E|0|-**: exact-prefix announced by illegal origin.
-* **E|1|-**: exact-prefix announced by seemingly legal origin, but with an illegal first hop.
-* **Q|0|-**: squatting hijack (is always '0' on the path dimension since any origin is illegal).
-* **E|-|-**: *not a hijack.*
+* **S|0|-|-**: sub-prefix announced by illegal origin.
+* **S|0|-|L**: sub-prefix announced by illegal origin and no-export policy violation.
+* **S|1|-|-**: sub-prefix announced by seemingly legal origin, but with an illegal first hop.
+* **S|1|-|L**: sub-prefix announced by seemingly legal origin, but with an illegal first hop and no-export policy violation.
+* **S|-|-|-**: not S|0|- or S|1|-, potential type-N or type-U hijack.
+* **S|-|-|L**: not S|0|- or S|1|-, potential type-N or type-U hijack and no-export policy violation.
+* **E|0|-|-**: exact-prefix announced by illegal origin.
+* **E|0|-|-|L**: exact-prefix announced by illegal origin and no-export policy violation.
+* **E|1|-|-**: exact-prefix announced by seemingly legal origin, but with an illegal first hop.
+* **E|1|-|L**: exact-prefix announced by seemingly legal origin, but with an illegal first hop and no-export policy violation.
+* **Q|0|-|-**: squatting hijack (is always '0' on the path dimension since any origin is illegal).
+* **Q|0|-|L**: squatting hijack (is always '0' on the path dimension since any origin is illegal) and no-export policy violation.
+* **E|-|-|-**: *not a hijack.*
+* **E|-|-|L**: no-export policy violation.
 
 ## Hijack states
 * **Ongoing**:
@@ -134,7 +152,7 @@ The VIEWER use can see the status of a hijack but cannot execute any actions (e.
 ## Example workflows
 **UNDER CONSTRUCTION!**
 
-### Example 1: S|0|- hijack with manual mitigation
+### Example 1: S|0|-|- hijack with manual mitigation
 1. Operator configures ARTEMIS rule:
    TBD
 2. ARTEMIS receives a BGP update of the form:
@@ -144,5 +162,5 @@ The VIEWER use can see the status of a hijack but cannot execute any actions (e.
 
 TBD
 
-### Example 2: False E|0|- hijack (false configuration)
+### Example 2: False E|0|-|- hijack (false configuration)
 TBD
