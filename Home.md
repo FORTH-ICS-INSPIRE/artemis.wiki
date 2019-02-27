@@ -214,7 +214,17 @@ docker-compose logs
 docker-compose -f ... logs
 ```
 **The addition of a -f flag after the logs keyword will provide you running logs.
-Checking them is important to see if sth went wrong. Consult also [[ARTEMIS-logging]]**.
+Checking them is important to see if something went wrong. Consult also [[ARTEMIS-logging]]**.
+If everything went ok you will see an output as follows (may differ if you open up the UI in parallel):
+```
+rabbitmq          | 2019-02-27 09:01:11.342 [info] <0.738.0> accepting AMQP connection <0.738.0> (172.21.0.4:43494 -> 172.21.0.2:5672)
+rabbitmq          | 2019-02-27 09:01:11.344 [info] <0.738.0> connection <0.738.0> (172.21.0.4:43494 -> 172.21.0.2:5672): user 'guest' authenticated and granted access to vhost '/'
+rabbitmq          | 2019-02-27 09:01:11.371 [info] <0.752.0> accepting AMQP connection <0.752.0> (172.21.0.4:43496 -> 172.21.0.2:5672)
+rabbitmq          | 2019-02-27 09:01:11.374 [info] <0.752.0> connection <0.752.0> (172.21.0.4:43496 -> 172.21.0.2:5672): user 'guest' authenticated and granted access to vhost '/'
+backend           | database - 2019-02-27 09:01:11,387 - INFO @ __init__: started
+rabbitmq          | 2019-02-27 09:01:11.404 [info] <0.763.0> accepting AMQP connection <0.763.0> (172.21.0.4:43498 -> 172.21.0.2:5672)
+rabbitmq          | 2019-02-27 09:01:11.411 [info] <0.763.0> connection <0.763.0> (172.21.0.4:43498 -> 172.21.0.2:5672): user 'guest' authenticated and granted access to vhost '/'
+```
 
 Extra services that you can use with ARTEMIS are:
 * exabgp: local exaBGP monitor
