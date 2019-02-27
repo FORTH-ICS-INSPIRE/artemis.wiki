@@ -245,6 +245,8 @@ Please check the corresponding wiki page [[ARTEMIS logging]].
 Visually, you can now configure, control and view ARTEMIS by logging in to https://<ARTEMIS_HOST>/login.
 The default ADMIN user can login with the credentials set in the .env variables.
 
+We recommend that you use the latest version of Chrome for the best ARTEMIS experience.
+
 # Registering users
 ```
 https://<ARTEMIS_HOST>/create_account
