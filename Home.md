@@ -205,6 +205,17 @@ docker-compose -f docker-compose.yaml -f docker-compose.<extra_service>.yaml up 
 ```
 runs in detached mode (-d, to run it as a daemon; recommended mode).
 
+**RECOMMENDATION: After starting ARTEMIS, always check the logs by running:**
+```
+docker-compose logs
+```
+**or**:
+```
+docker-compose -f ... logs
+```
+**The addition of a -f flag after the logs keyword will provide you running logs.
+Checking them is important to see if sth went wrong. Consult also [[ARTEMIS-logging]]**.
+
 Extra services that you can use with ARTEMIS are:
 * exabgp: local exaBGP monitor
 * migrate: for migration of already existing DBs in production deployments
