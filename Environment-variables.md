@@ -61,10 +61,14 @@ DB_USER=artemis_user
 DB_PASS=Art3m1s
 DB_SCHEMA=public
 ```
-Database auto-backup (true or false) and auto-clean (how many hours before to remove)  of non-hijack BGP updates:
+Database auto-backup (true or false) and auto-clean (how many hours before to remove) of non-hijack BGP updates:
 ```
-DB_AUTOCLEAN=24
+DB_AUTOCLEAN=24 # default: False (no autocleaning, keep everything)
 DB_BACKUP=true
+```
+Characterization of "dormant hijacks (ongoing hijacks that have not been updated within so many hours as the variable states):
+```
+DB_HIJACK_DORMANT=24 # default: False (no dormant hijack characterization)
 ```
 
 ## Frontend details
