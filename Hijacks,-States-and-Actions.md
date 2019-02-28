@@ -102,6 +102,8 @@ ARTEMIS currently detects the following combinations:
 ## Hijack states
 * **Ongoing**:
   The hijack has not been ignored, resolved or withdrawn. It is set automatically for every active hijack.
+* **Dormant**:
+  The hijack is ongoing, but not updated within the last X hours (see .env "DB_HIJACK_DORMANT" variable). If a new BGP update related to the hijack is received, the dormant status is discarded and the timer starts again anew.
 * **Under mitigation**:
   The hijack is currently under mitigation. This is set when user presses the "mitigate" button.
 * **Ignored**:
@@ -117,10 +119,10 @@ ARTEMIS currently detects the following combinations:
 Note that **Acknowledged** is a special (orthogonal) state denoting whether a hijack event is considered a true or false positive by the administrator. Note that an ongoing not acknowledged hijack is not necessarily a false positive (in fact, if the configuration is correct and complete, it is 100% a true positive). However, only the user can explicitly mark this.
 
 Allowed state transitions (parenthesis denotes optional states):
-* ongoing (--> under mitigation) (--> outdated) --> resolved
-* ongoing (--> under mitigation) (--> outdated) --> ignored
-* ongoing (--> under mitigation) --> withdrawn (--> outdated) --> resolved
-* ongoing (--> under mitigation) --> withdrawn (--> outdated) --> ignored
+* ongoing (<--> dormant) (--> under mitigation) (--> outdated) --> resolved
+* ongoing (<--> dormant) (--> under mitigation) (--> outdated) --> ignored
+* ongoing (<--> dormant) (--> under mitigation) --> withdrawn (--> outdated) --> resolved
+* ongoing (<--> dormant) (--> under mitigation) --> withdrawn (--> outdated) --> ignored
 
 ## Hijack actions
 Upon viewing a selected hijack event, the ADMIN user can execute the following actions:
