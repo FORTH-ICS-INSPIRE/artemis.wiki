@@ -354,12 +354,12 @@ https://<ARTEMIS_HOST>/overview
 Here you can view info about:
 * your last login information (email address, time and IP address)
 * the system status (status of micro-services and uptime information)
-* most recent ongoing BGP hijacks related to your network's prefixes
+* most recent ongoing (non-dormant) BGP hijacks related to your network's prefixes
 * the ARTEMIS version you are running
 * statistics about the ARTEMIS db, in particular:
   * Total number of BGP updates, as well as of unhandled (by the detection micro-service) updates
   * Total number of detected BGP hijacks (as well as a break-down in "resolved",
-"under mitigation", "ongoing", "withdrawn", "outdated", "ignored" and "seen").
+"under mitigation", "ongoing", "dormant", "withdrawn", "outdated", "ignored" and "seen").
 
 Please use the embedded mouse-hover info for more information on the fields.
 
