@@ -17,7 +17,7 @@ System version (tags are automatically appended to the containers):
 ```
 SYSTEM_VERSION=release-1.1.0
 ```
-Use historical data (old bgp-updates:
+Use historical data (old, non-real-time bgp-updates):
 ```
 HISTORIC=false
 ```
