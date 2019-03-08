@@ -31,6 +31,7 @@ Table of Contents
 * [Upgrading ARTEMIS to a new version](#upgrading-artemis-to-a-new-version)
 * [Migrating an existing DB to a new version](#migrating-an-existing-db-to-a-new-version)
 * [Adding new ARTEMIS tests](#adding-new-artemis-tests)
+* [Kubernetes Deployment](#kubernetes-deployment)
 * [Screenshots](#screenshots)
 * [Issues and Fixes](#issues-and-fixes)
 
@@ -653,6 +654,9 @@ If something fails, please contact the ARTEMIS team.
 
 # Adding new ARTEMIS tests
 The following [file](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/backend/testing/messages.json) needs to be updated. Details to follow.
+
+# Kubernetes Deployment
+Please check [[Kubernetes Deployment]].
 
 # Screenshots
 Please check [[UI-how-to-and-screenshots]].
