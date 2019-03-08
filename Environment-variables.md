@@ -17,26 +17,28 @@ System version (tags are automatically appended to the containers):
 ```
 SYSTEM_VERSION=release-1.1.0
 ```
+Use historical data (old bgp-updates:
+```
+HISTORIC=false
+```
 
-## Global configs
+## API config
+
 Postgrest container IP and PORT (containers have their name as hostname):
 ```
-POSTGREST_HOST=postgrest
-POSTGREST_PORT=3000
+API_HOST=postgrest
+API_PORT=3000
 ```
-RabbitMQ IP:
+
+## Redis config
+
+Redis IP and Port:
 ```
-RABBITMQ_HOST=rabbitmq
+REDIS_HOST=backend
+REDIS_PORT=6379
 ```
-Postgres IP:
-```
-POSTGRES_HOST=postgres
-```
-Webapp IP:
-```
-WEBAPP_HOST=frontend
-```
-Supervisor IP and PORT:
+
+## Supervisor config
 ```
 SUPERVISOR_HOST=backend
 SUPERVISOR_PORT=9001
@@ -48,7 +50,7 @@ Unique ID to be used for RIPE RIS BGP update streaming (recommended: use ASN)
 RIS_ID=8522
 ```
 
-## DB details (used by all containers)
+## DB config (used by all containers)
 Database IP and PORT:
 ```
 DB_HOST=postgres
@@ -71,14 +73,15 @@ Characterization of "dormant hijacks (ongoing hijacks that have not been updated
 DB_HIJACK_DORMANT=24 # default: False (no dormant hijack characterization)
 ```
 
-## Frontend details
+## Frontend config
 Listening address for frontend container (this is mapped from nginx so it can be left as is):
 ```
-MACHINE_IP=0.0.0.0
+BIND_IP=0.0.0.0
 ```
-Port where Flask listens to:
+IP and Port where webapp is deployed:
 ```
-FLASK_PORT=8000
+WEBAPP_HOST=frontend
+WEBAPP_PORT=8000
 ```
 Default credentials for admin user (**WARNING: please change the default ones before deploying!**):
 ```
@@ -91,14 +94,22 @@ Javascript Script version to avoid browser caching:
 JS_VERSION=0.1.0
 ```
 
-## Rabbitmq
-RabbitMQ user and password:
+## Rabbitmq config
+RabbitMQ IP, port, user and password:
 ```
+RABBITMQ_HOST=rabbitmq
+RABBITMQ_PORT=5672
 RABBITMQ_DEFAULT_USER=guest
 RABBITMQ_DEFAULT_PASS=guest
 ```
 
-## Hasura
+## Hasura config
+Hasura IP and port:
+```
+HASURA_HOST=graphql
+HASURA_PORT=8080
+```
+
 Enable/Disable hasura CLI:
 ```
 HASURA_CONSOLE=false
