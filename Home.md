@@ -493,6 +493,7 @@ used by the detection system.**
 # Replaying history
 ARTEMIS can optionally replay historical records downloaded via tools like BGPStream.
 The following steps need to be done for ARTEMIS to replay these records in a streaming fashion:
+* Set the .env variable "HISTORIC" to true and restart ARTEMIS.
 * Collect the files with the BGP updates in a csv directory. Each file should have the following bgpstream-compatible format:
   ```
   <prefix>|<origin_asn>|<peer_asn>|<blank_separated_as_path>|<project>|<collector>|<update_type_A_or_W>|<bgpstream_community_json_dump>|<timestamp>
