@@ -26,3 +26,6 @@ UI overview:
 
 - Config comparison
 ![ARTEMIS - Config Comparison Page](http://inspire.edu.gr/artemis/img/screenshots/config_comparison.png)
+
+- Learn Configuration
+![ARTEMIS - Config Comparison Page](http://inspire.edu.gr/artemis/img/screenshots/learn_configuration.png)
