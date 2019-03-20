@@ -16,7 +16,7 @@ microk8s.start
 microk8s.enable dashboard storage dns
 ```
 
-### 4. Install artemis helm-chart by running (*IMPORTANT* add your vailues in other/example-values.yaml)
+### 4. Install artemis helm-chart by running (*IMPORTANT*: add your vailues in other/example-values.yaml)
 ```
 helm repo add artemis https://forth-ics-inspire.github.io/artemis
 helm install -f other/example-values.yaml artemis
