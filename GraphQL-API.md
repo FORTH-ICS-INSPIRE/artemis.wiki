@@ -78,6 +78,7 @@ Where `query.json` file includes:
     configured_prefix
     hijack_as
     ignored
+    dormant
     key
     mitigation_started
     num_asns_inf
