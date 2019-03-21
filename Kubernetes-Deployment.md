@@ -16,7 +16,7 @@ microk8s.start
 microk8s.enable dashboard storage dns
 ```
 
-### 4. Install artemis helm-chart by running (*IMPORTANT*: add your vailues in other/example-values.yaml)
+### 4. Install artemis helm-chart by running (**IMPORTANT**: add your values like other/example-values.yaml)
 ```
 helm repo add artemis https://forth-ics-inspire.github.io/artemis
 helm install -f other/example-values.yaml artemis
@@ -34,3 +34,22 @@ microk8s.kubectl -n kube-system describe secret $(microk8s.kubectl -n kube-syste
 http://127.0.0.1:8080/api/v1/namespaces/kube-system/services/https:kubernetes-dashboard:/proxy/#!/service?namespace=default
 ```
 ### 7. Visit artemis at the cluster IP with https
+
+# Customization of Kubernetes Deployment
+
+When you install ARTEMIS's helm chart you need to provide some values in a .yalm file (for example see `other/example-values.yaml`):
+
+```
+hasuraSecret   # Alphanumeric string that is used as the super-secret of hasura
+jwtSecret      # Secret used for the JWT authentication
+flaskSecret    # Secret used for the session id's generation
+passwordSalt   # Passowrd salt for the frontend database
+privKey        # Private key for the HTTPS certificate
+certificate    # HTTPS certificate
+```
+In the docker-compose approach we have a `.env` file that you can change the default behavior of the application. Other than the secrets above you can define other values as well. The structure of the file needs to be similar as the one located in `artemis-chart/values.yaml`. The values have different naming method but the functionality is similar as the ones defined in the environment variables guide.
+
+Then you can install ARTEMIS's helm chart with your custom values with:
+```
+helm install -f example-values.yaml artemis
+```
