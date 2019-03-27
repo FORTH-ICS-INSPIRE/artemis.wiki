@@ -419,7 +419,7 @@ numprocs=4
 ```
 For more information on the Supervisor configuration please visit [Supervisor documentation](http://supervisord.org/).
 
-**NOTE**: We are currently investigating scaling of other micro-services besides detection. For now please use scaling only on detectors.
+**NOTE**: Always use a single '_' character to separate process name from its index. 
 
 # CLI controls [optional]
 You can also control ARTEMIS micro-services (if required) via CLI, by executing the following command(s):
