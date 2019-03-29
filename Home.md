@@ -358,6 +358,8 @@ Here you can view info about:
 * most recent ongoing (non-dormant) BGP hijacks related to your network's prefixes
 * the ARTEMIS version you are running
 * statistics about the ARTEMIS db, in particular:
+  * Total number of configured prefixes
+  * Total number of monitored prefixes (note that ARTEMIS needs to monitor only the super-prefix if it covers more than one sub-prefixes, so this number is always smaller than or equal to the number of configured prefixes)
   * Total number of BGP updates, as well as of unhandled (by the detection micro-service) updates
   * Total number of detected BGP hijacks (as well as a break-down in "resolved",
 "under mitigation", "ongoing", "dormant", "withdrawn", "outdated", "ignored" and "seen").
