@@ -346,14 +346,14 @@ create_prefix_defs(yaml_conf, prefixes)
 INPUT: prepared yaml conf (see code) + dict of prefixes:
 ```
 prefixes: {
-    10.0.0.0/24: "my_prefix"
+  "10.0.0.0/24": "my_prefix"
 }
 ```
 OUTPUT:
 ```
 prefixes:
-    my_prefix: &my_prefix
-        - 10.0.0.0/24
+  my_prefix: &my_prefix
+    - 10.0.0.0/24
 ```
 
 ### Creating monitor definitions
@@ -367,12 +367,12 @@ INPUT: prepared yaml conf (see code)
 OUTPUT:
 ```
 monitors:
-    riperis: ['']
-    bgpstreamlive:
-        - routeviews
-        - ris
-    betabmp:
-        - betabmp
+  riperis: ['']
+  bgpstreamlive:
+    - routeviews
+    - ris
+  betabmp:
+    - betabmp
 ```
 
 ### Creating ASN definitions
@@ -382,18 +382,43 @@ create_asn_defs(yaml_conf, asns)
 INPUT: prepared yaml conf (see code) + dict of ASNs, including optional asn group information:
 ```
 asns: {
-    1234: ("AS_1234", "PEER_GROUP_X"),
-    5678: ("AS_5678", None)
+  1234: ("AS_1234", "PEER_GROUP_X"),
+  5678: ("AS_5678", "PEER_GROUP_X"),
+  9012: ("AS_9012", None)
 }
 ```
 OUTPUT:
 ```
 asns:
-    PEER_GROUP_X: &PEER_GROUP_X
-        - 1234
-    AS_5678: &AS_5678
-        - 5678
+  PEER_GROUP_X: &PEER_GROUP_X
+    - 1234
+    - 5678
+  AS_9012: &AS_9012
+    - 9012
 ```
 
 ### Creating Rule definitions
+```
 create_rule_defs(yaml_conf, prefixes, asns, prefix_pols)
+```
+INPUT: prepared yaml conf (see code) + dict of prefixes (see above) + dict of ASNs (see above) + dict of prefix policies:
+```
+prefix_pols: {
+  "10.0.0.0/24": {
+    "origins": [9012] # these need to be standalone ASNs, not groups
+    "neighbors": [1234, 5678] # can be a standone asn, but if it is in a group, the whole group is added (like in this case; it suffices to declare one asn from a group)
+  }
+}
+```
+OUTPUT:
+```
+- prefixes:
+    - *my_prefix
+  origin_asns:
+    - *AS_9012
+  neighbors:
+    - *PEER_GROUP_X
+  mitigation:
+    manual
+
+```
