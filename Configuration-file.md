@@ -6,6 +6,7 @@ Table of Contents
 * [Rules](#rules)
   * [Examples](#examples)
   * [Caveats and Tips](#caveats-and-tips)
+* [Auto-populating the configuration file](#auto-populating-the-configuration-file) 
 
 ## Overview
 The ARTEMIS configuration file (config.yaml) is written in YAML (for an ultra-fast intro to its syntax, please check [here](https://learn.getgrav.org/advanced/yaml)). It is contained by default under:
@@ -328,3 +329,29 @@ then the combinations A-D and C-B are also considered legal, even if they do not
       - D
   ...
 ```
+
+## Auto-populating the configuration file
+
+While this is a custom feature that needs to be handled by the ARTEMIS deployer (and is not provided by the open-source software as a service), we are offering a few utility functions that can be used by the user to generate yaml configurations in [this file](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/backend/core/utils/conf_lib.py). The documentation of each function can be found below:
+
+```
+create_prefix_defs(yaml_conf, prefixes)
+```
+
+INPUT: dict of prefixes:
+```
+prefixes: {
+  10.0.0.0/24: "my_prefix"
+}
+```
+OUTPUT:
+```
+prefixes:
+    my_prefix: &my_prefix
+        - 10.0.0.0/24
+```
+
+
+create_monitor_defs(yaml_conf)
+create_asn_defs(yaml_conf, asns)
+create_rule_defs(yaml_conf, prefixes, asns, prefix_pols)
