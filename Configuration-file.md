@@ -235,7 +235,7 @@ Full example:
   [...,B,A,P]
   ```
 
-#### Sub-prefix: S|*|-|-
+#### Sub-prefix: S|<code>&ast;</code>|-|-
 * Rule:
   ```
   - prefixes:
@@ -269,7 +269,7 @@ Full example:
   None
   ```
 
-### No export policy violation: : *|*|-|L
+#### No export policy violation: : <code>&ast;</code>|<code>&ast;</code>|-|L
 * Rule:
   ```
   - prefixes:
