@@ -285,6 +285,11 @@ Full example:
 * Sample BGP update triggering the hijack:
   ```
   [...,D,B,A,P]
+* Sample legal BGP update:
+  ```
+  [D,B,A,P]
+  ```
+  (*Note: D is considered OK for export as the used monitor, so the latter 3-hop path does not trigger an alert*)
 
 #### Legal wildcarded origin (with sub-prefix hijack)
 * Rule:
