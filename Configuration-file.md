@@ -351,9 +351,11 @@ prefixes: {
 ```
 OUTPUT:
 ```
+...
 prefixes:
   my_prefix: &my_prefix
     - 10.0.0.0/24
+...
 ```
 
 ### Creating monitor definitions
@@ -366,6 +368,7 @@ INPUT: prepared yaml conf (see code)
 
 OUTPUT:
 ```
+...
 monitors:
   riperis: ['']
   bgpstreamlive:
@@ -373,6 +376,7 @@ monitors:
     - ris
   betabmp:
     - betabmp
+...
 ```
 
 ### Creating ASN definitions
@@ -389,12 +393,14 @@ asns: {
 ```
 OUTPUT:
 ```
+...
 asns:
   PEER_GROUP_X: &PEER_GROUP_X
     - 1234
     - 5678
   AS_9012: &AS_9012
     - 9012
+...
 ```
 
 ### Creating Rule definitions
@@ -412,6 +418,8 @@ prefix_pols: {
 ```
 OUTPUT:
 ```
+...
+rules:
 - prefixes:
     - *my_prefix
   origin_asns:
@@ -420,5 +428,5 @@ OUTPUT:
     - *PEER_GROUP_X
   mitigation:
     manual
-
+...
 ```
