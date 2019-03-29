@@ -7,6 +7,10 @@ Table of Contents
   * [Examples](#examples)
   * [Caveats and Tips](#caveats-and-tips)
 * [Auto-populating the configuration file](#auto-populating-the-configuration-file) 
+  * [Creating prefix definitions](#creating-prefix-definitions)
+  * [Creating monitor definitions](#creating-monitor-definitions)
+  * [Creating ASN definitions](#creating-asn-definitions)
+  * [Creating Rule definitions](#creating-rule-definitions)
 
 ## Overview
 The ARTEMIS configuration file (config.yaml) is written in YAML (for an ultra-fast intro to its syntax, please check [here](https://learn.getgrav.org/advanced/yaml)). It is contained by default under:
@@ -334,14 +338,15 @@ then the combinations A-D and C-B are also considered legal, even if they do not
 
 While this is a custom feature that needs to be handled by the ARTEMIS deployer (and is not provided by the open-source software as a service), we are offering a few utility functions that can be used by the user to generate yaml configurations in [this file](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/backend/core/utils/conf_lib.py). The documentation of each function can be found below:
 
+### Creating prefix definitions
 ```
 create_prefix_defs(yaml_conf, prefixes)
 ```
 
-INPUT: dict of prefixes:
+INPUT: prepared yaml conf (see code) + dict of prefixes:
 ```
 prefixes: {
-  10.0.0.0/24: "my_prefix"
+    10.0.0.0/24: "my_prefix"
 }
 ```
 OUTPUT:
@@ -351,7 +356,44 @@ prefixes:
         - 10.0.0.0/24
 ```
 
-
+### Creating monitor definitions
+```
 create_monitor_defs(yaml_conf)
+```
+This can be customized at will, please check the code.
+
+INPUT: prepared yaml conf (see code)
+
+OUTPUT:
+```
+monitors:
+    riperis: ['']
+    bgpstreamlive:
+        - routeviews
+        - ris
+    betabmp:
+        - betabmp
+```
+
+### Creating ASN definitions
+```
 create_asn_defs(yaml_conf, asns)
+```
+INPUT: prepared yaml conf (see code) + dict of ASNs, including optional asn group information:
+```
+asns: {
+    1234: ("AS_1234", "PEER_GROUP_X"),
+    5678: ("AS_5678", None)
+}
+```
+OUTPUT:
+```
+asns:
+    PEER_GROUP_X: &PEER_GROUP_X
+        - 1234
+    AS_5678: &AS_5678
+        - 5678
+```
+
+### Creating Rule definitions
 create_rule_defs(yaml_conf, prefixes, asns, prefix_pols)
