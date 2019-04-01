@@ -374,7 +374,7 @@ https://<ARTEMIS_HOST>/main/bgpupdates/
 For information on the fields, please check [[BGP update information]].
 
 You can use the embedded mouse-hover tooltip for more information on the fields.
-*Note: since the underlying data might change live, we recommend deactivating "live update" (button on the top right of the page) in case you would like to examine the content of a mouse-hover (e.g., related to a certain ASN) without it disappearing upon change.*
+*Note: since the underlying data might change live, we recommend deactivating "live update" (button on the top right of the page) in case you would like to examine the content of a mouse-hover (e.g., related to a certain ASN) without it disappearing upon change. Remember to activate it again after the check!*
 
 Regarding the BGP Updates table, the following auxiliary actions are supported:
 * (De)activate "Live Update" via the button at the top right of the page.
@@ -397,7 +397,7 @@ https://<ARTEMIS_HOST>/main/hijack?key=....
 ```
 For information on the fields, state and actions please check [[Hijacks, States and Actions]].
 
-You can use the embedded mouse-hover tooltip for more information on the fields, states and actions. *Note: since the underlying data might change live, we recommend deactivating "live update" (button on the top right of the page) in case you would like to examine the content of a mouse-hover (e.g., related to a certain ASN) without it disappearing upon change.*
+You can use the embedded mouse-hover tooltip for more information on the fields, states and actions. *Note: since the underlying data might change live, we recommend deactivating "live update" (button on the top right of the page) in case you would like to examine the content of a mouse-hover (e.g., related to a certain ASN) without it disappearing upon change. Remember to activate it again after the check!*
 
 Regarding the Hijacks table, the following auxiliary actions are supported:
 * Select and perform actions on multiple hijacks using the control above the table (Apply/Clear).
