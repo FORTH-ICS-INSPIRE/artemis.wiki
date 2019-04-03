@@ -146,6 +146,7 @@ Upon viewing a selected hijack event, the ADMIN user can execute the following a
   Mark the hijack as a true positive (orthogonal to the other actions). When it is set to false it is considered a 
   false positive until mitigated, resolved or marked explicitly. Note that acknowledging a hijack does not change any 
   of its other states (e.g., if it is ongoing, it remains so).
+* **Delete**: This action will delete the hijack and all BGP messages related to it. Be cautious when deleting a hijack as this action cannot be undone.
 
 **NOTE: Every hijack event should eventually be either resolved or ignored by an ADMIN user.** 
 
