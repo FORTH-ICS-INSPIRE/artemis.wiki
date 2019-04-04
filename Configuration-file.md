@@ -43,7 +43,7 @@ prefixes:
 Note that from release 1.1.1 onwards, you can use prefix aggregation operators, as defined in [RFC2622](https://tools.ietf.org/html/rfc2622), to minimize the number of prefixes you have to define in the configuration.
 Currently the following operators are supported.
 
-**ATTENTION: use these operators with caution; e.g., a /8^- IPv4 prefix contains 2 + ... + 2^(32-8)=... prefixes; a /32^48 IPv6 contains 2^16=65k prefixes! Always make sure that you also include the super-prefix in the configuration prefixes (before or after the operator-suffixed prefixes), so that ARTEMIS can smartly monitor the super-prefix and its sub-prefixes instead of every single sub-prefix individually.**
+**ATTENTION: use these operators with caution; e.g., a /8^- IPv4 prefix contains 2 + ... + 2^(32-8)=... prefixes; a /32^48 IPv6 contains 2^16=65k prefixes! You can optionally include the super-prefix in the configuration prefixes (before or after the operator-suffixed prefixes), so that ARTEMIS can smartly monitor the super-prefix and its sub-prefixes instead of every single sub-prefix individually.**
 
 * ^- is the exclusive more specifics operator; it stands for the more specifics of the address prefix excluding the address prefix itself.  For example, 128.9.0.0/16^- contains all the more specifics of 128.9.0.0/16 excluding 128.9.0.0/16. 
 * ^+ is the inclusive more specifics operator; it stands for the more specifics of the address prefix including the address prefix itself.  For example, 5.0.0.0/8^+ contains all the more specifics of 5.0.0.0/8 including 5.0.0.0/8.
