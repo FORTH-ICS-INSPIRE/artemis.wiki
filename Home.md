@@ -494,7 +494,13 @@ monitors:
 ```
 **NOTE: We strongly recommend the use of eBGP instead of iBGP sessions between the
 exaBGP monitor and the local router(s), in order to have information that can be better
-used by the detection system.**
+used by the detection system. Since the exaBGP container is one layer behind the networking
+stack of the ARTEMIS host, establishing a successful eBGP connection between your router and
+exaBGP will require properly setting the ebgp-multihop attribute on your router, e.g.,**
+```
+>router bgp <my_as>
+>neighbor <exabgp_public_ip> ebgp-multihop 2 # if the router is one physical hop away
+```
 
 # Replaying history
 ARTEMIS can optionally replay historical records downloaded via tools like BGPStream.
