@@ -30,6 +30,22 @@ smtps_handler:
     - password
     secure: True
 ```
+Additionaly, we support Slack logging which can be defined as follows:
+```
+slack_handler:
+    class: slacker_log_handler.SlackerLogHandler
+    api_key: SLACK_API_TOKEN
+    channel: "#general"
+    username: "Hijack Announcer"
+    level: INFO
+
+... (then to add it to a logger)
+
+    hijack_logger:
+        level: CRITICAL
+        handlers: [slack_handler]
+        propagate: no
+```
 Then, you can attach them to the already defined loggers based on their purpose. For example, backend loggers include:
 * artemis_logger: Output of all services
 * mail_logger: Triggered on new hijack events (targeted information to avoid spamming for mail services - **only** triggered on hijack events). For its current use, check [this line](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/backend/core/detection.py#L642).
