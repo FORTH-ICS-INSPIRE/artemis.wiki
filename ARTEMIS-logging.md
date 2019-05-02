@@ -42,7 +42,7 @@ slack_handler:
 ... (then to add it to a logger)
 
     hijack_logger:
-        level: CRITICAL
+        level: INFO
         handlers: [slack_handler]
         propagate: no
 ```
