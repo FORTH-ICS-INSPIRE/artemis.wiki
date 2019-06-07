@@ -30,7 +30,7 @@ smtps_handler:
     - password
     secure: True
 ```
-Additionaly, we support Slack logging which can be defined as follows:
+Additionaly, we support Slack logging which can be defined as follows (you can generate the api token at https://api.slack.com/custom-integrations/legacy-tokens):
 ```
 slack_handler:
     class: slacker_log_handler.SlackerLogHandler
