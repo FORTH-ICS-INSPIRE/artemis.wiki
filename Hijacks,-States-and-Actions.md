@@ -41,7 +41,7 @@ Table of Contents
       The peer/monitors that either saw hijack updates, or received explicit withdrawals of the hijacked prefix.
     * **Comment**:
       Text written by the user (accompanies the hijack event).
-    * **Relaed BGP Updates**:
+    * **Related BGP Updates**:
       Table with the BGP updates (both announcements and withdrawals) that are related to the hijack event (information 
       is the same as [[here]](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki/BGP-update-information)).
 
