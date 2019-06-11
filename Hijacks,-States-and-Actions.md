@@ -32,7 +32,7 @@ Table of Contents
     * **Time Ended**:
       The timestamp when the hijack was ended. It can be set in the following ways: (i) manually, when the user presses   
       the "resolved" button; (ii) automatically, when a hijack is completely withdrawn (all monitors that saw hijack 
-      updates for a certain prefix have seen the respective withdrawals).
+      updates for a certain prefix have seen the respective withdrawals). Note that in the latter case, withdrawals can be "implicit", i.e., they stem due to corrected AS-paths towards the advertised IP prefix.
     * **Last Update**:
       The timestamp of the newest known (to the system) BGP update that is related to the hijack.
     * **Mitigation Started**:
@@ -111,7 +111,7 @@ ARTEMIS currently detects the following combinations:
 * **Resolved**:
   The event is resolved by the user (implicit true positive).
 * **Withdrawn**:
-  All monitors that saw hijack updates for a certain (hijacked) prefix have seen the respective withdrawals. It is set automatically.
+  All monitors that saw hijack updates for a certain (hijacked) prefix have seen the respective withdrawals. Note that withdrawals can be "implicit", i.e., they stem due to corrected AS-paths towards the advertised IP prefix. The field is set automatically.
 * **Outdated**:
   The event was triggered by a configuration that is now deprecated, i.e., the hijack is no longer active according to    
   the current configuration (all related hijack updates are now benign). It is set automatically.
