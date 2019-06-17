@@ -127,6 +127,13 @@ asns:
         - 333
         - 444
 ```
+Note that you can also input ranges of ASNs, as follows:
+```
+asns:
+    my_asn_range: &my_asn_range
+        - 1234-5678
+```
+(ranges can be expressed as adhering to the following regular expression: `^(\d+)\s*-\s*(\d+)$`).
 
 ## Rules
 Rules are the "heart" of the ARTEMIS configuration logic, since they constitute the operator-supplied ground truth against which ARTEMIS checks incoming BGP updates to detect hijacks. A rule is composed of the following subsections:
