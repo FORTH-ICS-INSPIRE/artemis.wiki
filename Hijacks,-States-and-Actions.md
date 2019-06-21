@@ -57,9 +57,9 @@ How a hijacker manipulates a prefix. Can be:
 ### (AS-)Path dimension
 How a hijacker manipulates the path to a prefix. Can be:
 * **Type-0 (0)** hijack: the attacker announces a path with an illegal origin.
-* **Type-1 (0)** hijack: the attacker announces a path with a legal origin, but illegal first hop.
-* **Type-N (0)** hijack: the attacker fakes a link deep in the path (N=2: the 2nd hop is illegal, N=3: the 3rd hop is illegal, etc.)
-* **Type-U (0)** hijack: the attacker does not change the path at all (can be combined with a sub-prefix hijack).
+* **Type-1 (1)** hijack: the attacker announces a path with a legal origin, but illegal first hop.
+* **Type-N (N)** hijack: the attacker fakes a link deep in the path (N=2: the 2nd hop is illegal, N=3: the 3rd hop is illegal, etc.)
+* **Type-U (U)** hijack: the attacker does not change the path at all (can be combined with a sub-prefix hijack).
 
 Currently, ARTEMIS issues '-' for Type-N/U attacks (not supported).
 
