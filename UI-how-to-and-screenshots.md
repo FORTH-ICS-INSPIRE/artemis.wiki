@@ -2,7 +2,6 @@ UI overview:
 
 - Login
 ![ARTEMIS - Login Page](http://inspire.edu.gr/artemis/img/screenshots/login_20180621.png)
-<img src="http://inspire.edu.gr/artemis/img/screenshots/login_20180621.png" width="256" height="256" title="ARTEMIS - Login Page">
 
 - Register
 ![ARTEMIS - Register Page](http://inspire.edu.gr/artemis/img/screenshots/register_20180621.png)
