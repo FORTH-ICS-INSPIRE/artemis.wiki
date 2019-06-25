@@ -1,4 +1,4 @@
-**UNDER WORK**, see [this PR](https://github.com/FORTH-ICS-INSPIRE/artemis/pull/189)
+**EXPERIMENTAL FEATURE**
 
 Sample configuration snippet:
 ```
