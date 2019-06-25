@@ -176,35 +176,35 @@ Rules are the "heart" of the ARTEMIS configuration logic, since they constitute 
      ```
      Based on this information, you can run a custom script that de-aggregates the prefix (if possible), or outsources mitigation to an external domain. **These functions are not supported for all networks, but should be custom-built by the operator, in case automated mitigation is required.** Do not forget to instruct the backend container (and therefore the mitigation module) w.r.t. the location of your script, by properly mapping this in a backend volume using the `docker-compose.yaml` file.
 
-Example script (e.g., under `backend/test_mitigate.py`; this should be made executable with `chmod +x`):
-```
-#!/usr/bin/env python
-
-import argparse
-
-parser = argparse.ArgumentParser(description="test ARTEMIS mitigation")
-parser.add_argument("-i", "--info_hijack", dest="info_hijack", type=str, help="hijack event information", required=True)
-args = parser.parse_args()
-
-# write the information to a file (example script)
-with open('/root/mit.txt', 'w') as f:
-    f.write(args.info_hijack)
-```
-Example configuration file snippet:
-```
-- prefixes: ...
-  ...
-  mitigation: "/root/test_mitigate.py"
-```
-Example `docker-compose.yaml` configuration:
-```
-backend:
-    ...
-    volumes:
-        ...
-        - ./backend/test_mitigate.py:/root/test_mitigate.py
-        ...
-```
+     Example script (e.g., under `backend/test_mitigate.py`; this should be made executable with `chmod +x`):
+     ```
+     #!/usr/bin/env python
+     
+     import argparse
+     
+     parser = argparse.ArgumentParser(description="test ARTEMIS mitigation")
+     parser.add_argument("-i", "--info_hijack", dest="info_hijack", type=str, help="hijack event information",        required=True)
+     args = parser.parse_args()
+     
+     # write the information to a file (example script)
+     with open('/root/mit.txt', 'w') as f:
+     f.write(args.info_hijack)
+     ```
+     Example configuration file snippet:
+     ```
+     - prefixes: ...
+     ...
+     mitigation: "/root/test_mitigate.py"
+     ```
+     Example `docker-compose.yaml` configuration:
+     ```
+     backend:
+         ...
+         volumes:
+             ...
+             - ./backend/test_mitigate.py:/root/test_mitigate.py
+             ...
+     ```
 * **policies**: the policies that apply to this rule. Currently we support the no-export policy, which can be configured as follows:
    ```
    policies:
