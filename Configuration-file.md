@@ -174,7 +174,7 @@ Rules are the "heart" of the ARTEMIS configuration logic, since they constitute 
      'key': <unique_hijack_id>,
      'prefix': <hijacked_prefix>
      ```
-     Based on this information, you can run a custom script that de-aggregates the prefix (if possible), or outsources mitigation to an external domain. **These functions are not supported for all networks, but should be customly built by the operator, in case automated mitigation is required.**
+     Based on this information, you can run a custom script that de-aggregates the prefix (if possible), or outsources mitigation to an external domain. **These functions are not supported for all networks, but should be custom-built by the operator, in case automated mitigation is required.** Do not forget to instruct the backend container (and therefore the mitigation module) w.r.t. the location of your script, by properly mapping this in a backend volume using the `docker-compose.yaml` file.
 * **policies**: the policies that apply to this rule. Currently we support the no-export policy, which can be configured as follows:
    ```
    policies:
