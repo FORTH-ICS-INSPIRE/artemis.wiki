@@ -219,9 +219,9 @@ Rules are the "heart" of the ARTEMIS configuration logic, since they constitute 
    [monitor, neighbor, origin]
    ```
    are considered benign (the neighbor is allowed to export the route to a passive monitoring service). **NOTE: since this is a new feature, we would appreciate feedback on how it should work in different operational environments.** You can also omit this section, if not of interest to your setup.
+* **communities**: the community annotations applying to possible hijacks to which this rule applies. Please check [this wiki page](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki/Community-Annotations) for more information.
 
-
-Full example:
+Full example (except for community annotations, which is an experimental feature):
 ```
 - prefixes:
     - *my_prefix_list
@@ -243,6 +243,8 @@ Full example:
     neighbors:
       - B
     mitigation: manual
+    policies:
+      - 'no-export'
   ```
 * Sample BGP update triggering the hijack:
   ```
