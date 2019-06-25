@@ -43,7 +43,8 @@ Table of Contents
       Text written by the user (accompanies the hijack event).
     * **Related BGP Updates**:
       Table with the BGP updates (both announcements and withdrawals) that are related to the hijack event (information 
-      is the same as [[here]](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki/BGP-update-information)).
+      is the same as [here](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki/BGP-update-information)).
+    * **Community Annotation**: The user-defined annotation of the hijack according to the communities of hijacked BGP updates.
 
 ## Classification of hijacks
 In general, we classify hijack events according to the 3D taxonomy that we describe in [our paper](https://www.inspire.edu.gr/wp-content/pdfs/artemis_TON2018.pdf), plus an additional "policy violation" dimension, as we explain in the following.
