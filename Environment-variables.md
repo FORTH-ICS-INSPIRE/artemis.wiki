@@ -78,9 +78,8 @@ Listening address for frontend container (this is mapped from nginx so it can be
 ```
 BIND_IP=0.0.0.0
 ```
-IP and Port where webapp is deployed:
+Port where webapp is deployed:
 ```
-WEBAPP_HOST=frontend
 WEBAPP_PORT=8000
 ```
 Default credentials for admin user (**WARNING: please change the default ones before deploying!**):
@@ -99,8 +98,8 @@ RabbitMQ IP, port, user and password:
 ```
 RABBITMQ_HOST=rabbitmq
 RABBITMQ_PORT=5672
-RABBITMQ_DEFAULT_USER=guest
-RABBITMQ_DEFAULT_PASS=guest
+RABBITMQ_USER=guest
+RABBITMQ_PASS=guest
 ```
 
 ## Hasura config
@@ -112,7 +111,7 @@ HASURA_PORT=8080
 
 Enable/Disable hasura CLI:
 ```
-HASURA_CONSOLE=false
+HASURA_GUI=false
 ```
 
 ## Secret Keys
