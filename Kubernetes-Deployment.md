@@ -1,3 +1,5 @@
+## Installation Steps
+
 We deployed successfully artemis on a microk8s instance in Ubuntu 18 LTS. To install it yourself you can follow this steps:
 
 ### 1. Download and install microk8s and helm
@@ -36,7 +38,7 @@ http://127.0.0.1:8080/api/v1/namespaces/kube-system/services/https:kubernetes-da
 ```
 ### 7. Visit artemis at the cluster IP with https
 
-# Customization of Kubernetes Deployment
+## Customization of Kubernetes Deployment
 
 When you install ARTEMIS's helm chart you need to provide some values in a .yalm file (for example see `other/example-values.yaml`):
 
