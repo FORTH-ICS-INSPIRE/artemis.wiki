@@ -20,7 +20,6 @@ microk8s.enable dashboard storage dns
 ```
 helm repo add artemis https://forth-ics-inspire.github.io/artemis
 helm init
-helm repo update
 helm install -f other/example-values.yaml artemis
 ```
 ### 5. Login to kubernets dashboard at 
