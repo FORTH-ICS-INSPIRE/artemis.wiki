@@ -19,12 +19,27 @@ microk8s.enable dashboard storage dns
 ```
 
 ### 4. Install artemis helm-chart by running (**IMPORTANT**: add your values like other/example-values.yaml)
+Initialize:
 ```
 helm init
+```
+Add the artemis helm repo:
+```
 helm repo add artemis https://forth-ics-inspire.github.io/artemis
+```
+Check that the repo is present:
+```
+helm search -r 'artemis/*'
+```
+Check that the response is sth like this:
+```
+artemis/artemis-chart   x.y.z       latest      ARTEMIS helm chart for deploying on kubernetes.
+```
+Finally install the artemis helm chart:
+```
 helm install -f other/example-values.yaml artemis
 ```
-### 5. Login to kubernets dashboard at 
+### 5. Login to kubernetes dashboard at 
 ```
 http://127.0.0.1:8080/api/v1/namespaces/kube-system/services/https:kubernetes-dashboard:/proxy
 ```
