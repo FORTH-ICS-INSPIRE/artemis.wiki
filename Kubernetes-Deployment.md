@@ -31,13 +31,13 @@ Check that the repo is present:
 ```
 helm search -r 'artemis/*'
 ```
-Check that the response is sth like this:
+Check that the response is sth like this (the chart name is important):
 ```
 artemis/artemis-chart   x.y.z       latest      ARTEMIS helm chart for deploying on kubernetes.
 ```
 Finally install the artemis helm chart:
 ```
-helm install -f other/example-values.yaml artemis
+helm install -f other/example-values.yaml artemis/artemis-chart
 ```
 ### 5. Login to kubernetes dashboard at 
 ```
