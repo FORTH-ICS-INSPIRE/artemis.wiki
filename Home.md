@@ -10,7 +10,7 @@ Table of Contents
 * [The basic logic of ARTEMIS](#the-basic-logic-of-artemis)
 * [ARTEMIS Installation and Setup](#artemis-installation-and-setup)
   * [Install Packages](#install-packages)
-  * [Setup Tool](*setup-tool)
+  * [Setup Tool](#setup-tool)
 * [Starting ARTEMIS](#starting-artemis)
 * [Configuring logging and accessing ARTEMIS logs](#configuring-logging-and-accessing-artemis-logs)
 * [Using the web application](#using-the-web-application)
