@@ -12,7 +12,6 @@ Table of Contents
   * [Install Packages](#install-packages)
   * [Setup Tool](#setup-tool)
 * [Starting ARTEMIS](#starting-artemis)
-* [Configuring logging and accessing ARTEMIS logs](#configuring-logging-and-accessing-artemis-logs)
 * [Using the web application](#using-the-web-application)
 * [Registering users](#registering-users)
 * [Managing users](#managing-users)
@@ -188,7 +187,7 @@ detailing all variables used in the .env file used for ARTEMIS system setup (non
    frontend/db
    ```
 
-3. Setup https: the ARTEMIS web application supports https to ensure secure access to the application. We use a nginx reverse proxy to terminate SSL connections before forwarding the requests to Flask. To configure your own (e.g., self-signed) certificates, please place in the following folder:
+4. Setup https: the ARTEMIS web application supports https to ensure secure access to the application. We use a nginx reverse proxy to terminate SSL connections before forwarding the requests to Flask. To configure your own (e.g., self-signed) certificates, please place in the following folder:
    ```
    local_configs/frontend/certs
    ```
@@ -232,6 +231,8 @@ detailing all variables used in the .env file used for ARTEMIS system setup (non
    ```
    **NOTE: For security reasons, we highly recommend replacing the default certificates, as well as restricting access to the nginx server.**
 
+5. Setup logging and access to ARTEMIS logs, by checking the corresponding wiki page [[ARTEMIS logging]].
+
 You do not need to modify any other setup files and variables for now.
 Optionally, you may edit the file:
 ```
@@ -274,8 +275,7 @@ rabbitmq          | 2019-02-27 09:01:11.411 [info] <0.763.0> connection <0.763.0
 
 Extra services that you can use with ARTEMIS are:
 * exabgp: local exaBGP monitor
-* migrate: for migration of already existing DBs in production deployments
-* grafana: visual interfaces
+* grafana: visual interfaces (experimental service)
 
 *Note that while the bleeding-edge backend and frontend code is available in the repository, docker-compose is configured to pull the latest **stable** released images that are built remotely on [docker cloud](https://cloud.docker.com/). Optionally, you can run ARTEMIS with your own local code copy by uncommenting the following lines in docker-compose.yaml:*
 ```
@@ -283,9 +283,6 @@ Extra services that you can use with ARTEMIS are:
 # - ./frontend/:/root/
 ```
 *and then running as described above.*
-
-# Configuring logging and accessing ARTEMIS logs
-Please check the corresponding wiki page [[ARTEMIS logging]].
 
 # Using the web application
 Visually, you can now configure, control and view ARTEMIS by logging in to https://<ARTEMIS_HOST>/login.
