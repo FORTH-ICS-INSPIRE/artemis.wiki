@@ -109,7 +109,13 @@ Clock, listener/supervisor and observer micro-services are auxiliary, and take c
    ```
    and then download ARTEMIS from github (if not already downloaded).
 
-6. The docker-compose utility is configured to pull the latest **stable** released images that are built remotely on [docker cloud](https://cloud.docker.com/). No further installation/building actions are required on your side at this point.
+6. The docker-compose utility is configured to pull the latest **stable** released images that are built remotely on [docker cloud](https://cloud.docker.com/). Run the following:
+```
+docker-compose pull
+```
+to trigger this.
+
+No further installation/building actions are required on your side at this point.
 
 ## Setup Tool
 
