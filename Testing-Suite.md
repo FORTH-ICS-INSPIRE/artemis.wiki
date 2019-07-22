@@ -48,6 +48,7 @@ If you want to use customs tests you have to change both the configuration file 
 ### Run
 Run the following to start the testing procedure:
 ```
+docker-compose -f backend/docker-compose.*.yml build
 docker-compose -f backend/docker-compose.*.yml up --abort-on-container-exit
 ```
 ### Results
