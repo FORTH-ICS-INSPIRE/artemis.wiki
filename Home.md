@@ -8,7 +8,7 @@ Please feel free to contribute with up-to-date/complete information!**
 
 Table of Contents
 * [The basic logic of ARTEMIS](#the-basic-logic-of-artemis)
-* [Configuring ARTEMIS](#configuring-artemis)
+* [Installing ARTEMIS](#installing-artemis)
 * [Starting ARTEMIS](#starting-artemis)
 * [Configuring logging and accessing ARTEMIS logs](#configuring-logging-and-accessing-artemis-logs)
 * [Using the web application](#using-the-web-application)
@@ -70,124 +70,161 @@ All information (configuration, updates, hijacks and micro-service state) is per
 stored in the DB, which is accessed by the web application.
 Clock, listener/supervisor and observer micro-services are auxiliary, and take care of periodic clock signaling, micro-service status change events and configuration change notifications, respectively. For brevity we do not elaborate more on further auxiliary micro-services. In case you are interested in more details please check the source code under backend/core or contact the ARTEMIS team.
 
-# Configuring ARTEMIS
+# Installing ARTEMIS
+
+## Install Packages
+
+1. Make sure that your Ubuntu package sources are up-to-date:
+   ```
+   sudo apt-get update
+   ```
+2. If not already installed, follow the instructions [here](https://docs.docker.com/install/linux/docker-ce/ubuntu/#install-docker-ce) to install the latest version of the docker tool for managing containers, and [here](https://docs.docker.com/compose/install/#install-compose) to install the docker-compose tool for supporting multi-container Docker applications.
+
+   In production, we have used the following versions successfully:
+   ```
+   $ docker -v
+   Docker version 18.09.0, build 4d60db4
+   $ docker-compose -v
+   docker-compose version 1.20.0, build ca8d3c6
+   ```
+3. If you would like to run docker without using sudo, please create a docker group, if not existing:
+   ```
+   sudo groupadd docker
+   ```
+   and then add the user to the docker group:
+   ```
+   sudo usermod -aG docker $USER
+   ```
+   For more instructions and potential debugging on this please consult this [webpage](https://docs.docker.com/install/linux/linux-postinstall/#manage-docker-as-a-non-root-user).
+
+4. Install ntp for time synchronization:
+   ```
+   sudo apt-get install ntp
+   ```
+5. Install git for downloading ARTEMIS:
+   ```
+   sudo apt-get install git
+   ```
+   and then download ARTEMIS from github (if not already downloaded).
+
+6. The docker-compose utility is configured to pull the latest **stable** released images that are built remotely on [docker cloud](https://cloud.docker.com/). No further installation/building actions are required on your side at this point.
+
+## Setup Tool
+
+1. Edit environment variables in .env file (especially the security-related variables); please check [this file](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki/Environment-variables) for more information on the env variables.
 A comprehensive list of environment variables and their exact use can be found at [[Environment variables]],
-detailing all variables used in the .env file used for ARTEMIS system configuration (non-hijack-related).
+detailing all variables used in the .env file used for ARTEMIS system setup (non-hijack-related).
 
-Before starting ARTEMIS, you should configure access to the web application
-(used to configure/control ARTEMIS and view its state),
-by editing the following file:
-```
-.env
-```
-and adjusting the following parameters/environment variables related
-to the artemis_frontend:
-```
-ADMIN_USER=admin
-ADMIN_PASS=admin123
-ADMIN_EMAIL=admin@admin
-```
-and modifying the secrets for your own deployment (**critical**):
-```
-JWT_SECRET_KEY
-FLASK_SECRET_KEY
-SECURITY_PASSWORD_SALT
-HASURA_SECRET_KEY
-```
-Except for the `HASURA_SECRET_KEY`, which is a master password for the graphql queries, the other
-keys need to be randomly generated with the following command (generates 32 random bytes base64 string):
-```
-openssl rand -base64 32
-```
-**NOTE: For security reasons, we highly recommend randomizing these keys (no defaults), and using strong passwords.**
+2. It is important that before starting ARTEMIS, you should setup secure access to the web application
+   (used to configure/control ARTEMIS and view its state),
+   by editing the following file:
+   ```
+   .env
+   ```
+   and adjusting the following parameters/environment variables related 
+   to the artemis_frontend:
+   ```
+   ADMIN_USER=admin
+   ADMIN_PASS=admin123
+   ADMIN_EMAIL=admin@admin
+   ```
+   and modifying the secrets for your own deployment (**critical**):
+   ```
+   JWT_SECRET_KEY
+   FLASK_SECRET_KEY
+   SECURITY_PASSWORD_SALT
+   HASURA_SECRET_KEY
+   ```
+   Except for the `HASURA_SECRET_KEY`, which is a master password for the graphql queries, the other
+   keys need to be randomly generated with the following command (generates 32 random bytes base64 string):
+   ```
+   openssl rand -base64 32
+   ```
+   **NOTE: For security reasons, we highly recommend randomizing these keys (no defaults), and using strong   passwords.**
 
-**Then decouple your configs from the default ones (that are under version control), by doing the following in your local artemis directory**:
-```
-mkdir -p local_configs && \
-mkdir -p local_configs/backend && \
-mkdir -p local_configs/frontend && \
-cp -rn backend/configs/* local_configs/backend && \
-cp -rn backend/supervisor.d local_configs/backend && \
-cp -rn frontend/webapp/configs/* local_configs/frontend
-```
-and then change the following source mappings in docker-compose.yaml:
-* [here](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/docker-compose.yaml#L29) (see also comments in docker-compose.yaml file)  to:
-```
-- ./local_configs/backend/:/etc/artemis/
-```
-* [here](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/docker-compose.yaml#L33) (see also comments in docker-compose.yaml file) to:
-```
-- ./local_configs/backend/supervisor.d/:/etc/supervisor/conf.d/
-```
-* [here](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/docker-compose.yaml#L68) (see also comments in docker-compose.yaml file) to:
-```
-- ./local_configs/frontend/:/etc/artemis/
-```
-* [here](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/docker-compose.yaml#L89) (see also comments in docker-compose.yaml file) to:
-```
-- ./local_configs/frontend/nginx.conf:/etc/nginx/nginx.conf
-```
-* [here](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/docker-compose.yaml#L93) (see also comments in docker-compose.yaml file) to:
-```
-- ./local_configs/frontend/certs/:/etc/nginx/certs/
-```
-The local_configs directory is NOT under version control. The same applies to:
-```
-postgres-data-current
-postgres-data-backup
-frontend/db
-```
-
-The ARTEMIS web application supports https to ensure secure access to the application.
-We use a nginx reverse proxy to terminate SSL connections before forwarding the requests
-to Flask. To configure your own (e.g., self-signed) certificates, please place in the following folder:
-```
-local_configs/frontend/certs
-```
-the following files:
-```
-cert.pem
-key.pem
-```
-If you want to use e.g., "let's encrypt" certificates you can do the following steps:
-
-1. edit the file:
+3. Decouple your setup files (tool configurations) from the default ones (that are under version control), by doing the following in your local artemis directory:
    ```
-   other/lets_encrypt.sh
+   mkdir -p local_configs && \
+   mkdir -p local_configs/backend && \
+   mkdir -p local_configs/frontend && \
+   cp -rn backend/configs/* local_configs/backend && \
+   cp -rn backend/supervisor.d local_configs/backend && \
+   cp -rn frontend/webapp/configs/* local_configs/frontend
    ```
-  according to your setup, and then run it with sudo (after making sure it is executable).
-
-2. edit the nginx section of the file:
+   and then change the following source mappings in docker-compose.yaml:
+   * [here](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/docker-compose.yaml#L29) (see also comments in docker-compose.yaml file)  to:
    ```
-   docker-compose.yaml
+   - ./local_configs/backend/:/etc/artemis/
    ```
-   to include the following volume mappings instead of the default certs one (comment that one out):
+   * [here](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/docker-compose.yaml#L33) (see also comments in docker-compose.yaml file) to:
    ```
-   - /etc/letsencrypt/live/<domain>/fullchain.pem:/etc/nginx/certs/cert.pem
-   - /etc/letsencrypt/live/<domain>/privkey.pem:/etc/nginx/certs/key.pem
-   - /etc/letsencrypt/options-ssl-nginx.conf:/etc/nginx/options-ssl-nginx.conf
-   - /etc/letsencrypt/ssl-dhparams.pem:/etc/nginx/ssl-dhparams.pem
+   - ./local_configs/backend/supervisor.d/:/etc/supervisor/conf.d/
+   ```
+   * [here](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/docker-compose.yaml#L68) (see also comments in docker-compose.yaml file) to:
+   ```
+   - ./local_configs/frontend/:/etc/artemis/
+   ```
+   * [here](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/docker-compose.yaml#L89) (see also comments in docker-compose.yaml file) to:
+   ```
+   - ./local_configs/frontend/nginx.conf:/etc/nginx/nginx.conf
+   ```
+   * [here](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/docker-compose.yaml#L93) (see also comments in docker-compose.yaml file) to:
+   ```
+   - ./local_configs/frontend/certs/:/etc/nginx/certs/
+   ```
+   The local_configs directory is NOT under version control.
+   The same applies to:
+   ```
+   postgres-data-current
+   postgres-data-backup
+   frontend/db
    ```
 
-3. edit the nginx configuration file:
+3. Setup https: the ARTEMIS web application supports https to ensure secure access to the application. We use a nginx reverse proxy to terminate SSL connections before forwarding the requests to Flask. To configure your own (e.g., self-signed) certificates, please place in the following folder:
+   ```
+   local_configs/frontend/certs
+   ```
+   the following files:
+   ```
+   cert.pem
+   key.pem
+   ```
+   If you want to use e.g., "let's encrypt" certificates you can do the following steps:
+   1. edit the file:
+      ```
+      other/lets_encrypt.sh
+      ```
+      according to your setup, and then run it with sudo (after making sure it is executable).
+
+   2. edit the nginx section of the file:
+      ```
+      docker-compose.yaml
+      ```
+      to include the following volume mappings instead of the default certs one (comment that one out):
+      ```
+      - /etc/letsencrypt/live/<domain>/fullchain.pem:/etc/nginx/certs/cert.pem
+      - /etc/letsencrypt/live/<domain>/privkey.pem:/etc/nginx/certs/key.pem
+      - /etc/letsencrypt/options-ssl-nginx.conf:/etc/nginx/options-ssl-nginx.conf
+      - /etc/letsencrypt/ssl-dhparams.pem:/etc/nginx/ssl-dhparams.pem
+      ```
+
+   3. edit the nginx configuration file:
+      ```
+      local_configs/frontend/nginx.conf
+      ```
+      to include the following lines:
+      ```
+      ssl_dhparam /etc/nginx/ssl-dhparams.pem;
+      include /etc/nginx/options-ssl-nginx.conf;
+      ```
+
+   Also, if you require selective access to the UI from certain IP ranges, please adjust and comment out the nginx ACL-related lines in:
    ```
    local_configs/frontend/nginx.conf
    ```
-   to include the following lines:
-   ```
-   ssl_dhparam /etc/nginx/ssl-dhparams.pem;
-   include /etc/nginx/options-ssl-nginx.conf;
-   ```
+   **NOTE: For security reasons, we highly recommend replacing the default certificates, as well as restricting access to the nginx server.**
 
-Also, if you require selective access to the UI from certain IP ranges, please adjust and comment out
-the nginx ACL-related lines in:
-```
-local_configs/frontend/nginx.conf
-```
-**NOTE: For security reasons, we highly recommend replacing the default certificates, as well as restricting access to the nginx server.**
-
-You do not need to modify any other configuration files and variables for now.
-
+You do not need to modify any other setup files and variables for now.
 Optionally, you may edit the file:
 ```
 local_configs/frontend/webapp.cfg
