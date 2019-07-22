@@ -8,7 +8,9 @@ Please feel free to contribute with up-to-date/complete information!**
 
 Table of Contents
 * [The basic logic of ARTEMIS](#the-basic-logic-of-artemis)
-* [Installing ARTEMIS](#installing-artemis)
+* [ARTEMIS Installation and Setup](#artemis-installation-and-setup)
+  * [Install Packages](#install-packages)
+  * [Setup Tool](*setup-tool)
 * [Starting ARTEMIS](#starting-artemis)
 * [Configuring logging and accessing ARTEMIS logs](#configuring-logging-and-accessing-artemis-logs)
 * [Using the web application](#using-the-web-application)
@@ -70,7 +72,7 @@ All information (configuration, updates, hijacks and micro-service state) is per
 stored in the DB, which is accessed by the web application.
 Clock, listener/supervisor and observer micro-services are auxiliary, and take care of periodic clock signaling, micro-service status change events and configuration change notifications, respectively. For brevity we do not elaborate more on further auxiliary micro-services. In case you are interested in more details please check the source code under backend/core or contact the ARTEMIS team.
 
-# Installing ARTEMIS
+# ARTEMIS Installation and Setup
 
 ## Install Packages
 
