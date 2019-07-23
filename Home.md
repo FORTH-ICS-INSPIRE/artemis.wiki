@@ -655,7 +655,7 @@ Before upgrading, we recommend that you ensure the following:
 Then, do the following:
 ```
 docker-compose down
-# pull the latest release (if auto-merge fails, please resolve local conflicts)
+# pull the latest release (if auto-merge fails, please resolve local conflicts; one way would be to use `git stash` before pulling and `git stash pop` afterwards)
 git pull origin master
 ```
 This will pull the latest master code and will correctly
@@ -672,7 +672,7 @@ Therefore, if you do not want to have access to the latest code, but work on a p
 git checkout tags/<release_id>
 ```
 **This will automatically set the
-SYSTEM_VERSION in the .env file to "release-XXXX", and sync the DB_VERSION. Always upgrade, never downgrade! A docker-compose pull will be still required.**
+SYSTEM_VERSION in the .env file to "release-XXXX", and sync the DB_VERSION. Always upgrade, never downgrade! A docker-compose pull will still be required.**
 
 Note that to avoid merge conflicts in general
 we have recommended decoupling your local configurations from the upstream changes.
@@ -686,7 +686,7 @@ docker-compose -f ... up -d
 ```
 
 **OPTIONAL**: If you want to change things at your local source code, and need to build your custom 
-frontend and backenf containers, you can use the following lines instead (for backend and frontend containers, respectively):
+frontend and backenf containers (instead of pre-built images), you can use the following lines instead (for backend and frontend containers, respectively):
 ```
 build: ./backend
 build: ./frontend
@@ -695,15 +695,16 @@ Custom building can be triggered with:
 ```
 docker-compose -f ... build
 ```
+*Note that for the frontend, you need to make sure that the js-compiled files are properly generated. You may need to copy them from a pre-built frontend container to be user. More details to follow (this refers only to custom builds that require changes to the frontend).*
 
 # Migrating an existing DB to a new version
 While developing ARTEMIS, we may also need to change the DB schema.
 In general, we aim to always remain backwards compatible; however
-you will probably be not able to run new code on an old schema.
+you will probably *not be able to run new code on an old schema*.
 For this reason, we have developed an automated migration process that takes
 care of such migrations. 
 To migrate to a new DB state that is in sync with the current code, simply execute the 
-ARTEMIS version upgrade workflow.
+ARTEMIS version upgrade workflow (see previous section).
 If everything rolled down correctly (according to the logs), you will see that the migration process was successful
 and ARTEMIS will be able to start correctly with "up -d".
 If something fails, please contact the ARTEMIS team.
