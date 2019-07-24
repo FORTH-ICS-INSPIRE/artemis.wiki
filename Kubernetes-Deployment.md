@@ -35,13 +35,13 @@ Check that the response is sth like this (the chart name is important):
 ```
 artemis/artemis-chart   x.y.z       latest      ARTEMIS helm chart for deploying on kubernetes.
 ```
-Finally to install the artemis helm chart there are two ways. If you want to use the online repository of artemis, then [download the configuration file](https://raw.githubusercontent.com/FORTH-ICS-INSPIRE/artemis/master/artemis-chart/values.yaml) and the [secrets configuration file](https://raw.githubusercontent.com/FORTH-ICS-INSPIRE/artemis/master/other/example-values.yaml) start helm pointing to it (please change the secrets):
+Finally to install the artemis helm chart there are two ways. If you want to use the online repository of artemis, then [download the configuration file](https://raw.githubusercontent.com/FORTH-ICS-INSPIRE/artemis/master/artemis-chart/values.yaml) and the [secrets configuration file](https://raw.githubusercontent.com/FORTH-ICS-INSPIRE/artemis/master/other/example-values.yaml) and start helm pointing to it (please change the secrets):
 ```
 helm install -f values.yaml -f example-values.yaml artemis/artemis-chart
 ```
 Or you can also point helm to your local artemis-chart folder if you cloned the repository (e.g., if you are testing an in-branch release):
 ```
-helm install -f other/example-values.yaml <path_to_artemis-chart>
+helm install -f values.yaml -f example-values.yaml <path_to_artemis-chart>
 ```
 You can delete releases on demand, by doing:
 ```
@@ -79,5 +79,5 @@ In the docker-compose approach we have a `.env` file that you can change the def
 
 Then you can install ARTEMIS's helm chart with your custom values with:
 ```
-helm install -f example-values.yaml artemis/artemis-chart
+helm install -f values.yaml -f example-values.yaml artemis/artemis-chart
 ```
