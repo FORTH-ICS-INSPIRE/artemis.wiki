@@ -1,4 +1,4 @@
-## Installation Steps
+## Installation Steps (Linux)
 
 We deployed successfully artemis on a microk8s instance in Ubuntu 18 LTS. To install it yourself you can follow this steps:
 
@@ -81,3 +81,6 @@ Then you can install ARTEMIS's helm chart with your custom values with:
 ```
 helm install -f values.yaml -f example-values.yaml artemis/artemis-chart
 ```
+
+## Known issues
+* http instead of https redirection: please check [this issue](https://github.com/FORTH-ICS-INSPIRE/artemis/issues/200)
