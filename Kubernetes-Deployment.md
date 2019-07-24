@@ -39,11 +39,11 @@ Finally install the artemis helm chart:
 ```
 helm install -f other/example-values.yaml artemis/artemis-chart
 ```
-*Note that you can also point helm to your local artemis-chart folder (e.g., if you are testing an in-branch release)*
+*Note that you can also point helm to your local artemis-chart folder (e.g., if you are testing an in-branch release):*
 ```
 helm install -f other/example-values.yaml <path_to_artemis-chart>
 ```
-Note that you can delete releases on demand, just:
+You can delete releases on demand, by doing:
 ```
 # find the release you want
 helm list
