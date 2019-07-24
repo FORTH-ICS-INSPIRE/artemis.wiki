@@ -39,6 +39,16 @@ Finally install the artemis helm chart:
 ```
 helm install -f other/example-values.yaml artemis/artemis-chart
 ```
+*Note that you can also point helm to your local artemis-chart folder (e.g., if you are testing an in-branch release)*
+```
+helm install -f other/example-values.yaml <path_to_artemis-chart>
+```
+Note that you can delete releases on demand, just:
+```
+# find the release you want
+helm list
+helm delete <release_name>
+``` 
 ### 5. Login to kubernetes dashboard at 
 ```
 http://127.0.0.1:8080/api/v1/namespaces/kube-system/services/https:kubernetes-dashboard:/proxy
