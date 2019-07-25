@@ -135,6 +135,22 @@ asns:
 ```
 (ranges can be expressed as adhering to the following regular expression: `^(\d+)\s*-\s*(\d+)$`).
 
+You can further define and reference AS-SETs resolvable by the RIPE historical WHOIS database, by simply
+adding them as follows:
+```
+asns
+    RIPE_WHOIS_AS_SET_<your_as_set_name>: &RIPE_WHOIS_AS_SET_<your_as_set_name>
+        []
+```
+By clicking the button "Load AS-SETs" next to "Edit" you can automatically load information from the remote WHOIS database and resolve the AS-SET name (you will observe that the list is automatically populated). Appropriate pop-ups will notify you about the success or failure of this operation.
+You can simply reference a resolvable AS-SET as any other group of ASNs, e.g.,
+```
+- prefixes:
+      - ...
+  origin_asns:
+      - *RIPE_WHOIS_AS_SET_<your_as_set_name>
+  ...
+
 ## Rules
 Rules are the "heart" of the ARTEMIS configuration logic, since they constitute the operator-supplied ground truth against which ARTEMIS checks incoming BGP updates to detect hijacks. A rule is composed of the following subsections:
 * **prefixes**: the list of prefixes involved in this rule (can be lists themselves). Example:
