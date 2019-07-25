@@ -138,11 +138,11 @@ asns:
 You can further define and reference AS-SETs resolvable by the RIPE historical WHOIS database, by simply
 adding them as follows:
 ```
-asns
+asns:
     RIPE_WHOIS_AS_SET_<your_as_set_name>: &RIPE_WHOIS_AS_SET_<your_as_set_name>
         []
 ```
-By clicking the button "Load AS-SETs" next to "Edit" you can automatically load information from the remote WHOIS database and resolve the AS-SET name (you will observe that the list is automatically populated). Appropriate pop-ups will notify you about the success or failure of this operation.
+On  the admin system page, by clicking the button "Load AS-SETs" next to "Edit", you can automatically load information from the remote WHOIS database and resolve the AS-SET name (you will observe that the list is automatically populated). Appropriate pop-ups will notify you about the success or failure of this operation.
 You can simply reference a resolvable AS-SET as any other group of ASNs, e.g.,
 ```
 - prefixes:
