@@ -608,6 +608,8 @@ The following steps need to be done for ARTEMIS to replay these records in a str
   ```
 * Activate monitoring and other modules if required
 
+*WARNING: If you are using ARTEMIS for historical analysis, note that the "withdrawn" state for hijacks older than 1 week will not be correctly calculated due to some optimizations we make for the real-time tool (which is the primary characteristic of ARTEMIS). This issue will be addressed in a coming release, see [here](https://github.com/FORTH-ICS-INSPIRE/artemis/issues/199).
+
 # GraphQL API
 Please check [[GraphQL API]].
 
