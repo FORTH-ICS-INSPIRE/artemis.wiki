@@ -126,6 +126,12 @@ FLASK_SECRET_KEY=76f8bae45e807865955344c1a58882d38c8ceb4f855f58091642b7d48290af9
 SECURITY_PASSWORD_SALT=06a4b397fc7045eac527c2aec3ff46cee5ce30016c760f238c26e79902fe67b6
 ```
 
+## Community log filter
+Custom log filter for logging on syslog only hijacks with a certain annotation, see [this page](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki/Community-Annotations):
+```
+HIJACK_LOG_FILTER=[{"community_annotation":"critical"},{"community_annotation":"NA"}]
+```
+
 ## Notes on decoupling env file from current location
 Note that at the current time, it is not advised to move the `.env` file to another folder because it is still an ongoing issue to support external .env files in the docker-compose repository
 [docker/compose#6170](https://github.com/docker/compose/issues/6170). However, since we deal with environment variables, you can delete the `.env` file and actually import them through another script that is located somewhere else. if [this issue](https://github.com/docker/compose/pull/6535) gets merged, then you can use a different env file with --env-file. Otherwise, you can run it with something like:
