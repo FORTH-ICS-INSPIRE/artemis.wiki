@@ -22,24 +22,24 @@ but we highly advise you to copy the default file to the local_configs/backend l
 ```
 local_configs/backend/config.yaml
 ```
-The file is composed of 4 sections (Prefixes, Monitors, ASNs, and Rules) described next in detail.
+The file is composed of 4 sections (Prefixes, Monitors, ASNs, and Rules) described next in detail. *Reserved words are marked in bold (configuration keywords).*
 
 ## Prefixes
 This section contains all declared ARTEMIS prefixes. Note that even if a prefix is declared here, it does not mean
 it will be monitored by ARTEMIS; only prefixes that are involved with at least one rule (see later section)
 are actually monitored and checked for hijacks. You can create prefix references by prefixing them with "&", which you can later access using the "*" prefix. You can reference both single prefixes as well as lists of prefixes. Both IPv4 and IPv6 are supported. Be careful to properly reference prefixes that you use in the rules later.
 Example:
-```
-prefixes:
+<pre>
+<b>prefixes</b>:
     # A reference for a single prefix
     simple_prefix: &my_prefix
-        <IPv4|IPv6_prefix>
+        IPv4|IPv6_prefix
     # A reference for a list of prefixes
     simple_prefix_list: &my_prefixes
-        - <IPv4|IPv6_prefix_1>
+        - IPv4|IPv6_prefix_1
         - ...
-        - <IPv4|IPv6_prefix_N>
-```
+        - IPv4|IPv6_prefix_N
+</pre>
 Note that from release 1.1.1 onwards, you can use prefix aggregation operators, as defined in [RFC2622](https://tools.ietf.org/html/rfc2622), to minimize the number of prefixes you have to define in the configuration.
 Currently the following operators are supported.
 
@@ -54,60 +54,60 @@ Currently the following operators are supported.
 This sections contains all monitors that will be used to provide feeds of BGP updates to the monitoring and detection components of ARTEMIS. Currently the following feeds are supported:
 * [RIPE RIS](http://stream-dev.ris.ripe.net/demo2).
   The following line:
-  ```
-  riperis: ['']
-  ```
+  <pre>
+  <b>riperis</b>: ['']
+  </pre>
   means: "select or available RIPE RIS RRCs". You can specify specific RRCs within the list if you like, as follows:
-  ```
-  riperis: [rrc19,rrc21]
-  ```
+  <pre>
+  <b>riperis</b>: [rrc19,rrc21]
+  </pre>
 * [BGPStream](https://bgpstream.caida.org/) (live) offering access to [RIPE RIS and RouteViews RRCs](https://bgpstream.caida.org/data).
   The following line:
-  ```
-  bgpstreamlive:
-      - routeviews
-      - ris
-  ```
+  <pre>
+  <b>bgpstreamlive</b>:
+      - <b>routeviews</b>
+      - <b>ris</b>
+  </pre>
   means: "select all available RRCs from RouteViews and RIPE RIS projects". You can specify one of the two or both projects.  
 * [BetaBMP](https://bgpstream.caida.org/v2-beta#bmp).
   The following line:
-  ```
-  betabmp: betabmp
-  ```
+  <pre>
+  <b>betabmp</b>: <b>betabmp</b>
+  </pre>
   means: "select all current RRCs gathering BetaBMP feed".
 * [ExaBGP](https://github.com/Exa-Networks/exabgp).
   The following line:
-  ```
-  exabgp:
-      - ip: ip_to_exabgp_1
-        port: port_1
+  <pre>
+  <b>exabgp</b>:
+      - <b>ip</b>: ip_to_exabgp_1
+        <b>port</b>: port_1
       - ...
-      - ip: ip_to_exabgp_N
-        port: port_N
-  ```
+      - <b>ip</b>: ip_to_exabgp_N
+        <b>port</b>: port_N
+  </pre>
   means: "receive feed from the N exaBGP monitors configured on these IPs and ports" (default IP="exabgp", default port=5000). To configure exaBGP sessions with your local routers please consult this [wiki section](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki#receiving-bgp-feed-from-local-routerroute-reflectorbgp-monitor-via-exabgp).
 * Historical BGPStream records. The following line:
-  ```
-  bgpstreamhist: <csv_dir_with_formatted_BGP_updates>
-  ```
+  <pre>
+  <b>bgpstreamhist</b>: <csv_dir_with_formatted_BGP_updates>
+  </pre>
   means: "replay all recorded BGP updates found in all .csv files in this directory". W.r.t. the format of the updates in the files, please consult this [wiki section](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki#replaying-history).
 
 Full example:
-```
-monitors:
-    riperis: ['']
-    bgpstreamlive:
-        - routeviews
-        - ris
-    betabmp: betabmp
-    exabgp:
-        - ip: ip_to_exabgp_1
-          port: port_1
+<pre>
+<b>monitors</b>:
+    <b>riperis</b>: ['']
+    <b>bgpstreamlive</b>:
+        - <b>routeviews</b>
+        - <b>ris</b>
+    <b>betabmp</b>: <b>betabmp</b>
+    <b>exabgp</b>:
+        - <b>ip</b>: ip_to_exabgp_1
+          <b>port</b>: port_1
         - ...
-        - ip: ip_to_exabgp_N
-          port: port_N
-    bgpstreamhist: <csv_dir_with_formatted_BGP_updates>
-```
+        - <b>ip</b>: ip_to_exabgp_N
+          <b>port</b>: port_N
+    <b>bgpstreamhist</b>: <csv_dir_with_formatted_BGP_updates>
+</pre>
 You can comment any monitor you do not want to be used.
 
 ## ASNs
