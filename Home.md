@@ -322,14 +322,14 @@ https://<ARTEMIS_HOST>/admin/system
 ```
 Here the ADMIN may switch the Monitor, Detection and Mitigation micro-services of ARTEMIS on and off,
 as well as edit the configuration. The configuration file has the following (yaml) format (**please check 
-[this page](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki/Configuration-file) for details on the different sections**):
-```
+[this page](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki/Configuration-file) for details on the different sections**; note that reserved words are marked in bold):
+<pre>
 #
 # ARTEMIS Configuration File
 #
 #
 # Start of Prefix Definitions
-prefixes:
+<b>prefixes</b>:
   <prefix_group_1>: &prefix_group_1
     - <prefix_1>
     - <prefix_2>
@@ -340,22 +340,22 @@ prefixes:
 # End of Prefix Definitions
 #
 # Start of Monitor Definitions
-monitors:
-  riperis: ['']      
-  bgpstreamlive:   
-      - routeviews    
-      - ris           
-  betabmp: betabmp 
-  # exabgp:
-  #     - ip: <IP_1>
-  #       port: <PORT_1>
+<b>monitors</b>:
+  <b>riperis</b>: ['']      
+  <b>bgpstreamlive</b>:   
+      - <b>routeviews</b>    
+      - <b>ris</b>           
+  </b>betabmp</b>: <b>betabmp</b> 
+  <b>exabgp</b>:
+      - <b>ip</b>: <IP_1>
+        <b>port</b>: <PORT_1>
   #     - ip: ...
   #       port: ...
-  # bgpstreamhist: <path_to_csv_dir>
+  # <b>bgpstreamhist</b>: <path_to_csv_dir>
 # End of Monitor Definitions
 #
 # Start of ASN Definitions
-asns:
+<b>asns</b>:
   <asn_group_1>: &asn_group_1
     - <asn_1>
     - ...
@@ -366,21 +366,21 @@ asns:
 # End of ASN Definitions
 #
 # Start of Rule Definitions
-rules:
-- prefixes:
+<b>rules</b>:
+- <b>prefixes</b>:
   - *<prefix_group_k>
   - *...
-  origin_asns:
+  <b>origin_asns</b>:
   - *<asn_group_j>
   - *...
-  neighbors:
+  <b>neighbors</b>:
   - *<asn_group_l>
   - *...
-  mitigation:
-    manual
+  <b>mitigation</b>:
+    <b>manual</b>
 - ...
 # End of Rule Definitions
-```
+</pre>
 Optionally the user can accompany the configuration with comments.
 
 # Viewing ARTEMIS Configurations
