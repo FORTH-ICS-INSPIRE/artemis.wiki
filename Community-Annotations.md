@@ -14,7 +14,7 @@ Sample configuration snippet (note that reserved keywords are marked in bold; th
   <b>community_annotations</b>:
   - critical:
     - <b>in</b>:
-      - '<asn>:<value>'
+      - 'asn:value'
       - ...
       <b>out</b>:
       - ...
