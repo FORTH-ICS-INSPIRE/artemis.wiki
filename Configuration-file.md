@@ -401,94 +401,94 @@ While this is a custom feature that needs to be handled by the ARTEMIS deployer 
 **We recommend though that you write your own custom scripts and functions based on your local setup. The requirements for being able to generate yaml from custom sources are the `json` and `ruamel.yaml` pip packages.** 
 
 ### Creating prefix definitions
-```
-create_prefix_defs(yaml_conf, prefixes)
-```
+<pre>
+<b>create_prefix_defs</b>(yaml_conf, prefixes)
+</pre>
 
 INPUT: prepared yaml conf (see code) + dict of prefixes:
-```
-prefixes: {
+<pre>
+<b>prefixes</b>: {
   "10.0.0.0/24": "my_prefix"
 }
-```
+</pre>
 OUTPUT:
-```
+<pre>
 ...
-prefixes:
+<b>prefixes</b>:
   my_prefix: &my_prefix
     - 10.0.0.0/24
 ...
-```
+</pre>
 
 ### Creating monitor definitions
-```
-create_monitor_defs(yaml_conf)
-```
+<pre>
+<b>create_monitor_defs</b>(yaml_conf)
+</pre>
 This can be customized at will, please check the code.
 
 INPUT: prepared yaml conf (see code)
 
 OUTPUT:
-```
+<pre>
 ...
-monitors:
-  riperis: ['']
-  bgpstreamlive:
-    - routeviews
-    - ris
-  betabmp:
-    - betabmp
+<b>monitors</b>:
+  <b>riperis</b>: ['']
+  <b>bgpstreamlive</b>:
+    - <b>routeviews</b>
+    - <b>ris</b>
+  <b>betabmp</b>:
+    - <b>betabmp</b>
 ...
-```
+</pre>
 
 ### Creating ASN definitions
-```
-create_asn_defs(yaml_conf, asns)
-```
+<pre>
+<b>create_asn_defs</b>(yaml_conf, asns)
+</pre>
 INPUT: prepared yaml conf (see code) + dict of ASNs, including optional asn group information:
-```
-asns: {
+<pre>
+<b>asns>/b>: {
   1234: ("AS_1234", "PEER_GROUP_X"),
   5678: ("AS_5678", "PEER_GROUP_X"),
   9012: ("AS_9012", None)
 }
-```
+</pre>
 OUTPUT:
-```
+<pre>
 ...
-asns:
+<b>asns</b>:
   PEER_GROUP_X: &PEER_GROUP_X
     - 1234
     - 5678
   AS_9012: &AS_9012
     - 9012
 ...
-```
+</pre>
 
 ### Creating Rule definitions
-```
-create_rule_defs(yaml_conf, prefixes, asns, prefix_pols)
-```
+<pre>
+<b>create_rule_defs</b>(yaml_conf, prefixes, asns, prefix_pols)
+</pre>
 INPUT: prepared yaml conf (see code) + dict of prefixes (see above) + dict of ASNs (see above) + dict of prefix policies:
-```
-prefix_pols: {
+<pre>
+<b>prefix_pols</b>: {
   "10.0.0.0/24": {
-    "origins": [9012] # these need to be standalone ASNs, not groups
-    "neighbors": [1234, 5678] # can be a standone asn, but if it is in a group, the whole group is added (like in this case; it suffices to declare one asn from a group)
+    <b>"origins"<b>: [9012] # these need to be standalone ASNs, not groups
+    <b>"neighbors"</b>: [1234, 5678] # can be a standone asn, but if it is in a group, the whole group is added (like in this case; it suffices to declare one asn from a group)
   }
 }
-```
+</pre>
 OUTPUT:
-```
+<pre>
 ...
-rules:
-- prefixes:
+<b>rules</b>:
+- <b>prefixes</b>:
     - *my_prefix
-  origin_asns:
+  <b>origin_asns</b>:
     - *AS_9012
-  neighbors:
+  <b>neighbors</b>:
     - *PEER_GROUP_X
-  mitigation:
-    manual
+  <b>mitigation</b>:
+    <b>manual</b>
 ...
-```
+</pre>
