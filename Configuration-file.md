@@ -364,35 +364,35 @@ Full example (except for community annotations, which is an experimental feature
 
 ### Caveats and Tips
 **Note**: if there are different combinations of origin(s)-neighbor(s) for a prefix (or prefixes), please consider breaking into multiple rules to avoid an erroneous cross-product check. For example, assume that you advertise prefix P from origin A with neighbor B, and from origin C with neighbor D. If you configure:
-```
-- prefixes:
+<pre>
+- <b>prefixes</b>:
       - prefix_A
-  origin_asns:
+  <b>origin_asns</b>:
       - ASN_A
       - ASN_C
-  neighbors:
+  <b>neighbors</b>:
       - ASN_B
       - ASN_D
   ...
-```
-then the combinations A-D and C-B are also considered legal, even if they do not exist in reality! The correct way to configure ARTEMIS in that case would be using 2 rules:
-```
-- prefixes:
+</pre>
+then the combinations ASN_A-ASN_D and ASN_C-ASN_B are also considered legal, even if they do not exist in reality! The correct way to configure ARTEMIS in that case would be using 2 rules:
+<pre>
+- <b>prefixes</b>:
       - prefix_A
-  origin_asns:
+  <b>origin_asns</b>:
       - ASN_A
-  neighbors:
+  <b>neighbors</b>:
       - ASN_B
   ...
 ...
-- prefixes:
+- <b>prefixes</b>:
       - prefix_A
-  origin_asns:
+  <b>origin_asns</b>:
       - ASN_C
-  neighbors:
+  <b>neighbors</b>:
       - ASN_D
   ...
-```
+</pre>
 
 ## Auto-populating the configuration file
 
@@ -473,7 +473,7 @@ INPUT: prepared yaml conf (see code) + dict of prefixes (see above) + dict of AS
 <pre>
 <b>prefix_pols</b>: {
   "10.0.0.0/24": {
-    <b>"origins"<b>: [9012] # these need to be standalone ASNs, not groups
+    <b>"origins"</b>: [9012] # these need to be standalone ASNs, not groups
     <b>"neighbors"</b>: [1234, 5678] # can be a standone asn, but if it is in a group, the whole group is added (like in this case; it suffices to declare one asn from a group)
   }
 }
