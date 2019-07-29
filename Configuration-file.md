@@ -155,42 +155,42 @@ You can simply reference a resolvable AS-SET as any other group of ASNs, e.g.,
 ## Rules
 Rules are the "heart" of the ARTEMIS configuration logic, since they constitute the operator-supplied ground truth against which ARTEMIS checks incoming BGP updates to detect hijacks. A rule is composed of the following subsections:
 * **prefixes**: the list of prefixes involved in this rule (can be lists themselves). Example:
-  ```
-  prefixes:
+  <pre>
+  <b>prefixes</b>:
       - *my_prefix_1
       - ...
       - *my_prefix_N
       - *my_prefix_list
-   ```
+   </pre>
 * **origin_asns**: the list of origin ASNs of the networks that are allowed to advertise the aforementioned prefixes (can be lists themselves). Example:
-  ```
-  origin_asns:
+  <pre>
+  <b>origin_asns</b>:
     - *my_asn_1
     - ...
     - *my_asn_N
     - *my_asn_list
-  ```
+  </pre>
   Note that omitting this section signals ARTEMIS to check for squatting attacks (i.e., it is equivalent to a statement like "No ASN is allowed to advertise these prefixes"). However, you can also wildcard the field by using:
-  ```
-  origin_asns: '*'
-  ```
+  <pre>
+  <b>origin_asns</b>: <b>'*'</b>
+  </pre>
    This will monitor the selected prefixes but **will not issue any hijack alerts other than potential sub-prefix or policy violation hijacks** (where the hijacked prefix is a sub-prefix of one of the selected ones).
 * **neighbors**: the list of the ASNs of the neighbors of the aforementioned networks (owning the origin ASNs) that are allowed to advertise the aforementioned prefixes (can be lists themselves). Example:
-  ```
-  neighbors:
+  <pre>
+  <b>neighbors</b>:
     - *neighbor_asn_1
     - ...
     - *neighbor_asn_N
     - *neighbor_asn_list
-  ```
+  </pre>
   Note that if you want neighbor checks to be wildcarded, you can simply omit this section; however, you will not receive hijack alerts involving fake first hops since in this case, all first hops are considered legal.
 * **mitigation**: the action that you want to do when you press "Mitigate" in a hijack view page. By default it is set to "manual" (even if you omit this section), which resorts to essentially nothing (ARTEMIS as a passive monitoring and detection tool). However, you can also set here the location of a script that runs the code you need, with the following requirements:
   1. It should be the location of an executable
   2. The executable should support a '-i' input option (mandatory), that takes as input a json representation of a hijack event (provided by ARTEMIS). This representation contains the following information:
-     ```
-     'key': <unique_hijack_id>,
-     'prefix': <hijacked_prefix>
-     ```
+     <pre>
+     <b>'key'</b>: unique_hijack_id,
+     <b>'prefix'</b>: hijacked_prefix
+     </pre>
      Based on this information, you can run a custom script that de-aggregates the prefix (if possible), or outsources mitigation to an external domain. **These functions are not supported for all networks, but should be custom-built by the operator, in case automated mitigation is required.** Do not forget to instruct the backend container (and therefore the mitigation module) w.r.t. the location of your script, by properly mapping this in a backend volume using the `docker-compose.yaml` file.
 
      Example script (e.g., under `backend/test_mitigate.py`; this should be made executable with `chmod +x`):
@@ -208,30 +208,30 @@ Rules are the "heart" of the ARTEMIS configuration logic, since they constitute 
      f.write(args.info_hijack)
      ```
      Example configuration file snippet:
-     ```
-     - prefixes: ...
+     <pre>
+     - <b>prefixes</b>: ...
      ...
-     mitigation: "/root/test_mitigate.py"
-     ```
+     <b>mitigation</b>: "/root/test_mitigate.py"
+     </pre>
      Example `docker-compose.yaml` configuration:
-     ```
-     backend:
+     <pre>
+     <b>backend</b>:
          ...
-         volumes:
+         <b>volumes</b>:
              ...
              - ./backend/test_mitigate.py:/root/test_mitigate.py
              ...
-     ```
+     </pre>
 * **policies**: the policies that apply to this rule. Currently we support the no-export policy, which can be configured as follows:
-   ```
-   policies:
-      - 'no-export'
-   ```
+   <pre>
+   <b>policies</b>:
+      - <b>'no-export'</b>
+   <pre>
    This means that if we see a path with length > 3, of the form:
    ```
    [monitor, other_as, neighbor, origin]
    ```
-   we trigger an alert on the 4th hijack dimension (policies), since this means that the neighbor of the origin leaked the prefix to an AS that it should not. Paths with length <= 3 are not triggering any alerts since such paths:
+   ARTEMIS triggers an alert on the 4th hijack dimension (policies), since this means that the neighbor of the origin leaked the prefix to an AS that it should not. Paths with length <= 3 are not triggering any alerts since such paths:
    ```
    [monitor, neighbor, origin]
    ```
@@ -239,15 +239,16 @@ Rules are the "heart" of the ARTEMIS configuration logic, since they constitute 
 * **community annotations**: the community annotations applying to possible hijacks to which this rule applies. Please check [this wiki page](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki/Community-Annotations) for more information.
 
 Full example (except for community annotations, which is an experimental feature):
-```
-- prefixes:
+<pre>
+- <b>prefixes</b>:
     - *my_prefix_list
-  origin_asns:
+  <b>origin_asns</b>:
     - *my_asn_list
-  neighbors:
+  <b>neighbors</b>:
     - *my_neighbor_list
-  mitigation: manual
-```
+  <b>mitigation</b>: <b>manual</b>
+</pre>
+
 ### Examples
 
 #### Fake origin (+ exact-prefix): E|0|-|-
