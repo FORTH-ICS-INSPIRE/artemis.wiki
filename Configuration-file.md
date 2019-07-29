@@ -23,6 +23,7 @@ but we highly advise you to copy the default file to the local_configs/backend l
 local_configs/backend/config.yaml
 ```
 The file is composed of 4 sections (Prefixes, Monitors, ASNs, and Rules) described next in detail.
+Reserved words are marked in bold.
 
 ## Prefixes
 This section contains all declared ARTEMIS prefixes. Note that even if a prefix is declared here, it does not mean
@@ -30,7 +31,7 @@ it will be monitored by ARTEMIS; only prefixes that are involved with at least o
 are actually monitored and checked for hijacks. You can create prefix references by prefixing them with "&", which you can later access using the "*" prefix. You can reference both single prefixes as well as lists of prefixes. Both IPv4 and IPv6 are supported. Be careful to properly reference prefixes that you use in the rules later.
 Example:
 ```
-prefixes:
+**prefixes**:
     # A reference for a single prefix
     simple_prefix: &my_prefix
         <IPv4|IPv6_prefix>
@@ -55,60 +56,60 @@ This sections contains all monitors that will be used to provide feeds of BGP up
 * [RIPE RIS](http://stream-dev.ris.ripe.net/demo2).
   The following line:
   ```
-  riperis: ['']
+  **riperis**: ['']
   ```
   means: "select or available RIPE RIS RRCs". You can specify specific RRCs within the list if you like, as follows:
   ```
-  riperis: [rrc19,rrc21]
+  **riperis**: [rrc19,rrc21]
   ```
 * [BGPStream](https://bgpstream.caida.org/) (live) offering access to [RIPE RIS and RouteViews RRCs](https://bgpstream.caida.org/data).
   The following line:
   ```
-  bgpstreamlive:
-      - routeviews
-      - ris
+  **bgpstreamlive**:
+      - **routeviews**
+      - **ris**
   ```
   means: "select all available RRCs from RouteViews and RIPE RIS projects". You can specify one of the two or both projects.  
 * [BetaBMP](https://bgpstream.caida.org/v2-beta#bmp).
   The following line:
   ```
-  betabmp: betabmp
+  **betabmp**: betabmp
   ```
   means: "select all current RRCs gathering BetaBMP feed".
 * [ExaBGP](https://github.com/Exa-Networks/exabgp).
   The following line:
   ```
-  exabgp:
-      - ip: ip_to_exabgp_1
-        port: port_1
+  **exabgp**:
+      - **ip**: ip_to_exabgp_1
+        **port**: port_1
       - ...
-      - ip: ip_to_exabgp_N
-        port: port_N
+      - **ip**: ip_to_exabgp_N
+        **port**: port_N
   ```
   means: "receive feed from the N exaBGP monitors configured on these IPs and ports" (default IP="exabgp", default port=5000). To configure exaBGP sessions with your local routers please consult this [wiki section](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki#receiving-bgp-feed-from-local-routerroute-reflectorbgp-monitor-via-exabgp).
 * Historical BGPStream records. The following line:
   ```
-  bgpstreamhist: <csv_dir_with_formatted_BGP_updates>
+  **bgpstreamhist**: <csv_dir_with_formatted_BGP_updates>
   ```
   means: "replay all recorded BGP updates found in all .csv files in this directory". W.r.t. the format of the updates in the files, please consult this [wiki section](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki#replaying-history).
 
 Full example:
 ```
-monitors:
-    riperis: ['']
-    bgpstreamlive:
-        - routeviews
-        - ris
-    betabmp: betabmp
-    exabgp:
-        - ip: ip_to_exabgp_1
-          port: port_1
+**monitors**:
+    **riperis**: ['']
+    **bgpstreamlive**:
+        - **routeviews**
+        - **ris**
+    **betabmp**: **betabmp**
+    **exabgp**:
+        - **ip**: ip_to_exabgp_1
+          **port**: port_1
         - ...
-        - ip: ip_to_exabgp_N
-          port: port_N
-    bgpstreamhist: <csv_dir_with_formatted_BGP_updates>
+        - **ip**: ip_to_exabgp_N
+          **port**: port_N
+    **bgpstreamhist**: <csv_dir_with_formatted_BGP_updates>
 ```
-You can comment any monitor you do not want to be used.
+You can comment any monitor you do not want to be used. *Make sure that at least one monitor is configured.*
 
 ## ASNs
 This section contains all declared ARTEMIS ASNs. You can create ASN references by prefixing them with "&", which you can later access using the "*" prefix. You can reference both single ASNs as well as lists of ASNs.
