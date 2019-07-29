@@ -22,14 +22,6 @@ Use historical data (old, non-real-time bgp-updates):
 HISTORIC=false
 ```
 
-## API config
-
-Postgrest container IP and PORT (containers have their name as hostname):
-```
-API_HOST=postgrest
-API_PORT=3000
-```
-
 ## Redis config
 
 Redis IP and Port:
@@ -42,6 +34,14 @@ REDIS_PORT=6379
 ```
 SUPERVISOR_HOST=backend
 SUPERVISOR_PORT=9001
+```
+
+## API config
+
+Postgrest container IP and PORT (containers have their name as hostname):
+```
+API_HOST=postgrest
+API_PORT=3000
 ```
 
 ## Monitor-specific configs
