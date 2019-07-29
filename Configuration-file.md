@@ -114,8 +114,8 @@ You can comment any monitor you do not want to be used.
 This section contains all declared ARTEMIS ASNs. You can create ASN references by prefixing them with "&", which you can later access using the "*" prefix. You can reference both single ASNs as well as lists of ASNs.
 Be careful to properly reference ASNs that you use in the rules later.
 Example:
-```
-asns:
+<pre>
+<b>asns</b>:
     my_asn: &my_asn
         1234
     my_asns: &my_asns
@@ -126,31 +126,32 @@ asns:
     my_neighbors: &my_neighbors
         - 333
         - 444
-```
+</pre>
 Note that you can also input ranges of ASNs, as follows:
-```
-asns:
+<pre>
+<b>asns</b>:
     my_asn_range: &my_asn_range
-        - 1234-5678
-```
+        - 1234<b>-</b>5678
+</pre>
 (ranges can be expressed as adhering to the following regular expression: `^(\d+)\s*-\s*(\d+)$`).
 
 You can further define and reference AS-SETs resolvable by the RIPE historical WHOIS database, by simply
 adding them as follows:
-```
-asns:
-    RIPE_WHOIS_AS_SET_<your_as_set_name>: &RIPE_WHOIS_AS_SET_<your_as_set_name>
+<pre>
+<b>asns</b>:
+    <b>RIPE_WHOIS_AS_SET_</b>your_as_set_name: &<b>RIPE_WHOIS_AS_SET_</b>your_as_set_name
         []
-```
+</pre>
 On  the admin system page, by clicking the button "Load AS-SETs" next to "Edit", you can automatically load information from the remote WHOIS database and resolve the AS-SET name (you will observe that the list is automatically populated). Appropriate pop-ups will notify you about the success or failure of this operation.
 You can simply reference a resolvable AS-SET as any other group of ASNs, e.g.,
-```
-- prefixes:
+<pre>
+- <b>prefixes</b>:
       - ...
-  origin_asns:
-      - *RIPE_WHOIS_AS_SET_<your_as_set_name>
+  <b>origin_asns</b>:
+      - *<b>RIPE_WHOIS_AS_SET_</b>your_as_set_name
   ...
-```
+</pre>
+
 ## Rules
 Rules are the "heart" of the ARTEMIS configuration logic, since they constitute the operator-supplied ground truth against which ARTEMIS checks incoming BGP updates to detect hijacks. A rule is composed of the following subsections:
 * **prefixes**: the list of prefixes involved in this rule (can be lists themselves). Example:
