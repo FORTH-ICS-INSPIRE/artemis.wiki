@@ -447,7 +447,7 @@ OUTPUT:
 </pre>
 INPUT: prepared yaml conf (see code) + dict of ASNs, including optional asn group information:
 <pre>
-<b>asns></b>: {
+<b>asns</b>: {
   1234: ("AS_1234", "PEER_GROUP_X"),
   5678: ("AS_5678", "PEER_GROUP_X"),
   9012: ("AS_9012", None)
