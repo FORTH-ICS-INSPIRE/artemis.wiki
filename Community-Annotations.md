@@ -1,37 +1,37 @@
 Hijack alerts can be optionally annotated with an additional user-defined tag, that is assigned automatically based on the communities that are present in the hijack BGP updates.
 
-Sample configuration snippet:
-```
-- prefixes:
+Sample configuration snippet (note that reserved keywords are marked in bold; the annotations themselves are user-specific, therefore not reserved):
+<pre>
+- <b>prefixes</b>:
   - ...
   - ...
-  origin_asns:
+  <b>origin_asns</b>:
   - ...
   - ...
-  neighbors:
+  <b>neighbors</b>:
   - ...
   - ...
-  community_annotations:
+  <b>community_annotations</b>:
   - critical:
-    - in:
+    - <b>in</b>:
       - '<asn>:<value'
       - ...
-      out:
+      <b>out</b>:
       - ...
       - ...
-    - in:
+    - <b>in</b>:
       - ...
   - medium:
-    - in:
+    - <b>in</b>:
       - ...
       - ...
-      out:
+      <b>out</b>:
       - ...
       - ...
   - low:
-    - out: 
+    - <b>out</b>: 
       - ...
-```
+</pre>
 Logic:
 For an incoming BGP update, for each possible annotation, check if:
 ```
