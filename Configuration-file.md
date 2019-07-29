@@ -253,72 +253,70 @@ Full example (except for community annotations, which is an experimental feature
 * Rule:
   ```
   - prefixes:
-      - P
+      - prefix_A
     origin_asns:
-      - A
+      - ASN_A 
     neighbors:
-      - B
+      - ASN_B
     mitigation: manual
-    policies:
-      - 'no-export'
   ```
-* Sample BGP update triggering the hijack:
+* Sample BGP update triggering a hijack alert:
   ```
-  [...,C,P]
+  [..., ASN_C]:prefix_A
   ```
 * Sample legal BGP update:
   ```
-  [...,B,A,P]
+  [..., ASN_B, ASN_A]:prefix_A
   ```
 
 #### Legal origin, fake first hop neighbor (+exact-prefix): E|1|-|-
 * Rule:
   ```
   - prefixes:
-      - P
+      - prefix_A
     origin_asns:
-      - A
+      - ASN_A
     neighbors:
-      - B
+      - ASN_B
     mitigation: manual
   ```
-* Sample BGP update triggering the hijack:
+* Sample BGP update triggering a hijack alert:
   ```
-  [...,C,A,P]
+  [..., ASN_C, ASN_A]:prefix_A
 * Sample legal BGP update:
   ```
-  [...,B,A,P]
+  [..., ASN_B, ASN_A]:prefix_A
   ```
 
 #### Sub-prefix: S|<code>&ast;</code>|-|-
 * Rule:
   ```
   - prefixes:
-      - P
+      - prefix_A
     origin_asns:
-      - A
+      - ASN_A
     neighbors:
-      - B
+      - ASN_B
     mitigation: manual
   ```
-* Sample BGP update triggering the hijack:
+* Sample BGP update triggering a hijack alert:
   ```
-  [...,SUB_P]
+  [...]:sub_prefix_A
 * Sample legal BGP update:
   ```
-  [...,B,A,P]
+  [..., ASN_B, ASN_A]:prefix_A
   ```
 
 #### Squatting: Q|0|-|-
 * Rule:
   ```
   - prefixes:
-      - P
+      - prefix_A
     mitigation: manual
   ```
-* Sample BGP update triggering the hijack:
+* Sample BGP update triggering a hijack alert:
   ```
-  [...,P]
+  [...]:prefix_A
 * Sample legal BGP update:
   ```
   None
@@ -328,69 +326,69 @@ Full example (except for community annotations, which is an experimental feature
 * Rule:
   ```
   - prefixes:
-      - P
+      - prefix_A
     origin_asns:
-      - A
+      - ASN_A
     neighbors:
-      - B
+      - ASN_B
     policies:
       - 'no-export'
     mitigation: manual
   ```
-* Sample BGP update triggering the hijack:
+* Sample BGP update triggering a hijack alert:
   ```
-  [...,D,B,A,P]
+  [..., ASN_D, ASN_B, ASN_A]:prefix_A
 * Sample legal BGP update:
   ```
-  [D,B,A,P]
+  [ASN_D, ASN_B, ASN_A]:prefix_A
   ```
-  (*Note: D is considered OK for export as the used monitor, so the latter 3-hop path does not trigger an alert*)
+  (*Note: ASN_D is considered OK for export as the used monitor, so the latter 3-hop path does not trigger an alert*)
 
 #### Legal wildcarded origin (with sub-prefix hijack)
 * Rule:
   ```
   - prefixes:
-      - P
+      - prefix_A
     origin_asns: '*'
     mitigation: manual
   ```
 * Sample BGP update triggering the hijack:
   ```
-  [...,SUB_P]
+  [...]:sub_prefix_A
 * Sample legal BGP update:
   ```
-  [...,P]
+  [...]:prefix_A
   ```
 
 ### Caveats and Tips
 **Note**: if there are different combinations of origin(s)-neighbor(s) for a prefix (or prefixes), please consider breaking into multiple rules to avoid an erroneous cross-product check. For example, assume that you advertise prefix P from origin A with neighbor B, and from origin C with neighbor D. If you configure:
 ```
 - prefixes:
-      - P
+      - prefix_A
   origin_asns:
-      - A
-      - C
+      - ASN_A
+      - ASN_C
   neighbors:
-      - B
-      - D
+      - ASN_B
+      - ASN_D
   ...
 ```
 then the combinations A-D and C-B are also considered legal, even if they do not exist in reality! The correct way to configure ARTEMIS in that case would be using 2 rules:
 ```
 - prefixes:
-      - P
+      - prefix_A
   origin_asns:
-      - A
+      - ASN_A
   neighbors:
-      - B
+      - ASN_B
   ...
 ...
 - prefixes:
-      - P
+      - prefix_A
   origin_asns:
-      - C
+      - ASN_C
   neighbors:
-      - D
+      - ASN_D
   ...
 ```
 
