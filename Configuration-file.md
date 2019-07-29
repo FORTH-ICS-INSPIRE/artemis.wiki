@@ -226,7 +226,7 @@ Rules are the "heart" of the ARTEMIS configuration logic, since they constitute 
    <pre>
    <b>policies</b>:
       - <b>'no-export'</b>
-   <pre>
+   </pre>
    This means that if we see a path with length > 3, of the form:
    ```
    [monitor, other_as, neighbor, origin]
@@ -253,15 +253,15 @@ Full example (except for community annotations, which is an experimental feature
 
 #### Fake origin (+ exact-prefix): E|0|-|-
 * Rule:
-  ```
-  - prefixes:
+  <pre>
+  - <b>prefixes</b>:
       - prefix_A
-    origin_asns:
+    <b>origin_asns</b>:
       - ASN_A 
-    neighbors:
+    <b>neighbors</b>:
       - ASN_B
-    mitigation: manual
-  ```
+    <b>mitigation</b>: <b>manual</b>
+  </pre>
 * Sample BGP update triggering a hijack alert:
   ```
   [..., ASN_C]:prefix_A
@@ -273,15 +273,15 @@ Full example (except for community annotations, which is an experimental feature
 
 #### Legal origin, fake first hop neighbor (+exact-prefix): E|1|-|-
 * Rule:
-  ```
-  - prefixes:
+  <pre>
+  - <b>prefixes</b>:
       - prefix_A
-    origin_asns:
+    <b>origin_asns</b>:
       - ASN_A
-    neighbors:
+    <b>neighbors</b>:
       - ASN_B
-    mitigation: manual
-  ```
+    <b>mitigation</b>: <b>manual</b>
+  </pre>
 * Sample BGP update triggering a hijack alert:
   ```
   [..., ASN_C, ASN_A]:prefix_A
@@ -292,15 +292,15 @@ Full example (except for community annotations, which is an experimental feature
 
 #### Sub-prefix: S|<code>&ast;</code>|-|-
 * Rule:
-  ```
-  - prefixes:
+  <pre>
+  - <b>prefixes</b>:
       - prefix_A
-    origin_asns:
+    <b>origin_asns</b>:
       - ASN_A
-    neighbors:
+    <b>neighbors</b>:
       - ASN_B
-    mitigation: manual
-  ```
+    <b>mitigation</b>: <b>manual</b>
+  </pre>
 * Sample BGP update triggering a hijack alert:
   ```
   [...]:sub_prefix_A
@@ -311,11 +311,11 @@ Full example (except for community annotations, which is an experimental feature
 
 #### Squatting: Q|0|-|-
 * Rule:
-  ```
-  - prefixes:
+  <pre>
+  - <b>prefixes</b>:
       - prefix_A
-    mitigation: manual
-  ```
+    <b>mitigation</b>: <b>manual</b>
+  </pre>
 * Sample BGP update triggering a hijack alert:
   ```
   [...]:prefix_A
@@ -326,17 +326,17 @@ Full example (except for community annotations, which is an experimental feature
 
 #### No export policy violation: : <code>&ast;</code>|<code>&ast;</code>|-|L
 * Rule:
-  ```
-  - prefixes:
+  <pre>
+  - <b>prefixes</b>:
       - prefix_A
-    origin_asns:
+    <b>origin_asns</b>:
       - ASN_A
-    neighbors:
+    <b>neighbors</b>:
       - ASN_B
-    policies:
-      - 'no-export'
-    mitigation: manual
-  ```
+    <b>policies</b>:
+      - <b>'no-export'</b>
+    <b>mitigation</b>: <b>manual</b>
+  </pre>
 * Sample BGP update triggering a hijack alert:
   ```
   [..., ASN_D, ASN_B, ASN_A]:prefix_A
@@ -348,12 +348,12 @@ Full example (except for community annotations, which is an experimental feature
 
 #### Legal wildcarded origin (with sub-prefix hijack)
 * Rule:
-  ```
-  - prefixes:
+  <pre>
+  - <b>prefixes</b>:
       - prefix_A
-    origin_asns: '*'
-    mitigation: manual
-  ```
+    <b>origin_asns</b>: <b>'*'</b>
+    <b>mitigation</b>: <b>manual</b>
+  </pre>
 * Sample BGP update triggering the hijack:
   ```
   [...]:sub_prefix_A
