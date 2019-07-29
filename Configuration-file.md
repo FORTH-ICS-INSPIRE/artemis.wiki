@@ -210,8 +210,8 @@ Rules are the "heart" of the ARTEMIS configuration logic, since they constitute 
      Example configuration file snippet:
      <pre>
      - <b>prefixes</b>: ...
-     ...
-     <b>mitigation</b>: "/root/test_mitigate.py"
+       ...
+       <b>mitigation</b>: "/root/test_mitigate.py"
      </pre>
      Example `docker-compose.yaml` configuration:
      <pre>
