@@ -150,7 +150,7 @@ You can simply reference a resolvable AS-SET as any other group of ASNs, e.g.,
   origin_asns:
       - *RIPE_WHOIS_AS_SET_<your_as_set_name>
   ...
-
+```
 ## Rules
 Rules are the "heart" of the ARTEMIS configuration logic, since they constitute the operator-supplied ground truth against which ARTEMIS checks incoming BGP updates to detect hijacks. A rule is composed of the following subsections:
 * **prefixes**: the list of prefixes involved in this rule (can be lists themselves). Example:
