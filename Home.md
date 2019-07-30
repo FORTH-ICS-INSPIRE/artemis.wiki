@@ -563,7 +563,7 @@ The following steps need to be done for ARTEMIS to replay these records in a str
     ...
   ]
   ```
-  *For convenience, we have published a [bgpstream-to-csv parser/converter](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/other/bgpstream_retrieve_prefix_records.py) which you can use as follows: 
+  *For convenience, we have published a [bgpstream-to-csv parser/converter](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/other/bgpstream_retrieve_prefix_records.py) which you can use as follows*: 
   ```
   ./other/bgpstream_retrieve_prefix_records.py -p PREFIX -s START_TIME -e END_TIME -o OUTPUT_DIR
   arguments:
