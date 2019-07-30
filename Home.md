@@ -563,34 +563,17 @@ The following steps need to be done for ARTEMIS to replay these records in a str
     ...
   ]
   ```
-  *For convenience, we plan to publish a bgpstream-to-csv parser/converter soon. For now you can use custom parsers to comply to the needed format. Check out the following auxiliary pseudocode for mapping bgpstream elements to csv rows.*
+  *For convenience, we have published a [bgpstream-to-csv parser/converter](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/other/bgpstream_retrieve_prefix_records.py) which you can use as follows: 
   ```
-  if elem.type == "A":
-      elem_csv_list = [
-          str(elem.fields['prefix']),
-          str(elem.fields['as-path'].split(" ")[-1]),
-          str(elem.peer_asn),
-          str(elem.fields['as-path']),
-          str(rec.project),
-          str(rec.collector),
-          str(elem.type),
-          ujson.dumps(elem.fields['communities']),
-          str(elem.time),
-      ]
-  elif elem.type == "W":
-      elem_csv_list = [
-          str(elem.fields['prefix']),
-          "",
-          str(elem.peer_asn),
-          "",
-          str(rec.project),
-          str(rec.collector),
-          str(elem.type),
-          ujson.dumps([]),
-          str(rec.time),
-      ]
+  ./other/bgpstream_retrieve_prefix_records.py -p PREFIX -s START_TIME -e END_TIME -o OUTPUT_DIR
+  arguments:
+  -h, --help                          show this help message and exit
+  -p PREFIX, --prefix PREFIX          prefix to check
+  -s START_TIME, --start START_TIME   start timestamp (in UNIX epochs)
+  -e END_TIME, --end END_TIME         end timestamp (in UNIX epochs)
+  -o OUTPUT_DIR, --out_dir OUTPUT_DIR output dir to store the retrieved information
   ```
-
+   Note that you will need the [bgpstream](https://bgpstream.caida.org/docs/install/bgpstream) and [pybgpstream](https://bgpstream.caida.org/docs/install/pybgpstream) and their dependencies installed locally to operate the script. ALternatively, you can map it in a backend volume in `docker-compose.yaml` and run it from within the backend container, after also having properly mapped the directory where the output (i.e., the csvs with the BGP update records) will be stored.
 * Stop ARTEMIS
 * In docker-compose, in the backend container mappings, map the directory containing the csv files to a proper backend location, e.g.,:
   ```
