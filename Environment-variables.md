@@ -132,6 +132,13 @@ Custom log filter for logging on syslog (or email or other logs) only hijacks wi
 HIJACK_LOG_FILTER=[{"community_annotation":"critical"},{"community_annotation":"NA"}]
 ```
 
+## Monitor timeout
+Timeout (in seconds) since last seen BGP update for monitors (e.g., RIPE RIS, BGPStream RV, exaBGP, betaBMP, etc.).
+If no update has been received by one of the monitors during this interval, the respective monitor is restarted. Historical monitors are excluded for obvious reasons.
+```
+MON_TIMEOUT_LAST_BGP_UPDATE=3600
+```
+
 ## Notes on decoupling env file from current location
 Note that at the current time, it is not advised to move the `.env` file to another folder because it is still an ongoing issue to support external .env files in the docker-compose repository
 [docker/compose#6170](https://github.com/docker/compose/issues/6170). However, since we deal with environment variables, you can delete the `.env` file and actually import them through another script that is located somewhere else. if [this issue](https://github.com/docker/compose/pull/6535) gets merged, then you can use a different env file with --env-file. Otherwise, you can run it with something like:
