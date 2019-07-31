@@ -49,6 +49,11 @@ Unique ID to be used for RIPE RIS BGP update streaming (recommended: use ASN)
 ```
 RIS_ID=8522
 ```
+Timeout (in seconds) since last seen BGP update for monitors (e.g., RIPE RIS, BGPStream RV, exaBGP, betaBMP, etc.).
+If no update has been received by one of the monitors during this interval, the respective monitor is restarted. Historical monitors are excluded for obvious reasons.
+```
+MON_TIMEOUT_LAST_BGP_UPDATE=3600
+```
 
 ## DB config (used by all containers)
 Database IP and PORT:
@@ -130,13 +135,6 @@ SECURITY_PASSWORD_SALT=06a4b397fc7045eac527c2aec3ff46cee5ce30016c760f238c26e7990
 Custom log filter for logging on syslog (or email or other logs) only hijacks with a certain annotation, see [this page](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki/Community-Annotations):
 ```
 HIJACK_LOG_FILTER=[{"community_annotation":"critical"},{"community_annotation":"NA"}]
-```
-
-## Monitor timeout
-Timeout (in seconds) since last seen BGP update for monitors (e.g., RIPE RIS, BGPStream RV, exaBGP, betaBMP, etc.).
-If no update has been received by one of the monitors during this interval, the respective monitor is restarted. Historical monitors are excluded for obvious reasons.
-```
-MON_TIMEOUT_LAST_BGP_UPDATE=3600
 ```
 
 ## Notes on decoupling env file from current location
