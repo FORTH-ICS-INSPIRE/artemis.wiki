@@ -671,11 +671,12 @@ docker-compose -f ... up -d
 ```
 
 **OPTIONAL**: If you want to change things at your local source code, and need to build your custom 
-frontend and backenf containers (instead of pre-built images), you can use the following lines instead (for backend and frontend containers, respectively):
+frontend and backend containers (instead of pre-built images), you can use the following lines instead of `image: ...` (for backend and frontend containers, respectively):
 ```
 build: ./backend
 build: ./frontend
 ```
+Note also that you need to always map your volumes properly (e.g., `./backend:/root/....`, etc.).
 Custom building can be triggered with:
 ```
 docker-compose -f ... build
