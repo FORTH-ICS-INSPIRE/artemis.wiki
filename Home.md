@@ -168,8 +168,8 @@ detailing all variables used in the .env file used for ARTEMIS system setup (non
    ```
    # uncomment after Step 2 of README
    ```
-   means: "uncomment the following line"
-   You do not have to uncomment the lines: `- ./backend/:/root/` and `- ./frontend/:/root/` if you are NOT building from source.
+   means: "uncomment the following line".
+   *You do not have to uncomment the lines: `- ./backend/:/root/` and `- ./frontend/:/root/` if you are NOT building from source.*
    
    The local_configs directory is NOT under version control.
    The same applies to:
