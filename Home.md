@@ -169,6 +169,7 @@ detailing all variables used in the .env file used for ARTEMIS system setup (non
    # uncomment after Step 2 of README
    ```
    means: "uncomment the following line"
+   You do not have to uncomment the lines: `- ./backend/:/root/` and `- ./frontend/:/root/` if you are NOT building from source.
    
    The local_configs directory is NOT under version control.
    The same applies to:
@@ -478,7 +479,7 @@ docker-compose restart backend
 ```
 
 # Receiving BGP feed from local router/route reflector/BGP monitor via exaBGP
-Change the following source mapping from [here](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/docker-compose.exabgp.yaml#L10) to:
+Change the following source mapping from [here](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/docker-compose.exabgp.yaml#L11) to:
 ```
 - ./local_configs/backend/exabgp.conf:/home/config/exabgp.conf
 ```
@@ -627,7 +628,7 @@ respectively.
 Before upgrading, we recommend that you ensure the following:
 1. There is a recent (at most a day old) backup db.tar of the database under postgres-data-backup
 2. You have copied the default configs directories under local_configs and have updated the source volume mappings
-[accordingly](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/docker-compose.yaml#L28).
+accordingly, [e.g.](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/docker-compose.yaml#L39).
 Then, do the following:
 ```
 docker-compose down
