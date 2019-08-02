@@ -158,27 +158,18 @@ detailing all variables used in the .env file used for ARTEMIS system setup (non
    cp -rn backend/supervisor.d local_configs/backend && \
    cp -rn frontend/webapp/configs/* local_configs/frontend
    ```
-   and then change the following source mappings in docker-compose.yaml:
-   * [here](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/docker-compose.yaml#L29) (see also comments in docker-compose.yaml file)  to:
+   and then change the source mappings in `docker-compose.yaml`, by following the instructions within the file.
+   Example: 
    ```
-   - ./local_configs/backend/:/etc/artemis/
+   # comment after Step 2 of README
    ```
-   * [here](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/docker-compose.yaml#L33) (see also comments in docker-compose.yaml file) to:
+   means: "comment out the following line"
+   and:
    ```
-   - ./local_configs/backend/supervisor.d/:/etc/supervisor/conf.d/
+   # uncomment after Step 2 of README
    ```
-   * [here](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/docker-compose.yaml#L68) (see also comments in docker-compose.yaml file) to:
-   ```
-   - ./local_configs/frontend/:/etc/artemis/
-   ```
-   * [here](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/docker-compose.yaml#L89) (see also comments in docker-compose.yaml file) to:
-   ```
-   - ./local_configs/frontend/nginx.conf:/etc/nginx/nginx.conf
-   ```
-   * [here](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/docker-compose.yaml#L93) (see also comments in docker-compose.yaml file) to:
-   ```
-   - ./local_configs/frontend/certs/:/etc/nginx/certs/
-   ```
+   means: "uncomment the following line"
+   
    The local_configs directory is NOT under version control.
    The same applies to:
    ```
