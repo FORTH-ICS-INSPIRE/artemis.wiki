@@ -44,4 +44,4 @@ Note the the community annotation can be used in concert with logging customizat
 ```
 HIJACK_LOG_FILTER=[{"community_annotation":"critical"},{"community_annotation":"NA"}]
 ```
-means that all alerts with annotations either "NA" or "critical" will be logged (in the mail, slack or hijack loggers, depending on your local deployment configuration). Alerts with annotations such as "medium", "low" etc. will be filtered and will not be included in the logs. Note that all hijack alerts are displayed in the UI (irespectively of their annotation), with their annotation properly marked.
+means that all alerts with annotations either "NA" or "critical" will be logged (in the mail, slack or hijack loggers, depending on your local deployment configuration). Alerts with annotations such as "medium", "low" etc. will be filtered and will not be included in the logs. Note that all hijack alerts are displayed in the UI (irrespective of their annotation), with their annotation properly marked.
