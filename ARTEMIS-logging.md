@@ -48,11 +48,11 @@ slack_handler:
 ```
 Then, you can attach them to the already defined loggers based on their purpose. For example, backend loggers include:
 * artemis_logger: Output of all services
-* mail_logger: Triggered on new hijack events (targeted information to avoid spamming for mail services - **only** triggered on hijack events). For its current use, check [this line](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/backend/core/detection.py#L642).
+* mail_logger: Triggered on new hijack events (targeted information to avoid spamming for mail services - **only** triggered on hijack events). For its current use, check [this line](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/backend/core/detection.py#L826).
 * hijack_logger: Same as above
 * taps_logger: Logger for the monitoring services
 
-*Note that you should attach a logger you would like to use. For example, after you configure the smtps log handler in lines [32](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/backend/configs/logging.yaml#L32) - [45](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/backend/configs/logging.yaml#L45), and optionally adding your custom formatter after line [5](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/backend/configs/logging.yaml#L5), you should add the smtps_handler to the mail_logger handlers [here](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/backend/configs/logging.yaml#L72).*
+*Note that you should attach a logger you would like to use. For example, after you configure the smtps log handler in lines [32](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/backend/configs/logging.yaml#L32) - [50](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/backend/configs/logging.yaml#L50), and optionally adding your custom formatter after line [5](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/backend/configs/logging.yaml#L5), you should add the smtps_handler to the mail_logger handlers [here](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/backend/configs/logging.yaml#L85).*
 
 In general, the logging.yaml files, besides auxiliary information, contain 3 sections that you can adjust according to your logging needs:
 * **formatters**, which define *the format* of a log message and are used in handlers
