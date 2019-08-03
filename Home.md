@@ -583,8 +583,6 @@ The following steps need to be done for ARTEMIS to replay these records in a str
   ```
 * Activate monitoring and other modules if required
 
-*WARNING: If you are using ARTEMIS for historical analysis, note that the "withdrawn" state and "peers withdrawn" sets for hijacks and hijacked BGP withdrawals older than 1 week (and only for them) will not be correctly calculated due to some optimizations we make for the real-time tool (which is the primary characteristic of ARTEMIS). This issue will be addressed in a coming release, see [here](https://github.com/FORTH-ICS-INSPIRE/artemis/issues/199). However, everything else should work perfectly.*
-
 # GraphQL API
 Please check [[GraphQL API]].
 
