@@ -63,6 +63,21 @@ http://127.0.0.1:8080/api/v1/namespaces/kube-system/services/https:kubernetes-da
 ```
 ### 7. Visit artemis at the cluster IP with https
 
+In case you want to use the CLI instead of the GUI:
+```
+microk8s.kubectl get pods -o wide
+```
+to get details of all pods (including their IP addresses).
+Locate the nginx pod IP:
+```
+microk8s.kubectl get pods -o wide | grep nginx | awk '{print $6;}'
+```
+and then proxy it to your localhost:
+```
+sudo microk8s.kubectl port-forward service/nginx 443:443
+```
+You can now access ARTEMIS on your localhost.
+
 ## Customization of Kubernetes Deployment
 
 When you install ARTEMIS's helm chart you need to provide some values in a .yalm file (for example see `other/example-values.yaml`):
