@@ -76,7 +76,7 @@ and then proxy it to your localhost:
 ```
 sudo microk8s.kubectl port-forward service/nginx 443:443
 ```
-You can now access ARTEMIS on your localhost.
+You can now access ARTEMIS on your localhost via HTTPS.
 
 ## Customization of Kubernetes Deployment
 
