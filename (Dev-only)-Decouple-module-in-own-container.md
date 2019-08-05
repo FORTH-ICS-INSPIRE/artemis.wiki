@@ -1,6 +1,5 @@
-**THIS PAGE IS UNDER CONSTRUCTION**
-
-See [this PR](https://github.com/FORTH-ICS-INSPIRE/artemis/pull/213) for a complete example. Steps:
+See [this PR](https://github.com/FORTH-ICS-INSPIRE/artemis/pull/213) for a complete example (where we decoupled
+monitor from backend). Steps:
 
 1. Add `.env` variables
 2. Update artemis-chart configmaps
