@@ -68,11 +68,8 @@ In case you want to use the CLI instead of the GUI:
 microk8s.kubectl get pods -o wide
 ```
 to get details of all pods (including their IP addresses).
-Locate the nginx pod IP:
-```
-microk8s.kubectl get pods -o wide | grep nginx | awk '{print $6;}'
-```
-and then proxy it to your localhost:
+
+Then proxy the nginx service to your localhost:
 ```
 sudo microk8s.kubectl port-forward service/nginx 443:443
 ```
