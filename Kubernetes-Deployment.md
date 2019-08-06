@@ -73,7 +73,22 @@ Then proxy the nginx service to your localhost:
 ```
 sudo microk8s.kubectl port-forward service/nginx 443:443
 ```
-You can now access ARTEMIS on your localhost via HTTPS.
+
+You can now access ARTEMIS on your localhost via HTTPS. If you want to make it available to an external interface you can use:
+```
+sudo microk8s.kubectl port-forward --address x.x.x.x service/nginx 443:443
+```
+
+## Using Ingress Controller
+
+You can delete the nginx-deployment that we use for localhost access and use an Ingress Controller. We already provide an [Ingress example](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/artemis-chart/templates/ingresses.yaml) that works with [NGINX Ingress Controller](https://github.com/kubernetes/ingress-nginx) that is maintained by the community.
+
+By default, the hostname is default to `artemis.com`. To change it, you can provide a value in your yaml file when install with helm for `hostName`.
+
+```
+echo 'hostName: artemis-dev.com' >> example-values.yaml
+helm install -f example-values artemis/artemis-chart
+```
 
 ## Customization of Kubernetes Deployment
 
