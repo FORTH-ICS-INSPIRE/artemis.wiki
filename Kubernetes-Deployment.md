@@ -81,13 +81,18 @@ sudo microk8s.kubectl port-forward --address x.x.x.x service/nginx 443:443
 
 ## Using Ingress Controller
 
-You can delete the nginx-deployment that we use for localhost access and use an Ingress Controller. We already provide an [Ingress example](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/artemis-chart/templates/ingresses.yaml) that works with [NGINX Ingress Controller](https://github.com/kubernetes/ingress-nginx) that is maintained by the community.
+You can delete the nginx-deployment that we use for localhost access and use an Ingress Controller. We already provide an [Ingress example](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/artemis-chart/templates/ingresses.yaml) that works with [NGINX Ingress Controller](https://github.com/kubernetes/ingress-nginx) which is maintained by the kubernetes community (you can run this controller from withing microk8s by running `microk8s.enable ingress`).
 
 By default, the hostname is default to `artemis.com`. To change it, you can provide a value in your yaml file when install with helm for `hostName`.
 
 ```
 echo 'hostName: artemis-dev.com' >> example-values.yaml
 helm install -f example-values artemis/artemis-chart
+```
+
+If you don't have a DNS record you can change your `/etc/hosts` file to point to the clusters external IP for the specified hostname.
+```
+echo '127.0.0.1 artemis.com' >> /etc/hosts
 ```
 
 ## Customization of Kubernetes Deployment
