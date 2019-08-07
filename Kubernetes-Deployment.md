@@ -79,19 +79,19 @@ You can now access ARTEMIS on your localhost via HTTPS. If you want to make it a
 sudo microk8s.kubectl port-forward --address x.x.x.x service/nginx 443:443
 ```
 
-## Using Ingress Controller
+## Using Ingress Controller (Enabled by default)
 
-You can delete the nginx-deployment that we use for localhost access and use an Ingress Controller. We already provide an [Ingress example](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/artemis-chart/templates/ingresses.yaml) that works with [NGINX Ingress Controller](https://github.com/kubernetes/ingress-nginx), an Ingress Controller maintained by the kubernetes community. You can run this controller from within microk8s by running `microk8s.enable ingress`.
+Ingress Controller is enabled by default in values.yaml file. You can disable the ingress controller in order to use the NGINX deployment approach instead. We already provide an [Ingress example](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/artemis-chart/templates/ingresses.yaml) that works with [NGINX Ingress Controller](https://github.com/kubernetes/ingress-nginx), an Ingress Controller maintained by the kubernetes community. You can run this controller from within microk8s by running `microk8s.enable ingress`.
 
-By default, the hostname defaults to `artemis.com`; to change it, you can provide a value in your yaml file when installing with helm for value `hostName`:
+By default, the hostname defaults to `artemis.dev`; to change it, you can provide a value in your yaml file when installing with helm for value `ingress.host`:
 ```
-echo 'hostName: artemis-dev.com' >> other/example-values.yaml
+echo 'ingress.host: artemis.dev' >> other/example-values.yaml
 helm install -f other/example-values artemis/artemis-chart
 ```
 
 If you don't have a DNS record you can change your `/etc/hosts` file to point to the clusters external IP for the specified hostname:
 ```
-echo 'x.x.x.x artemis-dev.com' >> /etc/hosts
+echo 'x.x.x.x artemis.dev' >> /etc/hosts
 ```
 
 ## Customization of Kubernetes Deployment
