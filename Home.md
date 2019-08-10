@@ -153,9 +153,12 @@ detailing all variables used in the .env file used for ARTEMIS system setup (non
    ```
    mkdir -p local_configs && \
    mkdir -p local_configs/backend && \
+   mkdir -p local_configs/monitor && \
    mkdir -p local_configs/frontend && \
    cp -rn backend/configs/* local_configs/backend && \
    cp -rn backend/supervisor.d local_configs/backend && \
+   cp -rn monitor/configs/* local_configs/monitor && \
+   cp -rn monitor/supervisor.d local_configs/monitor && \
    cp -rn frontend/webapp/configs/* local_configs/frontend
    ```
    and then change the source mappings in `docker-compose.yaml`, by following the instructions within the file.
@@ -169,7 +172,7 @@ detailing all variables used in the .env file used for ARTEMIS system setup (non
    # uncomment after Step 2 of README
    ```
    means: "uncomment the following line".
-   *You do not have to uncomment the lines: `- ./backend/:/root/` and `- ./frontend/:/root/` if you are NOT building from source.*
+   *You do not have to uncomment the lines: `- ./backend/:/root/`, `- ./monitor/:/root/` and `- ./frontend/:/root/` if you are NOT building from source.*
    
    The local_configs directory is NOT under version control.
    The same applies to:
@@ -269,9 +272,10 @@ Extra services that you can use with ARTEMIS are:
 * exabgp: local exaBGP monitor
 * grafana: visual interfaces (experimental service)
 
-*Note that while the bleeding-edge backend and frontend code is available in the repository, docker-compose is configured to pull the latest **stable** released images that are built remotely on [docker cloud](https://cloud.docker.com/). Optionally, you can run ARTEMIS with your own local code copy by uncommenting the following lines in docker-compose.yaml:*
+*Note that while the bleeding-edge backend, monitor and frontend code is available in the repository, docker-compose is configured to pull the latest **stable** released images that are built remotely on [docker cloud](https://cloud.docker.com/). Optionally, you can run ARTEMIS with your own local code copy by uncommenting the following lines in docker-compose.yaml:*
 ```
 # - ./backend/:/root/
+# - ./monitor/:/root/
 # - ./frontend/:/root/
 ```
 *and then running as described above.*
@@ -468,10 +472,10 @@ You can also control ARTEMIS micro-services (if required) via CLI, by executing 
 docker-compose exec backend bash
 supervisorctl <action> <micro-service>
 ```
-Note that micro-service = configuration|clock|database|monitor|detection|observer|listener|mitigation,
-and action=start|stop|restart|status.
+Note that micro-service = configuration|clock|database|detection|observer|listener|mitigation,
+and action=start|stop|restart|status. Monitors are controlled by their own supervisor in their own separate container.
 
-Also note that the web application (frontend) and the backend operate in their own separate containers; 
+Also note that the web application (frontend), monitor and the backend operate in their own separate containers; 
 to e.g., restart them separately, please run the following command:
 ```
 docker-compose restart frontend
@@ -634,8 +638,19 @@ docker-compose down
 git pull origin master
 ```
 This will pull the latest master code and will correctly
-set docker-compose.yaml versions. 
-**Make sure that you also do a** 
+set docker-compose.yaml versions.
+
+**Transition to current latest version or version >= 1.3.0**:
+Since we have made updates in the local_configs folder structure,
+please do the following in case you already have a working local_configs folder:
+```
+mkdir -p local_configs/monitor && \
+cp -rn monitor/supervisor.d local_configs/monitor && \
+if [ -e local_configs/backend/exabgp.conf ]; then mv local_configs/backend/exabgp.conf local_configs/monitor/; else cp monitor/configs/exabgp.conf local_configs/monitor/exabgp.conf; fi && \
+if [ -e local_configs/backend/logging.yaml ]; then cp local_configs/backend/logging.yaml local_configs/monitor/; else cp monitor/configs/logging.yaml local_configs/monitor/logging.yaml; fi
+```
+
+**Make sure that you also do (in any case) a** 
 ```
 docker-compose pull
 ```
@@ -661,10 +676,11 @@ docker-compose -f ... up -d
 ```
 
 **OPTIONAL**: If you want to change things at your local source code, and need to build your custom 
-frontend and backend containers (instead of pre-built images), you can use the following lines instead of `image: ...` (for backend and frontend containers, respectively):
+frontend and backend containers (instead of pre-built images), you can use the following lines instead of `image: ...` (for backend, frontend and monitor containers, respectively):
 ```
 build: ./backend
 build: ./frontend
+build: ./monitor
 ```
 Note also that you need to always map your volumes properly (e.g., `./backend:/root/....`, etc.).
 Custom building can be triggered with:
