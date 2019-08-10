@@ -479,15 +479,16 @@ Also note that the web application (frontend), monitor and the backend operate i
 to e.g., restart them separately, please run the following command:
 ```
 docker-compose restart frontend
-docker-compose restart backenddocker-compose restart backend
+docker-compose restart backend
+docker-compose restart monitor
 ```
 
 # Receiving BGP feed from local router/route reflector/BGP monitor via exaBGP
 Change the following source mapping from [here](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/docker-compose.exabgp.yaml#L11) to:
 ```
-- ./local_configs/backend/exabgp.conf:/home/config/exabgp.conf
+- ./local_configs/monitor/exabgp.conf:/home/config/exabgp.conf
 ```
-Edit the local_configs/backend/exabgp.conf file as follows:
+Edit the local_configs/monitor/exabgp.conf file as follows:
 ```
 group r1 {
     router-id <PUBLIC_IP>; # the public IP of your ARTEMIS host
@@ -569,9 +570,9 @@ The following steps need to be done for ARTEMIS to replay these records in a str
   -e END_TIME, --end END_TIME         end timestamp (in UNIX epochs)
   -o OUTPUT_DIR, --out_dir OUTPUT_DIR output dir to store the retrieved information
   ```
-   Note that you will need the [bgpstream](https://bgpstream.caida.org/docs/install/bgpstream) and [pybgpstream](https://bgpstream.caida.org/docs/install/pybgpstream) and their dependencies installed locally to operate the script. Alternatively, you can map the script in a backend volume in `docker-compose.yaml` and run it from within the backend container, after also having properly mapped the directory where the output (i.e., the csvs with the BGP update records) will be stored.
+   Note that you will need the [bgpstream](https://bgpstream.caida.org/docs/install/bgpstream) and [pybgpstream](https://bgpstream.caida.org/docs/install/pybgpstream) and their dependencies installed locally to operate the script. Alternatively, you can map the script in a monitor volume in `docker-compose.yaml` and run it from within the monitor container, after also having properly mapped the directory where the output (i.e., the csvs with the BGP update records) will be stored.
 * Stop ARTEMIS
-* In docker-compose, in the backend container mappings, map the directory containing the csv files to a proper backend location, e.g.,:
+* In docker-compose, in the monitor container mappings, map the directory containing the csv files to a proper monitor location, e.g.,:
   ```
   volumes:
       ... # other mappings
