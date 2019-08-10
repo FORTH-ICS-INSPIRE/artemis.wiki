@@ -479,7 +479,7 @@ Also note that the web application (frontend), monitor and the backend operate i
 to e.g., restart them separately, please run the following command:
 ```
 docker-compose restart frontend
-docker-compose restart backend
+docker-compose restart backenddocker-compose restart backend
 ```
 
 # Receiving BGP feed from local router/route reflector/BGP monitor via exaBGP
