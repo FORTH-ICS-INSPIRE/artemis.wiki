@@ -652,18 +652,39 @@ docker-compose down
 respectively.
 
 # Upgrading ARTEMIS to a new version
-Before upgrading, we recommend that you ensure the following:
-1. There is a recent (at most a day old) backup db.tar of the database under postgres-data-backup
-2. You have copied the default configs directories under local_configs and have updated the source volume mappings
-accordingly, [e.g.](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/docker-compose.yaml#L39).
+Before upgrading, we recommend that you ensure that there is a recent (at most a day old) backup db.tar of the database under postgres-data-backup.
 Then, do the following:
 ```
 docker-compose down
-# pull the latest release (if auto-merge fails, please resolve local conflicts; one way would be to use `git stash` before pulling and `git stash pop` afterwards)
+# pull the latest release (if auto-merge fails, please resolve local conflicts; one way would be to use `git stash` before pulling and `git stash pop` afterwards, and then resolve any conflicts)
 git pull origin master
 ```
 This will pull the latest master code and will correctly
 set docker-compose.yaml versions.
+Make sure you have copied the default configs directories under local_configs and have updated the source volume mappings accordingly; check [this file](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/docker-compose.yaml) carefully for local_configs mappings. A sample folder structure for local_configs is the following:
+```
+$ tree local_configs
+local_configs
+├── backend
+│   ├── config.yaml
+│   ├── logging.yaml
+│   └── supervisor.d
+│       └── services.conf
+├── frontend
+│   ├── certs
+│   │   ├── cert.pem
+│   │   └── key.pem
+│   ├── config.py
+│   ├── __init__.py
+│   ├── logging.yaml
+│   ├── nginx.conf
+│   └── webapp.cfg
+└── monitor
+    ├── exabgp.conf
+    ├── logging.yaml
+    └── supervisor.d
+        └── services.conf
+```
 
 **Transition to current latest version or version >= 1.3.0**:
 Since we have made updates in the local_configs folder structure,
