@@ -181,6 +181,30 @@ detailing all variables used in the .env file used for ARTEMIS system setup (non
    postgres-data-backup
    frontend/db
    ```
+   A sample folder structure for local_configs is the following:
+   ```
+   $ tree local_configs
+   local_configs
+   ├── backend
+   │   ├── config.yaml
+   │   ├── logging.yaml
+   │   └── supervisor.d
+   │       └── services.conf
+   ├── frontend
+   │   ├── certs
+   │   │   ├── cert.pem
+   │   │   └── key.pem
+   │   ├── config.py
+   │   ├── __init__.py
+   │   ├── logging.yaml
+   │   ├── nginx.conf
+   │   └── webapp.cfg
+   └── monitor
+       ├── exabgp.conf
+       ├── logging.yaml
+       └── supervisor.d
+           └── services.conf
+   ```
 
 4. Setup https: the ARTEMIS web application supports https to ensure secure access to the application. We use a nginx reverse proxy to terminate SSL connections before forwarding the requests to Flask. To configure your own (e.g., self-signed) certificates, please place in the following folder:
    ```
