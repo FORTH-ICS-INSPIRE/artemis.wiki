@@ -760,10 +760,13 @@ Please check [[Kubernetes Deployment]].
 # Memory requirements
 * 4G for the base version of ARTEMIS (one database module, one monitor, one detector, one mitigator), with an "average" configuration of some 100s of prefixes/rules. Note though that this may vary depending on the form of the conf file: e.g., if you have 100s of prefixes *and* 100s of rules *and* 10s of ASNs per rule, these are essentially stored in the form of an (efficient) cross-product in RAM: 100x100x10 ~ 1 mil ~ 1GB requirements per module that uses them.
 * For each 1 mil extra elements (prefixes, rules, asns or combination of them) --> +1 GB per module (database, detector, monitor, mitigator).
-* Each extra module (e.g., additional detectors/database modules) --> +1 GB
+* Each extra module (e.g., additional detectors/database modules) --> +1 GB (for each million of elements)
+
+For example, assuming a setup with one database, one monitor and one detector, and 2 million prefixes with a small
+number of rules and ASNs per prefix (O(1)), you will need: 4 GB (base) + 3 x 2 x 1GB = 10 GB RAM (approximately, crude calculation). If you use an extra e.g., detector, you will need 2 GB additionally, and so on.
 
 Therefore, with the "latest" ARTEMIS version users should be able to run ARTEMIS with a 10+G machine with no problem,
-assuming an average configuration file and the default numbers of modules (1 monitor/detector/mitigator/database). Note that the incoming load of BGP updates stored in memory may also strain the RAM a bit, this is why we keep the 4G as the absoluetely basic requirement and add upon it depending on the user's configuration.
+assuming an average O(1K-10K)-elements configuration file and the default numbers of modules (1 monitor/detector/mitigator/database). Note that the incoming load of BGP updates stored in memory may also strain the RAM a bit, this is why we keep the 4G as the absolutely basic requirement and add upon it depending on the user's configuration.
 
 **ATTENTION: use [RFC2622 operators](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki/Configuration-file#prefixes) wisely, while they are easy to express they may represent billions of prefixes underneath!**
 
