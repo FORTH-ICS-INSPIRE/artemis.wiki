@@ -758,12 +758,12 @@ The following [file](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/ba
 Please check [[Kubernetes Deployment]].
 
 # Memory requirements
-* 4G for the base version of ARTEMIS (one database module, one monitor, one detector, one mitigator), with an "average" configuration of some 100s of prefixes/rules. Note though that this may vary depending on the form of the conf file: e.g., if you have 100s of prefixes *and* 100s of rules *and* 100s of ASNs per rule, these are essentially stored in the form of an (efficient) cross-product in RAM: 100*100*100 ~ 1 mil ~ 1GB requirements per module that uses them.
+* 4G for the base version of ARTEMIS (one database module, one monitor, one detector, one mitigator), with an "average" configuration of some 100s of prefixes/rules. Note though that this may vary depending on the form of the conf file: e.g., if you have 100s of prefixes *and* 100s of rules *and* 100s of ASNs per rule, these are essentially stored in the form of an (efficient) cross-product in RAM: 100x100x100 ~ 1 mil ~ 1GB requirements per module that uses them.
 * For each 1 mil extra elements (prefixes, rules, asns or combination of them) --> +1 GB per module (database, detector, monitor, mitigator).
 * Each extra module (e.g., additional detectors/database modules) --> +1 GB
 
 Therefore, with the "latest" ARTEMIS version users should be able to run ARTEMIS with a 10+G machine with no problem,
-assuming an average configuration file. Note that the incoming load of BGP updates stored in memory may also strain the RAM a bit, this is why we keep the 4G as the absoluetely basic requirement and add upon it depending on the user's configuration.
+assuming an average configuration file and the default numbers of modules (1 monitor/detector/mitigator/database). Note that the incoming load of BGP updates stored in memory may also strain the RAM a bit, this is why we keep the 4G as the absoluetely basic requirement and add upon it depending on the user's configuration.
 
 # Screenshots
 Please check [[UI-how-to-and-screenshots]].
