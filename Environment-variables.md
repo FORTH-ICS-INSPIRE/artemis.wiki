@@ -97,6 +97,8 @@ Javascript Script version to avoid browser caching:
 ```
 JS_VERSION=0.1.0
 ```
+Web host name (informational for logs, typically the DNS name of the ARTEMIS server)
+ARTEMIS_WEB_HOST=artemis.com
 
 ## Rabbitmq config
 RabbitMQ IP, port, user and password:
