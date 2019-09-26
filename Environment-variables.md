@@ -140,7 +140,9 @@ HIJACK_LOG_FILTER=[{"community_annotation":"critical"},{"community_annotation":"
 ```
 
 ## Hijack log fields to log
+```
 HIJACK_LOG_FIELDS=["prefix","hijack_as","type","time_started","time_last","peers_seen","configured_prefix","timestamp_of_config","asns_inf","time_detected","key","community_annotation","end_tag","hijack_url"]
+```
 
 ## Notes on decoupling env file from current location
 Note that at the current time, it is not advised to move the `.env` file to another folder because it is still an ongoing issue to support external .env files in the docker-compose repository
