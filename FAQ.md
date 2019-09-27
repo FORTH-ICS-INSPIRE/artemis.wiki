@@ -39,11 +39,14 @@
 10. Q. *My ARTEMIS instance has run into out-of-memory issues. What are the possible causes for this?*
     
     A. Count prefixes, follow memory allocation guidelines...TBD
-11. Q. How do I upgrade the ARTEMIS software?
+11. Q. *How do I upgrade the ARTEMIS software?*
+
    A. quick blurb about git/docker-compose commands
 
-12. Q. How do I easily incorporate my changes withing the .env and docker-compose.yaml files after an upgrade overwrites them?
+12. Q. *How do I easily incorporate my changes withing the .env and docker-compose.yaml files after an upgrade overwrites them?*
+
     A. ???
 
-13. Q.  I'm getting "Bad gateway" when trying to reach the webpage after a docker-compose up -d.  What happened?
+13. Q.  *I'm getting "Bad gateway" when trying to reach the webpage after a docker-compose up -d.  What happened?*
+
     A.  Misconfigured docker-compose.yaml?  Maybe check the logs, etc
