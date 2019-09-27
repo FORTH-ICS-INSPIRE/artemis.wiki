@@ -18,4 +18,23 @@ Use the `DB_AUTOCLEAN` env variable to automatically clean up benign BGP updates
 See [this page](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki#invoking-multiple-detectorsdb-clients-optional). However pay also attention to the RAM requirements of the extra modules (see [here](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki#memory-requirements))
 
 ## Dormant hijacks
+
 By default ARTEMIS will consider all unresolved/unignored/non-withdrawn/non-outdated hijacks as "ongoing". You can set the `DB_HIJACK_DORMANT` flag; if an alert has not received BGP updates within the last `DB_HIJACK_DORMANT` hours, it will consider it as "dormant" and will restore it to fully ongoing if this changes.
+
+## Custom logging
+
+* You can set hijack logging filtering (depending on which communities are associated with the BGP hijack updates) using the `HIJACK_LOG_FILTER` env variable. For details, please check [this page](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki/Community-Annotations).
+* You can select which fields of a hijack to log using the `HIJACK_LOG_FIELDS` env variable. The default fields are: `["prefix","hijack_as","type","time_started","time_last","peers_seen","configured_prefix","timestamp_of_config","asns_inf","time_detected","key","community_annotation","end_tag","hijack_url"]`.
+* You can select the frequency of the alerts to see in the logging system by proper selection of the mail or hijack log handlers. Please check [this page](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki/ARTEMIS-logging).
+
+## Configuration
+
+Please check [this page](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki/Configuration-file).
+
+## Kubernetes
+
+We support Kubernetes besides docker-compose! Please check [this page](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki/Kubernetes-Deployment).
+
+## Connecting ARTEMIS frontend to LDAP
+
+Please check instructions [here](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki/LDAP).
