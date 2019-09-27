@@ -40,6 +40,6 @@
     
     A. Count prefixes, follow memory allocation guidelines...TBD
 
-11. Q.
+11. Q. ...
 
-    A.
+    A. ...
