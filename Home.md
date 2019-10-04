@@ -687,7 +687,7 @@ local_configs
         └── services.conf
 ```
 
-**Transition to current latest version or version >= 1.3.0**:
+**Transition to current latest version or version >= 1.3.0 from < 1.3.0**:
 Since we have made updates in the local_configs folder structure,
 please do the following in case you already have a working local_configs folder:
 ```
