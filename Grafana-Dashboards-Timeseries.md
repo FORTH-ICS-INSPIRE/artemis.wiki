@@ -11,7 +11,7 @@ For the sake of this page we will focus on:
 * Time viewing period: It can be selected from the top right dropdown, there are presets (eg. 3 hours ago) and the user can also define a time period. One thing to note is that depending on the data source used, and the aggregation function used to consolidate data points, selecting a very big timeframe (eg. 3 years ago) can have a negative impact on specific databases under specific circumstances. 
 * Time Series data: The "molecule" of an analytics platform. It's either periodic or arbitrary timestamped data in various forms (eg. key/value, documents, multi-value, etv).
 * Visualisation/Graph: The representation of time-series data. Grafana can render graphs, tables, svgs, heatmaps, piecharts, bar-gauges. 
-* Dashboard a collection of graphs and/or visualizations in general.
+* Dashboard a collection of graphs and/or visualisations in general.
 * Provisioned dashboard: A dashboard that has been created in a way that is bootstrapped when Grafana starts. See more below.
 * Non-provisioned dashboard: A dashboard that the user can create and store in Grafana's DB (default sqlite)
 
