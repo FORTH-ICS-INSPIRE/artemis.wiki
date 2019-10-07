@@ -1,7 +1,7 @@
 
 # What is Grafana?
 Grafana is an analytics platform that allows for querying, visualising, alerting on and understanding metrics. It comes with an increasing variety of visualisation plugins that range from graphs, to heatmaps, to tables, to maps and supports multiple datasources like InfluxDB, Prometheus, Elasticsearch, MySQL, PostgreSQL, etc. More information about the supported plugins can be found here: https://grafana.com/grafana/plugins . 
-Grafana documentation is very comprehensive adn can be found here: https://grafana.com/docs/ . 
+Grafana documentation can be found here: https://grafana.com/docs/ . Please not that due to recent changes in Grafana UI the documentation on Grafana web site is not currently up to date (some screenshots come from previous versions).
 For the sake of this page we will focus on: 
 - https://grafana.com/docs/administration/provisioning/
 - https://grafana.com/docs/reference/templating/
