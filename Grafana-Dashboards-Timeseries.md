@@ -1,3 +1,4 @@
+
 # What is Grafana?
 Grafana is an analytics platform that allows for querying, visualising, alerting on and understanding metrics. It comes with an increasing variety of visualisation plugins that range from graphs, to heatmaps, to tables, to maps and supports multiple datasources like InfluxDB, Prometheus, Elasticsearch, MySQL, PostgreSQL, etc. More information about the supported plugins can be found here: https://grafana.com/grafana/plugins . 
 Grafana documentation is very comprehensive adn can be found here: https://grafana.com/docs/ . 
@@ -11,6 +12,8 @@ For the sake of this page we will focus on:
 * Time Series data: The "molecule" of an analytics platform. It's either periodic or arbitrary timestamped data in various forms (eg. key/value, documents, multi-value, etv).
 * Visualisation/Graph: The representation of time-series data. Grafana can render graphs, tables, svgs, heatmaps, piecharts, bar-gauges. 
 * Dashboard a collection of graphs and/or visualizations in general.
+* Provisioned dashboard: A dashboard that has been created in a way that is bootstrapped when Grafana starts. See more below.
+* Non-provisioned dashboard: A dashboard that the user can create and store in Grafana's DB (default sqlite)
 
 # Starting Grafana
 By default Artemis docker compose does not initiate the grafana container. This can be done via the:
@@ -20,7 +23,7 @@ GF_AUTH_ANONYMOUS_ENABLED: 'true'
 #GF_SECURITY_ADMIN_USER: artemis
 #GF_SECURITY_ADMIN_PASSWORD: artemispass
 ```
-GF_AUTH_ANONYMOUS_ENABLED indicates whether we would like our dashboards to be accessible in read-only mode in public. The last 2 options change the default username and password to whatever the user indicates via GF_SECURITY_ADMIN_USER and GF_SECURITY_ADMIN_PASSWORD. For more options available the reader can check: https://grafana.com/docs/installation/configuration/
+GF_AUTH_ANONYMOUS_ENABLED indicates whether we would like our dashboards to be accessible in read-only mode in public. The last 2 options change the default administrator username and password to whatever the user indicates via GF_SECURITY_ADMIN_USER and GF_SECURITY_ADMIN_PASSWORD. For more options available the reader can check: https://grafana.com/docs/installation/configuration/
 
 Once started with default options the Grafana container spins up the grafana instance at:
 `http://<your server location>:8001` . The default username/password is **admin/admin** and it is strongly suggested that it should change via the two variables mentioned above.
@@ -43,3 +46,10 @@ It includes 3 bar gauges that show the number of total changes, announcements an
 It includes 2 bar gauges that show the number of hijacks detected originating from an AS number both active and inactive for the current time-viewing period. At the bottom there is a breakdown per AS projected on time depending on the time that the hijack was detected by Artemis. 
 
 # Extending the dashboards/building your own
+To extend a dashboard a user needs to be logged-in. Once logged-in the user selects the dashboard they want to extend. Due to the way that Grafana dashboards were provisioned (see: https://grafana.com/docs/administration/provisioning/ ) changes on the existing dashboards cannot be made and saved. However Grafana gives the option for exporting provisioned dashboards in JSON format. Thus, it is suggested to save a provisioned dashboard with a new name and work on the new one for experimentation:
+* To save an existing dashboard with a new name select the "Dashboard Settings" icon :gear: and on the left side of the new page select "Save As...". Select a new name and save.
+* Each visualisation plugin is rendered using data from Artemis PostgreSQL. To inspect and/or modify a query move the cursor to the title of the plugin, click the small bottom arrow and select Edit. Remember you need to be logged-in to make changes.
+* The query that renders the data is shown in the first section called queries. On the top of this section you can see the datasource which is defined in Grafana datasources and the actual query. Depending on the complexity of the query a user can go for the guided mode or the raw query mode and those can be swapped using the ✏️ icon. A recent presentation showing how datasources are added and dashboard are created is here: https://youtu.be/-xlchgoqkqY?t=648 
+* The power on grafana lies in the dashboard variables. Imagine you monitor 100 prefixes. And imagine you wanted to build a graph for each. That would require a significant amount of effort. And then image that more prefixes were added or some were removed. More effort. Grafana solves this problem by introducing the concept of variables. The variables are derived from database queries that are executed whenever there is a page refresh ( this can be configurable). For example in the hijacks dashboard above, our variable is the configured prefix which we select from he database with a query. Then we configure grafana to use the result in the drop down on the top left. Then we build the visualisation for a single value and we configure the visualisation to "repeat for" the range of values. Since the variables (eg. hijacked prefixes) may change during each page refresh, our dashboard is up to date with new visualisations (in this case it's the breakdown graphs that show at the bottom of the page in the Hijacks dashboard). More on using variables here: https://grafana.com/docs/reference/templating/ and variables in postgresql here: https://grafana.com/docs/features/datasources/postgres/#using-variables-in-queries 
+
+
