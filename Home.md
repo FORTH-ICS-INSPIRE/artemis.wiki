@@ -295,7 +295,7 @@ rabbitmq          | 2019-02-27 09:01:11.411 [info] <0.763.0> connection <0.763.0
 
 Extra services that you can use with ARTEMIS are:
 * exabgp: local exaBGP monitor
-* grafana: visual interfaces (experimental service)
+* grafana: visual interfaces/dashboards; please check [this wiki page](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki/Grafana-Dashboards-Timeseries)
 
 *Note that while the bleeding-edge backend, monitor and frontend code is available in the repository, docker-compose is configured to pull the latest **stable** released images that are built remotely on [docker cloud](https://cloud.docker.com/). Optionally, you can run ARTEMIS with your own local code copy by uncommenting the following lines in docker-compose.yaml:*
 ```
