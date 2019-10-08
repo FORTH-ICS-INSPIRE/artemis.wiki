@@ -8,25 +8,30 @@ For the sake of this page we will focus on:
 - https://grafana.com/docs/features/datasources/postgres/
 
 # Basic Grafana Terminology
-* Time viewing period: It can be selected from the top right dropdown, there are presets (eg. 3 hours ago) and the user can also define a time period. One thing to note is that depending on the data source used, and the aggregation function used to consolidate data points, selecting a very big timeframe (eg. 3 years ago) can have a negative impact on specific databases under specific circumstances. 
-* Time Series data: The "molecule" of an analytics platform. It's either periodic or arbitrary timestamped data in various forms (eg. key/value, documents, multi-value, etv).
-* Visualisation/Graph: The representation of time-series data. Grafana can render graphs, tables, svgs, heatmaps, piecharts, bar-gauges. 
-* Dashboard a collection of graphs and/or visualisations in general.
-* Provisioned dashboard: A dashboard that has been created in a way that is bootstrapped when Grafana starts. See more below.
-* Non-provisioned dashboard: A dashboard that the user can create and store in Grafana's DB (default sqlite)
+* **Time viewing period**: It can be selected from the top right drop-down menu. There are presets (e.g., 3 hours ago) and the user can also define a time period. One thing to note is that depending on the data source used, and the aggregation function used to consolidate data points, selecting a very big time frame (e.g., 3 years ago) can have a negative impact on specific databases under specific circumstances. 
+* **Time Series data**: The "molecule" of an analytics platform. It's either periodic or arbitrary timestamped data in various forms (e.g., key/value, documents, multi-value, etv).
+* **Vizualisation/Graph**: The representation of time-series data. Grafana can render graphs, tables, svgs, heatmaps, pie-charts, bar-gauges. 
+* **Dashboard**: a collection of graphs and/or vizualisations in general.
+* **Provisioned dashboard**: A dashboard that has been created in a way that is bootstrapped when Grafana starts. See more below.
+* **Non-provisioned dashboard**: A dashboard that the user can create and store in Grafana's DB (default: sqlite).
 
 # Starting Grafana
-By default Artemis docker compose does not initiate the grafana container. This can be done via the:
-`docker-compose -f docker-compose.yaml -f docker-compose.grafana.yaml up -d` command. There are currently 3 options that can be configured in the docker-compose.grafana.yaml file (note that by default the last 2 are commented):
+By default, Artemis docker compose does not initiate the grafana container. This can be done via the following command:
+```
+docker-compose -f docker-compose.yaml -f docker-compose.grafana.yaml up -d
+``` 
+There are currently 3 Grafana-specific env variables that can be configured in the docker-compose.grafana.yaml file (note that by default the last 2 are commented):
 ```
 GF_AUTH_ANONYMOUS_ENABLED: 'true'
 #GF_SECURITY_ADMIN_USER: artemis
 #GF_SECURITY_ADMIN_PASSWORD: artemispass
 ```
-GF_AUTH_ANONYMOUS_ENABLED indicates whether we would like our dashboards to be accessible in read-only mode in public. The last 2 options change the default administrator username and password to whatever the user indicates via GF_SECURITY_ADMIN_USER and GF_SECURITY_ADMIN_PASSWORD. For more options available the reader can check: https://grafana.com/docs/installation/configuration/
+`GF_AUTH_ANONYMOUS_ENABLED` indicates whether we would like our dashboards to be accessible in read-only mode in public. The last 2 options change the default administrator username and password to whatever the user indicates via `GF_SECURITY_ADMIN_USER` and `GF_SECURITY_ADMIN_PASSWORD`.
 
-Once started with default options the Grafana container spins up the grafana instance at:
-`http://<your server location>:8001` . The default username/password is **admin/admin** and it is strongly suggested that it should change via the two variables mentioned above.
+For more options available the reader can check [this page](https://grafana.com/docs/installation/configuration/).
+
+Once started (with default options), the Grafana container spins up the grafana instance at:
+`http://<your server location>:8001` . The default username/password is **admin/admin** and **it is strongly suggested that it should change via the two variables mentioned above**.
 
 # Built-in dashboards
 Artemis comes with 4 built-in dashboards that can be modified and extended. The dashboard links show at the home page and are also accessible via the dropdown on the top left which currently shows "Home".
