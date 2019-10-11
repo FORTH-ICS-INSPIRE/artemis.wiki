@@ -9,7 +9,7 @@ When the IP address of the server on which ARTEMIS is running is affected by a h
 
 ## Auto-cleaning
 
-Use the `DB_AUTOCLEAN` env variable to automatically clean up benign BGP updates more than e.g., 24 hours old (units: hours, see [this page](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki/Environment-variables). This will also clean up unprocessed BGP updates that were generated from the monitor when the detector was OFF, or excess updates that arose during severe load periods and overwhelmed the detector.
+Use the `DB_AUTOCLEAN` env variable to automatically clean up benign BGP updates more than e.g., 24 hours old (units: hours), see [this page](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki/Environment-variables). This will also clean up unprocessed BGP updates that were generated from the monitor when the detector was OFF, or excess updates that arose during severe load periods and overwhelmed the detector.
 
 ## Excess load: Use multiple detectors/db access modules
 
