@@ -2,15 +2,15 @@
 
 1. Q. *ARTEMIS observed and notified a new hijack alert. What should I do next?*
    
-   A. Verify hijack locally, check mitigation countermeasures...TBD
+   A. A sample workflow would be: 1) Verify hijack locally (e.g., by checking whether another team announced something that was not planned in case the origin is legal), 2) Check possible mitigation countermeasures (such as contacting the upstreams of the offending AS for filtering). Request to community: please extend this workflow with your favorite flavor!
 
 2. Q. *How do I enable selective logging of BGP hijacks, based on certain attributes?*
    
-   A. See this page...TBD
+   A. Please check out [this wiki page](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki/Community-Annotations), which describes how you can use communities to instruct ARTEMIS to automatically annotated hijack alerts (e.g., based on their criticality), and log only the alerts that you consider of certain importance.
 
 3. Q. *How do I enable selective logging of BGP hijack fields on new alerts?*
    
-   A. See this page...TBD
+   A. Please check out [this wiki page](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki/Environment-variables), which provides a sample for the `HIJACK_LOG_FIELDS` variable; this dictates what fields should be present in the logged messages. Note that as an extension of the response to Q (2), you can also tune the previous log filter to filter log messages based on certain values of certain fields (e.g., "log only hijack alerts that are related to this hijack AS"; though not probably an extremely useful option in practice, we believe that it can be of use when more advanced filters are added in the future, e.g., "log only messages hijack alerts that have been observed by at least 100 ARTEMIS monitor peers, etc.").
 
 4. Q. *I see a lot of incoming load on the BGP updates; ARTEMIS is not able to process them at line-rate and the load is constantly accumulating. What should I do?*
    
