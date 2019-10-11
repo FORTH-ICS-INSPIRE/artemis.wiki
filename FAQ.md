@@ -42,12 +42,12 @@
 
 11. Q. *How do I upgrade the ARTEMIS software?*
 
-   A. quick blurb about git/docker-compose commands
+   A. It is quite easy! Please check [this wiki section](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki#upgrading-artemis-to-a-new-version) for details. In general, these are the 3 key things to remember: 1) shut down ARTEMIS, 2) pull via `docker-compose` to synchronize containers, 3) pull via `git`, to synchronize `.env`, `docker-compose` and other needed files (and resolve any conflict is needed). Note that you can also checkout specific releases (check out available git tags), but be careful to always upgrade (and pull the corresponding containers after the appropriate `.env` file is updated)! After these steps, just spin ARTEMIS anew; DB migrations and other updates will take place automatically.
 
 12. Q. *How do I easily incorporate my changes withing the .env and docker-compose.yaml files after an upgrade overwrites them?*
 
-    A. ???
+    A. Upgrades do not simply overwrite these files, but may cause git conflicts that need to be resolved by the user; they are under version control on purpose (in contrast e.g., to customer-side `local_configs` files), since we often update them with new variables, microservices, etc. The simplest advice is to resolve potential conflicts locally; before you pull from git , do a `git stash`, pull and then `git stash pop`. Resolve conflicts, `git reset .` and spin ARTEMIS!
 
 13. Q.  *I'm getting "Bad gateway" when trying to reach the webpage after a docker-compose up -d.  What happened?*
 
-    A.  Misconfigured docker-compose.yaml?  Maybe check the logs, etc
+    A.  Typically this may be because ARTEMIS is still booting its different microservices; the frontend depends on other microservices that need to boot first (see dependencies in `docker-compose.yaml`). Therefore, especially if you have deployments with "large" configurations (e.g., millions of configured IPv4/IPv6 routes), just wait for a few minutes; eventually the frontend, and the frontend's frontend :) NGINX should be up and running, routing user requests to ARTEMIS UI. If the problem persists even after several minutes, this might be a hint of a misconfigured `docker-compose.yaml` file or another problem with the local `dockerd`. Please contact ARTEMIS team on discord and share useful logs (`docker-compose logs -f ...`), either on the "issues" channel or via PM.
