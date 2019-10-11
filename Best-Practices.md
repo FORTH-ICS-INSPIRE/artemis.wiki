@@ -1,5 +1,3 @@
-**DISCLAIMER: This page is under construction.**
-
 ## Location and Addressing
 
 ARTEMIS is a locally deployed real-time BGP prefix hijacking monitoring, detection and mitigation tool.
@@ -7,7 +5,7 @@ When the IP address of the server on which ARTEMIS is running is affected by a h
 1. Connect ARTEMIS also to a local monitor, using e.g., its exaBGP interface. This will ensure that even if the public monitors cannot be reached, information about BGP updates reaching your network will still reach ARTEMIS (for example, this might detect malicious BGP sub-prefix hijacks on the prefix where ARTEMIS itself is running).
 2. Deploy redundant instances of ARTEMIS running in at least two different (disjoint) prefixes, to lower the probability of such an event happening.
 3. Use private (or in general, internal) IPs for reaching ARTEMIS and connecting to a local monitor. The public-facing interfaces are primarily needed for communicating with external monitors, as well as serving the frontend content to ARTEMIS users.
-4. TBD
+4. Protect your ARTEMIS server with appropriate firewall rules. We never expose to the Internet what does not need to be exposed; opening port 443 for incoming HTTPS is typically the only actual requirement for ARTEMIS.
 
 ## Auto-cleaning
 
