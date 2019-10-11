@@ -14,31 +14,32 @@
 
 4. Q. *I see a lot of incoming load on the BGP updates; ARTEMIS is not able to process them at line-rate and the load is constantly accumulating. What should I do?*
    
-   A. multiple detectors, auto-clean, ... TBD
+   A. The main approach to deal with this is to distribute the detection load to multiple detectors and use multiple database access modules (db clients) to read in parallel (writing may be unfortunately be a bottleneck). See [this wiki section](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki#invoking-multiple-detectorsdb-clients-optional) on how to spawn multiple detectors and database modules using the `supervisor.d` configuration. In the future, we plan to truly distributed detectors in several containers, that can run on different pods (see Kubernetes deployment optons).
 
 5. Q. *I know for a fact that a hijack against one of my prefixes took place, but ARTEMIS did not detect it. What are the potential reasons for this?*
    
-   A. public monitor limitations for low-impact events, detector was OFF, ARTEMIS op prefix was hijacked, etc....TBD
+   A. There can be 3 reasons for this happening: 1) it was a very low-impact event (e.g., affected less than 2% of the AS-level Internet); public monitoring services may offer limited visibility on such events. Typically, sub-prefix events are way more visible than exact-prefix hijacks; in the latter case, hijack BGP updates may reach a very small subset of the Internet. 2) the ARTEMIS detection service was OFF at the time the BGP update reached the monitoring service (do not forget that ARTEMIS is designed as a stream processor; missed BGP updates will stay in the past, and will not be replayed so that ARTEMIS can keep offering a truly real-time experience). 3) The ARTEMIS operational prefix itself was hijacked! This means that the hijacker may have isolated ARTEMIS from the public monitoring services it uses. Please check best practice (1) on [this wiki page](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki/Best-Practices) for countermeasures against such happenings. 4) The hijack is of a type currently non-detectable by ARTEMIS, e.g., E|-|-|- (i.e., the hijacker is deeper than one hop in the path, potentially advertising a fake link). We plan to add support for such events in the future (Type-N, N>=2 detection is under research at this time).
 
 6. Q. *I want to connect ARTEMIS frontend to my LDAP server. How can I do that?*
    
-   A. See this page...TBD
+   A. We support custom LDAP connectivity for the ARTEMIS frontend; please check [this wiki page](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki/LDAP) for details.
 
 7. Q. *My database has reached large sizes (million+ of BGP updates) within a very small amount of time (hours/days). What are the potential reasons and countermeasures for that?*
    
-   A. auto-clean, tend to alerts, etc. TBD
+   A. Apparently your network's prefixes are very active in BGP :) . We advise to take advantage of the "auto-clean" features of ARTEMIS; see auto-cleaning information on [this wiki page](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki/Best-Practices). Moreover, please tend to ongoing alerts timely (learning them via the auto-learning features of ARETMIS or updating the configuration in case of false positives); letting erroneous alerts absorb BGP updates is not advisable.
 
 8. Q. *How can I contribute to the ARTEMIS project?*
    
-   A. Software, op advice, etc. TBD
+   A. We are very happy that you ask this question :)! We happily accept contributions in software; please check [this GitHub page](https://github.com/FORTH-ICS-INSPIRE/artemis/issues) for issues that need care and love ;) . All our milestones are listed on [this GitHub page](https://github.com/FORTH-ICS-INSPIRE/artemis/milestones). Please feel free to create new relevant issues too; you can open either feature requests or bug fixes. As always, we are highly interested in real-worlds operational advice and experiences (or pains) with BGP hijacks at scale; tales from the field are excellent motivators!
 
 9. Q. *I possess a Kubernetes cluster which I can use for pod deployment. Can I deploy ARTEMIS there, and how?*
 
-   A. Yes! Please consult... TBD
+   A. Yes! Please consult [this wiki page](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki/Kubernetes-Deployment) for sample setup instructions. Since we do not have significant expertise with Kubernetes (except for one member of our dev team who has deployed K8s clusters in the wild), advice to improve things is more than welcome!
 
 10. Q. *My ARTEMIS instance has run into out-of-memory issues. What are the possible causes for this?*
     
-    A. Count prefixes, follow memory allocation guidelines...TBD
+    A. Too much configuration load, too little memory! First, count (preferably automatically) the number of configured prefixes/rules you are using. According to this number and the number of detection/db modules that you spawn, please follow memory allocation guidelines described in detail [here](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki#memory-requirements).
+
 11. Q. *How do I upgrade the ARTEMIS software?*
 
    A. quick blurb about git/docker-compose commands
