@@ -1,8 +1,6 @@
-**THIS PAGE IS UNDER CONSTRUCTION**
-
 1. Q. *ARTEMIS observed and notified a new hijack alert. What should I do next?*
    
-   A. A sample workflow would be: 1) Verify hijack locally (e.g., by checking whether another team announced something that was not planned in case the origin is legal), 2) Check possible mitigation countermeasures (such as contacting the upstreams of the offending AS for filtering). Request to community: please extend this workflow with your favorite flavor!
+   A. A sample workflow would be: 1) Verify hijack locally (e.g., by checking whether another team announced something that was not planned in case the origin is legal), 2) Check possible mitigation countermeasures (such as contacting the upstreams of the offending AS for filtering). **Request to community: please extend this workflow with your favorite flavor! How do you deal with such alerts in practice?**
 
 2. Q. *How do I enable selective logging of BGP hijacks, based on certain attributes?*
    
@@ -42,7 +40,7 @@
 
 11. Q. *How do I upgrade the ARTEMIS software?*
 
-   A. It is quite easy! Please check [this wiki section](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki#upgrading-artemis-to-a-new-version) for details. In general, these are the 3 key things to remember: 1) shut down ARTEMIS, 2) pull via `docker-compose` to synchronize containers, 3) pull via `git`, to synchronize `.env`, `docker-compose` and other needed files (and resolve any conflict is needed). Note that you can also checkout specific releases (check out available git tags), but be careful to always upgrade (and pull the corresponding containers after the appropriate `.env` file is updated)! After these steps, just spin ARTEMIS anew; DB migrations and other updates will take place automatically.
+    A. It is quite easy! Please check [this wiki section](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki#upgrading-artemis-to-a-new-version) for details. In general, these are the 3 key things to remember: 1) shut down ARTEMIS, 2) pull via `docker-compose` to synchronize containers, 3) pull via `git`, to synchronize `.env`, `docker-compose` and other needed files (and resolve any conflict is needed). Note that you can also checkout specific releases (check out available git tags), but be careful to always upgrade (and pull the corresponding containers after the appropriate `.env` file is updated)! After these steps, just spin ARTEMIS anew; DB migrations and other updates will take place automatically.
 
 12. Q. *How do I easily incorporate my changes withing the .env and docker-compose.yaml files after an upgrade overwrites them?*
 
