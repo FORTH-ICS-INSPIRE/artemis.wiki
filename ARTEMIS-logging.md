@@ -11,7 +11,7 @@ The "-f" flag will provide you live logs while the tool is running.
 If you need the logs from a particular running container, e.g., the backend, you can also do the following:
 ```
 docker-compose exec backend bash
-cd /var/logs/artemis
+cd /var/log/artemis
 ```
 Both containers use [Python's logging library](https://docs.python.org/3/library/logging.html) and can be configured as such. The tool supports SMTP, SMPTS and SYSLOG handlers for the loggers, which can be defined as follows:
 ```
