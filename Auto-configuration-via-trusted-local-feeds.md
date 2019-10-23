@@ -64,7 +64,7 @@ rules:
   mitigation: manual
 ```
 
-5. The aforementioned process does not need any more configuration on your side besides setting up the eBGP session between your RC and ARTEMIS; however it populates rules to cover *|0|-|* hijacks. If you also want ARTEMIS to cover *|1|-|-|* hijacks, you need to signal it with your neighbor information. To do this, we recomment **TODO**
+5. The aforementioned process does not need any more configuration on your side besides setting up the eBGP session between your RC and ARTEMIS; however it populates rules to cover `*`|0|-|`*` hijacks. If you also want ARTEMIS to cover `*`|1|-|`*` hijacks, you need to signal it with your neighbor information. To do this, we recomment **TODO**
 After, e.g., the following sample BGP update reaches ARTEMIS coming from your trusted RC:
 ```
 192.168.1.0/24: [1] ("A"), communities: 1:3 1:4
