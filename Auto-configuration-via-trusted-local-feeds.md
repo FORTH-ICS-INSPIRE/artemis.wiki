@@ -27,7 +27,78 @@ rules: []
 
 3. Since you have enabled the `autoconf` flag in exabgp, all prefix originations of the form:
 ```
-Prefix: [Origin_ASN]
+Prefix: [Origin_ASN] ("A")
 ```
 (even with path prepending) will be processed by ARTEMIS as legal advertisements.
 Note that prefix originations from other ASNs (i.e., with hop-count on the prepending-clean path more than 1) will be ignored, so that only your origins are actually registered.
+Withdrawals of the prefix will result in its removal from the configuration (together with its associated rules).
+
+4. After, e.g., the following sample BGP update reaches ARTEMIS coming from your trusted RC:
+```
+192.168.1.0/24: [1] ("A")
+```
+the configuration will be auto-populated as follows:
+```
+prefixes:
+  AUTOCONF_P_192_168_1_0_24: &AUTOCONF_P_192_168_1_0_24
+  - 192.168.1.0/24
+monitors:
+  riperis: [''] # by default this uses all available monitors
+  bgpstreamlive:
+  - routeviews
+  - ris
+  betabmp:
+  - betabmp
+  exabgp:
+  - ip: exabgp   # this will automatically be resolved to the exabgp container's IP
+    port: 5000   # default port
+    autoconf: "true"
+asns:
+  AUTOCONF_AS_1: &AUTOCONF_AS_1
+  - 1
+rules:
+- prefixes:
+  - *AUTOCONF_P_192_168_1_0_24
+  origin_asns:
+  - *AUTOCONF_AS_1
+  mitigation: manual
+```
+
+5. The aforementioned process does not need any more configuration on your side besides setting up the eBGP session between your RC and ARTEMIS; however it populates rules to cover *|0|-|* hijacks. If you also want ARTEMIS to cover *|1|-|-|* hijacks, you need to signal it with your neighbor information. To do this, we recomment **TODO**
+After, e.g., the following sample BGP update reaches ARTEMIS coming from your trusted RC:
+```
+192.168.1.0/24: [1] ("A"), communities: 1:3 1:4
+```
+the configuration will be auto-populated as follows:
+```
+prefixes:
+  AUTOCONF_P_192_168_1_0_24: &AUTOCONF_P_192_168_1_0_24
+  - 192.168.1.0/24
+monitors:
+  riperis: [''] # by default this uses all available monitors
+  bgpstreamlive:
+  - routeviews
+  - ris
+  betabmp:
+  - betabmp
+  exabgp:
+  - ip: exabgp   # this will automatically be resolved to the exabgp container's IP
+    port: 5000   # default port
+    autoconf: "true"
+asns:
+  AUTOCONF_AS_1: &AUTOCONF_AS_1
+  - 1
+  AUTOCONF_AS_3: &AUTOCONF_AS_3
+  - 3
+  AUTOCONF_AS_4: &AUTOCONF_AS_4
+  - 4
+rules:
+- prefixes:
+  - *AUTOCONF_P_192_168_1_0_24
+  origin_asns:
+  - *AUTOCONF_AS_1
+  neighbors:
+  - *AUTOCONF_AS_3
+  - *AUTOCONF_AS_4
+  mitigation: manual
+```
