@@ -422,7 +422,7 @@ OUTPUT:
 
 ### Creating monitor definitions
 <pre>
-<b>create_monitor_defs</b>(yaml_conf)
+<b>create_monitor_defs</b>(yaml_conf, monitors)
 </pre>
 This can be customized at will, please check the code.
 
@@ -467,15 +467,15 @@ OUTPUT:
 
 ### Creating Rule definitions
 <pre>
-<b>create_rule_defs</b>(yaml_conf, prefixes, asns, prefix_pols)
+<b>create_rule_defs</b>(yaml_conf, prefixes, asns, prefix_pols, mitigation_script_path="manual")
 </pre>
 INPUT: prepared yaml conf (see code) + dict of prefixes (see above) + dict of ASNs (see above) + dict of prefix policies:
 <pre>
 <b>prefix_pols</b>: {
-  "10.0.0.0/24": {
+  "10.0.0.0/24": [{
     <b>"origins"</b>: [9012] # these need to be standalone ASNs, not groups
     <b>"neighbors"</b>: [1234, 5678] # can be a standone asn, but if it is in a group, the whole group is added (like in this case; it suffices to declare one asn from a group)
-  }
+  }]
 }
 </pre>
 OUTPUT:
