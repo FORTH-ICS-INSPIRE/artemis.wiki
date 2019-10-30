@@ -109,6 +109,7 @@ router bgp 65001
 
 ...
 
+
 ! Route map for monitors.
 ! Block all incoming advertisements
 route-map RM-MONITOR-IN deny 10
