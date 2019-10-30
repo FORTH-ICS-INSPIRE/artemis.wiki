@@ -67,7 +67,69 @@ rules:
 
 5. The aforementioned process does not need any more configuration on your side besides setting up the eBGP session between your RC and ARTEMIS; however it populates rules to cover `*`|0|-|`*` hijacks. If you also want ARTEMIS to cover `*`|1|-|`*` hijacks, you need to signal it with your neighbor information. To do this, we recommend to set communities in your route maps signaling the asns (e.g., peer groups) to which you propagate the announcements coming from your own network (and not from other peers, customers or upstreams). To help you with this, we provide the following route-map configuration example that implements the requested functionality:
 
-**TODO, TBD**
+```
+...
+
+router bgp 65001
+    bgp router-id 1.1.1.1
+
+    ! announced networks
+    network 192.168.1.0/24 route-map SET-SELF-COMM
+
+    ! inbound/outbound policy
+    ...
+    neighbor MONITOR peer-group
+    neighbor MONITOR route-map RM-MONITOR-IN in
+    neighbor MONITOR route-map RM-MONITOR-OUT out
+    neighbor MONITOR next-hop-self
+
+    ! upstream provider
+    neighbor 10.0.1.2 remote-as 3
+    ...
+    neighbor 10.0.1.2 description Primary Transit Provider AS 3
+    neighbor 10.0.1.2 route-map STRIP-SELF-COMM in
+
+    ! backup provider
+    neighbor 10.0.2.2 remote-as 4
+    ...
+    neighbor 10.0.2.2 description Backup Transit Provider AS 4
+    neighbor 10.0.2.2 route-map STRIP-SELF-COMM in
+
+    ! peer
+    ...
+
+    ! customer
+    ...
+
+    ! monitors
+    neighbor 192.168.10.2 remote-as <MONITOR_AS>
+    neighbor 192.168.10.2 peer-group MONITOR
+    neighbor 192.168.10.2 ebgp-multihop 2
+    neighbor 192.168.10.2 description Local Exabgp RC
+
+...
+
+! Route map for monitors.
+! Block all incoming advertisements
+route-map RM-MONITOR-IN deny 10
+
+! Here declare also the neighbors 
+! to whom these prefixes are advertised
+route-map RM-MONITOR-OUT permit 10
+    match community selforig
+    set community 1:3 additive
+    on-match next
+route-map RM-MONITOR-OUT permit 20
+    match community selforig
+    set community 1:4 additive
+    on-match next
+route-map RM-MONITOR-OUT permit 30
+
+! community lits matching self-originated route entries
+ip community-list standard selforig permit 65001:1
+
+...
+```
 
 Having configured this in your BGP configuration, the neighbor info is propagated also to ARTEMIS.
 After, e.g., the following sample BGP update reaches ARTEMIS coming from your trusted RC:
