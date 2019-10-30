@@ -86,14 +86,12 @@ router bgp 1
     neighbor 10.0.1.2 remote-as 3
     ...
     neighbor 10.0.1.2 description Primary Transit Provider AS 3
-    neighbor 10.0.1.2 route-map STRIP-SELF-COMM in
     ...
 
     ! backup provider
     neighbor 10.0.2.2 remote-as 4
     ...
     neighbor 10.0.2.2 description Backup Transit Provider AS 4
-    neighbor 10.0.2.2 route-map STRIP-SELF-COMM in
     ...
 
     ! peer
@@ -107,15 +105,12 @@ router bgp 1
     neighbor 192.168.10.2 peer-group MONITOR
     neighbor 192.168.10.2 ebgp-multihop 2
     neighbor 192.168.10.2 description Local Exabgp RC
+
 ...
 
 ! Route map for locally originated networks
 route-map SET-SELF-COMM permit 10
     set community 1:1 additive
-
-! Route map to strip self originated community from incoming advertisements
-route-map STRIP-SELF-COMM permit 10
-    set comm-list selforig delete
 
 ...
 
