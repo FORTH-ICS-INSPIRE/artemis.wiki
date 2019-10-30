@@ -69,7 +69,7 @@ rules:
 
 ```
 ...
-router bgp 65001
+router bgp 1
     bgp router-id 1.1.1.1
 
     ! announced networks
@@ -111,7 +111,7 @@ router bgp 65001
 
 ! Route map for locally originated networks
 route-map SET-SELF-COMM permit 10
-    set community 65001:1 additive
+    set community 1:1 additive
 
 ! Route map to strip self originated community from incoming advertisements
 route-map STRIP-SELF-COMM permit 10
@@ -136,7 +136,7 @@ route-map RM-MONITOR-OUT permit 20
 route-map RM-MONITOR-OUT permit 30
 
 ! community lits matching self-originated route entries
-ip community-list standard selforig permit 65001:1
+ip community-list standard selforig permit 1:1
 
 ...
 ```
