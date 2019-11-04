@@ -1,9 +1,4 @@
-**THIS PAGE IS UNDER CONSTRUCTION**
-
-Please follow [this PR](https://github.com/FORTH-ICS-INSPIRE/artemis/pull/254) until further notice.
-Updates soon!
-
-The workflow to enable auto-config is the following:
+The workflow to enable auto-configuration via trusted local feeds is the following:
 
 1. First, connect ARTEMIS exabgp container with your local feed, following the steps in [this wiki section](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki#receiving-bgp-feed-from-local-routerroute-reflectorbgp-monitor-via-exabgp).
 
@@ -175,3 +170,15 @@ rules:
   mitigation: manual
 ```
 Note that withdrawals will result in prefix and rule deletion (but ASNs are preserved for future use).
+
+**Note that you can use auto-configuration also with historical BGP updates, as follows:**
+```
+prefixes: {}
+monitors:
+    ...
+    bgpstreamhist:
+        dir: /tmp/csv_dir
+        autoconf: "true"
+asns: {}
+rules: []
+```
