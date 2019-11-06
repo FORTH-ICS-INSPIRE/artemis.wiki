@@ -111,9 +111,7 @@ Clock, listener/supervisor and observer micro-services are auxiliary, and take c
    ```
    git clone ...
    ```
-6. Restart your system.
-
-7. The docker-compose utility is configured to pull the latest **stable** released images that are built remotely on [docker cloud](https://cloud.docker.com/). Run the following:
+6. The docker-compose utility is configured to pull the latest **stable** released images that are built remotely on [docker cloud](https://cloud.docker.com/). Run the following:
 ```
 cd artemis
 docker-compose pull
