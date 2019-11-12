@@ -125,7 +125,7 @@ route-map RM-MONITOR-OUT permit 20
     on-match next
 route-map RM-MONITOR-OUT permit 30
 
-! community lits matching self-originated route entries
+! community list matching self-originated route entries
 ip community-list standard selforig permit 1:1
 
 ...
