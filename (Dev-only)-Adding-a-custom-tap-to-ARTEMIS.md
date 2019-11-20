@@ -1,7 +1,7 @@
 **UNDER CONSTRUCTION**
 
 # Building a custom tap
-Indicative skeleton for a `custom_tap.py`:
+Indicative skeleton for a `monitor/core/taps/custom_tap.py`:
 ```
 import argparse
 import pytricia
@@ -106,3 +106,63 @@ if __name__ == "__main__":
     except KeyboardInterrupt:
         pass
 ```
+
+# Adding the tap to the available monitor taps
+You need to edit `monitor/core/monitor.py` as follows:
+[Redis key timeout channels](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/monitor/core/monitor.py#L137):
+```
+                ...
+                self.redis_pubsub_mon_channels = [
+                    "__keyspace@0__:ris_seen_bgp_update",
+                    "__keyspace@0__:bgpstreamlive_seen_bgp_update",
+                    "__keyspace@0__:exabgp_seen_bgp_update",
+                    "__keyspace@0__:custom_tap_seen_bgp_update",
+                ]
+                ...
+```
+[Initiation of tap instances](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/monitor/core/monitor.py#L216):
+```
+            ...
+            log.info("Initiating configured monitoring instances....")
+            self.init_ris_instance()
+            self.init_exabgp_instance()
+            self.init_bgpstreamhist_instance()
+            self.init_bgpstreamlive_instance()
+            self.init_custom_tap_instance()
+            log.info("All configured monitoring instances initiated.")
+            ...
+```
+Addition of your instance function def:
+```
+        @exception_handler(log)
+        def init_custom_tap_instance(self):
+            if "customtap" in self.monitors:
+                log.debug(
+                    "starting {} for {}".format(
+                        self.monitors["customtap"], self.prefix_file
+                    )
+                )
+                p = Popen(
+                    [
+                        "/usr/local/bin/python3",
+                        "taps/custom_tap.py",
+                        "--prefixes",
+                        self.prefix_file,
+                    ],
+                    shell=False,
+                )
+                self.process_ids.append(
+                    ("[customtap] {}".format(self.prefix_file), p)
+                )
+                self.redis.set(
+                    "custom_tap_seen_bgp_update",
+                    "1",
+                    ex=int(
+                        os.getenv(
+                            "MON_TIMEOUT_LAST_BGP_UPDATE",
+                            DEFAULT_MON_TIMEOUT_LAST_BGP_UPDATE,
+                        )
+                    ),
+                )
+```
+
