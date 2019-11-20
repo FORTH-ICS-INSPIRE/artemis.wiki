@@ -109,6 +109,7 @@ if __name__ == "__main__":
 
 # Adding the tap to the available monitor taps
 You need to edit `monitor/core/monitor.py` as follows:
+
 [Redis key timeout channels](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/monitor/core/monitor.py#L137):
 ```
                 ...
@@ -166,3 +167,21 @@ Addition of your instance function def:
                 )
 ```
 
+# Adding configuration support
+You need to edit ``backend/core/configuration.py` as follows:
+
+[Extend supported monitors](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/backend/core/configuration.py#L86):
+```
+            self.supported_monitors = {
+                "riperis",
+                "exabgp",
+                "bgpstreamhist",
+                "bgpstreamlive",
+                "betabmp",
+                "customtap"
+            }
+```
+
+# Altering docker-compose to use new changes
+
+TBD
