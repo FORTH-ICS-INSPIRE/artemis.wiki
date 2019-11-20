@@ -368,8 +368,8 @@ as well as edit the configuration. The configuration file has the following (yam
   <b>riperis</b>: ['']      
   <b>bgpstreamlive</b>:   
       - <b>routeviews</b>    
-      - <b>ris</b>           
-  </b>betabmp</b>: <b>betabmp</b> 
+      - <b>ris</b>
+      - <b>caida</b>           
   <b>exabgp</b>:
       - <b>ip</b>: <IP_1>
         <b>port</b>: <PORT_1>
