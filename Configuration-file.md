@@ -61,20 +61,15 @@ This sections contains all monitors that will be used to provide feeds of BGP up
   <pre>
   <b>riperis</b>: [rrc19,rrc21]
   </pre>
-* [BGPStream](https://bgpstream.caida.org/) (live) offering access to [RIPE RIS and RouteViews RRCs](https://bgpstream.caida.org/data).
+* [BGPStream](https://bgpstream.caida.org/) (live) offering access to [RIPE RIS and RouteViews RRCs](https://bgpstream.caida.org/data). Moreover, it offers access to [BetaBMP](https://bgpstream.caida.org/v2-beta#bmp) feeds.
   The following line:
   <pre>
   <b>bgpstreamlive</b>:
       - <b>routeviews</b>
       - <b>ris</b>
+      - <b>caida</b>
   </pre>
-  means: "select all available RRCs from RouteViews and RIPE RIS projects". You can specify one of the two or both projects.  
-* [BetaBMP](https://bgpstream.caida.org/v2-beta#bmp).
-  The following line:
-  <pre>
-  <b>betabmp</b>: <b>betabmp</b>
-  </pre>
-  means: "select all current RRCs gathering BetaBMP feed".
+  means: "select all available RRCs from RouteViews, RIPE RIS and Caida projects". You can specify any or all of the three projects.  
 * [ExaBGP](https://github.com/Exa-Networks/exabgp).
   The following line:
   <pre>
@@ -99,7 +94,7 @@ Full example:
     <b>bgpstreamlive</b>:
         - <b>routeviews</b>
         - <b>ris</b>
-    <b>betabmp</b>: <b>betabmp</b>
+        - <b>caida</b>
     <b>exabgp</b>:
         - <b>ip</b>: ip_to_exabgp_1
           <b>port</b>: port_1
@@ -436,8 +431,7 @@ OUTPUT:
   <b>bgpstreamlive</b>:
     - <b>routeviews</b>
     - <b>ris</b>
-  <b>betabmp</b>:
-    - <b>betabmp</b>
+    - <b>caida</b>
 ...
 </pre>
 
