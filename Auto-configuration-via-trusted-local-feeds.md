@@ -10,8 +10,7 @@ monitors:
   bgpstreamlive:
     - routeviews
     - ris
-  betabmp:
-    - betabmp
+    - caida
   exabgp:
     - ip: exabgp # this will automatically be resolved to the exabgp container's IP
       port: 5000 # default port
@@ -43,8 +42,7 @@ monitors:
   bgpstreamlive:
   - routeviews
   - ris
-  betabmp:
-  - betabmp
+  - caida
   exabgp:
   - ip: exabgp   # this will automatically be resolved to the exabgp container's IP
     port: 5000   # default port
@@ -146,8 +144,7 @@ monitors:
   bgpstreamlive:
   - routeviews
   - ris
-  betabmp:
-  - betabmp
+  - caida
   exabgp:
   - ip: exabgp   # this will automatically be resolved to the exabgp container's IP
     port: 5000   # default port
