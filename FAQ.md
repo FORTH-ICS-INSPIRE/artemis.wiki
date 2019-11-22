@@ -64,6 +64,6 @@
 
 17. **Q**. *How can I check the RPKI status of my hijacked prefixes?*
 
-    **A**. TBD. Please check [this PR](https://github.com/FORTH-ICS-INSPIRE/artemis/pull/279) and [this wiki page](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki/Private-BMP-feeds-using-bgpstream) until the feature is integrated in ARTEMIS master.
+    **A**. TBD. Please check [this PR](https://github.com/FORTH-ICS-INSPIRE/artemis/pull/279) and [this wiki page](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki/Setting-up-RPKI-Validation) until the feature is integrated in ARTEMIS master.
 
 ...
