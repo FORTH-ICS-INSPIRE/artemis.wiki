@@ -8,8 +8,7 @@ TBD
 ``` 
 
 # Optional: setup ARTEMIS validator
-We comply to the instructions in [this repository](https://github.com/NLnetLabs/routinator).
-
+We comply to the instructions in [this repository](https://github.com/NLnetLabs/routinator). Please run:
 ```
 mkdir -p local_configs/routinator/tals
 sudo chown -R 1012:1012 local_configs/routinator/tals
@@ -24,3 +23,4 @@ sudo docker run --rm -v $(pwd)/local_configs/routinator/tals:/home/routinator/.r
 ```
 docker-compose -f docker-compose.yaml ... -f docker-compose.routinator.yaml up -d
 ```
+You are all set!
