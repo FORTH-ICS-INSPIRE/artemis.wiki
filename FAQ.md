@@ -62,8 +62,8 @@
 
     **A**. Typically we do not provide case-by-case consultation (since we provide the open-source tool, but not a paid consultation service), but we have built an auto-configuration feature that will help you a lot, essentially taking care of keeping up-to-date with all your local changes! Please follow [this wiki page](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki/Auto-configuration-via-trusted-local-feeds). *Note: this feature is experimental/bleeding edge, and is not yet a part of an official ARTEMIS release.*
 
-17. **Q**. *TBD*
+17. **Q**. *How can I check the RPKI status of my hijacked prefixes?*
 
-    **A**. TBD...
+    **A**. TBD. Please check [this PR](https://github.com/FORTH-ICS-INSPIRE/artemis/pull/279) and [this wiki page](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki/Private-BMP-feeds-using-bgpstream) until the feature is integrated in ARTEMIS master.
 
 ...
