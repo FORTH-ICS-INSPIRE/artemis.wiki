@@ -16,7 +16,7 @@
 
 5. **Q**. *I know for a fact that a hijack against one of my prefixes took place, but ARTEMIS did not detect it. What are the potential reasons for this?*
    
-   **A**. There can be 3 reasons for this happening: 1) it was a very low-impact event (e.g., affected less than 2% of the AS-level Internet); public monitoring services may offer limited visibility on such events. Typically, sub-prefix events are way more visible than exact-prefix hijacks; in the latter case, hijack BGP updates may reach a very small subset of the Internet. 2) the ARTEMIS detection service was OFF at the time the BGP update reached the monitoring service (do not forget that ARTEMIS is designed as a stream processor; missed BGP updates will stay in the past, and will not be replayed so that ARTEMIS can keep offering a truly real-time experience). 3) The ARTEMIS operational prefix itself was hijacked! This means that the hijacker may have isolated ARTEMIS from the public monitoring services it uses. Please check best practice (1) on [this wiki page](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki/Best-Practices) for countermeasures against such happenings. 4) The hijack is of a type currently non-detectable by ARTEMIS, e.g., E|-|-|- (i.e., the hijacker is deeper than one hop in the path, potentially advertising a fake link). We plan to add support for such events in the future (Type-N, N>=2 detection is under research at this time).
+   **A**. There can be several reasons for this happening: 1) it was a very low-impact event (e.g., affected less than 2% of the AS-level Internet); public monitoring services may offer limited visibility on such events. Typically, sub-prefix events are way more visible than exact-prefix hijacks; in the latter case, hijack BGP updates may reach a very small subset of the Internet. 2) the ARTEMIS detection service was OFF at the time the BGP update reached the monitoring service (do not forget that ARTEMIS is designed as a stream processor; missed BGP updates will stay in the past, and will not be replayed so that ARTEMIS can keep offering a truly real-time experience). 3) The ARTEMIS operational prefix itself was hijacked! This means that the hijacker may have isolated ARTEMIS from the public monitoring services it uses. Please check best practice (1) on [this wiki page](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki/Best-Practices) for countermeasures against such happenings. 4) The hijack is of a type currently non-detectable by ARTEMIS, e.g., E|-|-|- (i.e., the hijacker is deeper than one hop in the path, potentially advertising a fake link). We plan to add support for such events in the future (Type-N, N>=2 detection is under research at this time).
 
 6. **Q**. *I want to connect ARTEMIS frontend to my LDAP server. How can I do that?*
    
@@ -65,5 +65,9 @@
 17. **Q**. *How can I check the RPKI status of my hijacked prefixes?*
 
     **A**. TBD. Please check [this PR](https://github.com/FORTH-ICS-INSPIRE/artemis/pull/279) and [this wiki page](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki/Setting-up-RPKI-Validation) until the feature is integrated in ARTEMIS master.
+
+18. **Q**. I have a private BMP feed in `kafka`, and would like to export it to ARTEMIS. How can I do this?
+
+    **A**. TBD. Please check [this PR](https://github.com/FORTH-ICS-INSPIRE/artemis/pull/281) and [this wiki page](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki/Private-BMP-feeds-using-bgpstream) until the feature is integrated in ARTEMIS master.
 
 ...
