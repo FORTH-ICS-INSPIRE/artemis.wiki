@@ -19,7 +19,7 @@ The explanation of the different possible RPKI characterizations you will see is
 ```
 
 # Optional: setup ARTEMIS validator
-* Note: this is needed only if you do not have a custom validator and RTR speaker that you would like to use*.
+*Note: this is needed only if you do not have a custom validator and RTR speaker that you would like to use.*
 
 We comply to the instructions in [this repository](https://github.com/NLnetLabs/routinator). Please run:
 ```
