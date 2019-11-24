@@ -1,14 +1,14 @@
-**UNDER CONSTRUCTION**
+**UNDER CONSTRUCTION, AVAILABLE ONLY IN [THIS PR](ttps://github.com/FORTH-ICS-INSPIRE/artemis/pull/281) FOR NOW**
 
-Currently (see [this PR](https://github.com/FORTH-ICS-INSPIRE/artemis/pull/281) we support kafka streams using the BGPStream tool. To configure this in the configuration, use:
+We support kafka streams using the BGPStream tool. To configure this in the configuration file, use:
 ```
 ...
 monitors:
   ...
   bgpstreamkafka:
-    host: bmp.bgpstream.caida.org
-    port: 9092
-    topic: "^openbmp\.router--.+\.peer-as--.+\.bmp_raw"
+    host: <YOUR_KAFKA_CONTAINER_HOST>
+    port: <YOUR_KAFKA_PORT>
+    topic: <YOUR_DESIRED_TOPIC>
   ...
 ...
 ```
@@ -35,5 +35,3 @@ monitors:
   ...
 ...
 ```
-
-**NOTE THAT THIS FEATURE IS CURRENTLY AVAILABLE ONLY IN THE dev-PR281 VERSION (UNDER DEV)**
