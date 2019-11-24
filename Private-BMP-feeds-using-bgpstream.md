@@ -20,7 +20,7 @@ monitors:
   bgpstreamkafka:
     host: bmp.bgpstream.caida.org
     port: 9092
-    topic: "^openbmp\.router--.+\.peer-as--.+\.bmp_raw"
+    topic: '^openbmp\.router--.+\.peer-as--.+\.bmp_raw'
   ...
 ...
 ```
