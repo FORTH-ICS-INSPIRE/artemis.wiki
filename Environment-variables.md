@@ -149,6 +149,10 @@ HIJACK_LOG_FIELDS=["prefix","hijack_as","type","time_started","time_last","peers
 ```
 WITHDRAWN_HIJACK_THRESHOLD=80
 ```
+## RPKI configuration
+RPKI_VALIDATOR_ENABLED=false # set to true only if you have or spawn a working RPKI validator
+RPKI_VALIDATOR_HOST=routinator # change to the IP of the validator of your choice
+RPKI_VALIDATOR_PORT=3323 # change to the preferred port (default for RTR protocol)
 
 ## Notes on decoupling env file from current location
 Note that at the current time, it is not advised to move the `.env` file to another folder because it is still an ongoing issue to support external .env files in the docker-compose repository
