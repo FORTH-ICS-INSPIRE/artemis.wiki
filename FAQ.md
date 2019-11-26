@@ -64,7 +64,7 @@
 
 17. **Q**. *How can I check the RPKI status of my hijacked prefixes?*
 
-    **A**. TBD. Please check [this PR](https://github.com/FORTH-ICS-INSPIRE/artemis/pull/279) and [this wiki page](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki/Setting-up-RPKI-Validation) until the feature is integrated in ARTEMIS master.
+    **A**. Please check [this wiki page](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki/Setting-up-RPKI-Validation). You can use either your own RPKI validator or spawn routinator as an ARTEMIS microservice.
 
 18. **Q**. I have a private BMP feed in `kafka`, and would like to export it to ARTEMIS. How can I do this?
 
