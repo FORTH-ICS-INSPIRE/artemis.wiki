@@ -1,7 +1,6 @@
-**UNDER CONSTRUCTION, AVAILABLE ONLY IN [THIS PR](https://github.com/FORTH-ICS-INSPIRE/artemis/pull/279) FOR NOW**
-
-# Basics
+## Basics
 We employ [rtrlib](https://github.com/rtrlib/rtrlib) and its [Python binding](https://github.com/rtrlib/python-binding) as a client in order to speak the RTR protocol with a RTR server. You can use your own server or optionally setup [routinator](https://github.com/NLnetLabs/routinator) (as described in the following section) as another ARTEMIS microservice.
+
 In any case, you will need to specify the following `.env` variables, if you want to see the status of hijacked prefixes as seen in RPKI:
 ```
 RPKI_VALIDATOR_ENABLED=true # default: false
@@ -18,7 +17,7 @@ The explanation of the different possible RPKI characterizations you will see is
 "NF" → Not found
 ```
 
-# Optional: setup ARTEMIS validator
+## Optional: setup ARTEMIS validator
 *Note: this is needed only if you do not have a custom validator and RTR speaker that you would like to use.*
 
 We comply to the instructions in [this repository](https://github.com/NLnetLabs/routinator). Please run:
