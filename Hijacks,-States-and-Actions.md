@@ -130,10 +130,8 @@ ARTEMIS currently detects the following combinations:
 Note that **Acknowledged** is a special (orthogonal) state denoting whether a hijack event is considered a true or false positive by the administrator. Note that an ongoing not acknowledged hijack is not necessarily a false positive (in fact, if the configuration is correct and complete, it is 100% a true positive). However, only the user can explicitly mark this.
 
 Allowed state transitions (parenthesis denotes optional states):
-* ongoing (<--> dormant) (--> under mitigation) (--> outdated) --> resolved
-* ongoing (<--> dormant) (--> under mitigation) (--> outdated) --> ignored
-* ongoing (<--> dormant) (--> under mitigation) --> withdrawn (--> outdated) --> resolved
-* ongoing (<--> dormant) (--> under mitigation) --> withdrawn (--> outdated) --> ignored
+* ongoing (<--> dormant) (--> under mitigation) (--> outdated/withdrawn) --> resolved
+* ongoing (<--> dormant) (--> under mitigation) (--> outdated/withdrawn) --> ignored
 
 ## Hijack actions
 Upon viewing a selected hijack event, the ADMIN user can execute the following actions:
