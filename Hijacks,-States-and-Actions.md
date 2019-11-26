@@ -16,6 +16,16 @@ Table of Contents
   See [Classification of hijacks](#classification-of-hijacks).
 * **Hijacker AS**:
   The AS that is possibly responsible for the hijack (*note that this is an experimental field*).
+* **RPKI**:
+  The RPKI status of the hijacked prefix. Can be:
+  ```
+  "NA" → Non Applicable
+  "VD" → Valid
+  "IA" → Invalid ASN
+  "IL" → Invalid Prefix Length
+  "IU" → Invalid Unknown
+  "NF" → Not found
+  ```
 * **Number of Peers Seen**:
   Number of peers/monitors (i.e., ASes) that have seen hijack updates.
 * **Number of ASes Infected**:
