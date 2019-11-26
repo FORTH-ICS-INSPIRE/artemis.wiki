@@ -22,11 +22,11 @@ The explanation of the different possible RPKI characterizations you will see is
 
 We comply to the instructions in [this repository](https://github.com/NLnetLabs/routinator). Please run:
 ```
-mkdir -p local_configs/routinator/tals
-sudo chown -R 1012:1012 local_configs/routinator/tals
-mkdir -p local_configs/routinator/rpki-repo
-sudo chown -R 1012:1012 local_configs/routinator/rpki-repo
-cp other/routinator/routinator.conf local_configs/routinator/routinator.conf
+mkdir -p local_configs/routinator/tals && \
+sudo chown -R 1012:1012 local_configs/routinator/tals && \
+mkdir -p local_configs/routinator/rpki-repo && \
+sudo chown -R 1012:1012 local_configs/routinator/rpki-repo && \
+cp other/routinator/routinator.conf local_configs/routinator/routinator.conf && \
 sudo chown -R 1012:1012 local_configs/routinator/routinator.conf 
 ```
 ```
