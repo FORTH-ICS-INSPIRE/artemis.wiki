@@ -1,5 +1,3 @@
-**UNDER CONSTRUCTION, AVAILABLE ONLY IN [THIS PR](ttps://github.com/FORTH-ICS-INSPIRE/artemis/pull/281) FOR NOW**
-
 We support kafka streams using the BGPStream tool. To configure this in the configuration file, use:
 ```
 ...
