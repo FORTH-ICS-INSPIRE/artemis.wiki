@@ -672,13 +672,13 @@ respectively.
 Before upgrading, we recommend that you ensure that there is a recent (at most a day old) backup db.tar of the database under postgres-data-backup.
 Then, do the following:
 ```
-docker-compose down
+docker-compose -f ... down
 # pull the latest release (if auto-merge fails, please resolve local conflicts; one way would be to use `git stash` before pulling and `git stash pop` afterwards, and then resolve any conflicts)
 git pull origin master
 ```
 This will pull the latest master code and will correctly
 set docker-compose.yaml versions.
-Make sure you have copied the default configs directories under local_configs and have updated the source volume mappings accordingly; check [this file](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/docker-compose.yaml) carefully for local_configs mappings. A sample folder structure for local_configs is the following:
+Make sure you have copied the default configs directories under local_configs and have updated the source volume mappings accordingly; check [this file](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/docker-compose.yaml) carefully for `local_configs` mappings. A sample folder structure for local_configs is the following:
 ```
 $ tree local_configs
 local_configs
@@ -703,11 +703,13 @@ local_configs
         └── services.conf
 ```
 
-**Make sure that you also do (in any case) a** 
+**Make sure that you also do a** 
 ```
-docker-compose pull
+docker-compose -f ... pull
 ```
 **to ensure that you are not running an outdated version of the tool.**
+
+You are all set!
 
 **ATTENTION: To work on a specific release the master code and the release version need to be compatible.
 Therefore, if you do not want to have access to the latest code, but work on a previous stable release, you need to do:**
@@ -715,10 +717,10 @@ Therefore, if you do not want to have access to the latest code, but work on a p
 git checkout tags/<release_id>
 ```
 **This will automatically set the
-SYSTEM_VERSION in the .env file to "release-XXXX", and sync the DB_VERSION. Always upgrade, never downgrade! A docker-compose pull will still be required.**
+SYSTEM_VERSION in the .env file to "release-XXXX", and sync the DB_VERSION. Always upgrade, never downgrade! A `docker-compose pull` will still be required.**
 
-Note that to avoid merge conflicts in general
-we have recommended decoupling your local configurations from the upstream changes.
+Note that to avoid merge conflicts in general,
+we recommend decoupling your local configurations from the upstream changes.
 However, we would recommend keeping an eye out for any upstream changes that are related
 to best practices for the configuration files.
 
