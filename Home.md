@@ -703,16 +703,6 @@ local_configs
         └── services.conf
 ```
 
-**Transition to current latest version or version >= 1.3.0 from < 1.3.0**:
-Since we have made updates in the local_configs folder structure,
-please do the following in case you already have a working local_configs folder:
-```
-mkdir -p local_configs/monitor && \
-cp -rn monitor/supervisor.d local_configs/monitor && \
-if [ -e local_configs/backend/exabgp.conf ]; then mv local_configs/backend/exabgp.conf local_configs/monitor/; else cp monitor/configs/exabgp.conf local_configs/monitor/exabgp.conf; fi && \
-if [ -e local_configs/backend/logging.yaml ]; then cp local_configs/backend/logging.yaml local_configs/monitor/; else cp monitor/configs/logging.yaml local_configs/monitor/logging.yaml; fi
-```
-
 **Make sure that you also do (in any case) a** 
 ```
 docker-compose pull
