@@ -68,6 +68,5 @@
 
 18. **Q**. I have a private BMP feed in `kafka`, and would like to export it to ARTEMIS. How can I do this?
 
-    **A**. TBD. Please check [this PR](https://github.com/FORTH-ICS-INSPIRE/artemis/pull/281) and [this wiki page](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki/Private-BMP-feeds-using-bgpstream) until the feature is integrated in ARTEMIS master.
-
+    **A**. Please check [this wiki page](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki/Private-BMP-feeds-using-bgpstream).
 ...
