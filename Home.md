@@ -10,6 +10,7 @@ Table of Contents
 * [The basic logic of ARTEMIS](#the-basic-logic-of-artemis)
 * [ARTEMIS Installation and Setup](#artemis-installation-and-setup)
   * [Install Packages](#install-packages)
+  * [Rootless Docker](#rootless-docker)
   * [Setup Tool](#setup-tool)
 * [Starting ARTEMIS](#starting-artemis)
 * [Using the web application](#using-the-web-application)
@@ -80,7 +81,7 @@ Clock, listener/supervisor and observer micro-services are auxiliary, and take c
    ```
    sudo apt-get update
    ```
-2. If not already installed, follow the instructions [here](https://docs.docker.com/install/linux/docker-ce/ubuntu/#install-docker-ce) to install the latest version of the docker tool for managing containers, and [here](https://docs.docker.com/compose/install/#install-compose) to install the docker-compose tool for supporting multi-container Docker applications.
+2. **(For rootless installation look below)** If not already installed, follow the instructions [here](https://docs.docker.com/install/linux/docker-ce/ubuntu/#install-docker-ce) to install the latest version of the docker tool for managing containers, and [here](https://docs.docker.com/compose/install/#install-compose) to install the docker-compose tool for supporting multi-container Docker applications.
 
    In production, we have used the following versions successfully:
    ```
@@ -119,6 +120,25 @@ docker-compose pull
 to trigger this.
 
 No further installation/building actions are required on your side at this point.
+
+## Rootless Docker
+
+You can follow instructions on how to install rootless docker [here](https://docs.docker.com/engine/security/rootless/). 
+
+In our setup we used `slirp4netns` as the network stack and instead of ports 80 and 443 we remapped to 8080 and 8433 for avoid the need of binding with `sudo`.
+
+You can change these values inside the `docker-compose.yaml`:
+```
+        ports:
+            # uncomment both lines for rootless
+            # - "8080:8080"
+            # - "8443:8443"
+            # comment both lines when running rootless
+            - "80:80"
+            - "443:443"
+```
+
+These changes should be sufficient to have artemis running rootless on `https://localhost:8443`.
 
 ## Setup Tool
 
