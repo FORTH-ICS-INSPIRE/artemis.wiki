@@ -83,7 +83,7 @@ This sections contains all monitors that will be used to provide feeds of BGP up
   means: "receive feed from the N exaBGP monitors configured on these IPs and ports" (default IP="exabgp", default port=5000). To configure exaBGP sessions with your local routers please consult this [wiki section](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki#receiving-bgp-feed-from-local-routerroute-reflectorbgp-monitor-via-exabgp).
 * Historical BGPStream records. The following line:
   <pre>
-  <b>bgpstreamhist</b>: <csv_dir_with_formatted_BGP_updates>
+  <b>bgpstreamhist</b>: csv_dir_with_formatted_BGP_updates
   </pre>
   means: "replay all recorded BGP updates found in all .csv files in this directory". W.r.t. the format of the updates in the files, please consult this [wiki section](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki#replaying-history).
 
@@ -101,7 +101,7 @@ Full example:
         - ...
         - <b>ip</b>: ip_to_exabgp_N
           <b>port</b>: port_N
-    <b>bgpstreamhist</b>: <csv_dir_with_formatted_BGP_updates>
+    <b>bgpstreamhist</b>: csv_dir_with_formatted_BGP_updates
 </pre>
 You can comment any monitor you do not want to be used.
 
