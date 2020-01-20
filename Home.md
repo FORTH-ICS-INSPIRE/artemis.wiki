@@ -765,7 +765,7 @@ docker-compose -f ... build
 *Note that for the frontend, you need to make sure that the js-compiled files are properly generated. You may need to copy them from a pre-built frontend container to be user. More details to follow (this refers only to custom builds that require changes to the frontend).*
 
 **Also note that Kubernetes/helm upgrades may require a slightly different process, based on deployment upgrade.
-For more details please ping us on discord or describe your experience in a GitHub issue.**
+For more details please ping us on slack or describe your experience in a GitHub issue.**
 
 # Migrating an existing DB to a new version
 While developing ARTEMIS, we may also need to change the DB schema.
