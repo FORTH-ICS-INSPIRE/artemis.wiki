@@ -7,6 +7,6 @@ The spinned VM runs on 4 CPUs with 4G of RAM, hosts an ubuntu/bionic64 version o
 
 **Note that spinning up the VM in a single command is done for convenience in testing; if you want to use the VM in production we highly recommend that you change the default security settings (`ADMIN` credentials, secrets and certificates) as described in the [ARTEMIS tool setup wiki page](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki#setup-tool).**
 
-Please let the dev team know on discord is something does not work on other OSes (e.g., MAC OS, Windows); however, this is typically a problem with `vagrant` compatibility rather than something specifically related to ARTEMIS. In case you would like to use another VM hypervisor (e.g., VMWare), this is also possible and we would appreciate any contributions and alternative vagrantfiles to support this.
+Please let the dev team know on slack is something does not work on other OSes (e.g., MAC OS, Windows); however, this is typically a problem with `vagrant` compatibility rather than something specifically related to ARTEMIS. In case you would like to use another VM hypervisor (e.g., VMWare), this is also possible and we would appreciate any contributions and alternative vagrantfiles to support this.
 
 In case we have missed anything in the steps/workflow, please feel free to edit the current wiki page or issue a PR for the vagrant README.
