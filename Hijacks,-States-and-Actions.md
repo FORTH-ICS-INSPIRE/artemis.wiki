@@ -162,7 +162,7 @@ Upon viewing a selected hijack event, the ADMIN user can execute the following a
 The VIEWER use can see the status of a hijack but cannot execute any actions (e.g., activate any buttons).
 
 ## Example workflows
-**UNDER CONSTRUCTION!**
+**UNDER CONSTRUCTION! HELP FROM OPERATORS IS NEEDED TO FILL IN THIS SECTION!!!**
 
 ### Example 1: S|0|-|- hijack with manual mitigation
 1. Operator configures ARTEMIS rule:
