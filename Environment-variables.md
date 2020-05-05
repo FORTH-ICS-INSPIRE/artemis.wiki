@@ -156,7 +156,9 @@ RPKI_VALIDATOR_PORT=3323 # change to the preferred port (default for RTR protoco
 
 ## Auto-Ignore configuration (mechanism under review in [this PR](https://github.com/FORTH-ICS-INSPIRE/artemis/pull/373))
 AUTO_IGNORE_NUM_ASES_INFECTED=0 # threshold for number of infected ASes (default=0, meaning no ignore)
+
 AUTO_IGNORE_NUM_PEERS_SEEN=0 # threshold for number of seen monitors/peers (default=0, meaning no ignore)
+
 AUTO_IGNORE_INTERVAL=0 # interval since last hijack update time; if `hijack.num_ases_infected <= AUTO_IGNORE_NUM_ASES_INFECTED and hijack.num_peers_seen <= AUTO_IGNORE_NUM_PEERS_SEEN` declare the hijack as ignored.
 
 
