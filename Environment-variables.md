@@ -159,7 +159,7 @@ AUTO_IGNORE_NUM_ASES_INFECTED=0 # threshold for number of infected ASes (default
 
 AUTO_IGNORE_NUM_PEERS_SEEN=0 # threshold for number of seen monitors/peers (default=0, meaning no ignore)
 
-AUTO_IGNORE_INTERVAL=0 # interval since last hijack update time; if `hijack.num_ases_infected <= AUTO_IGNORE_NUM_ASES_INFECTED and hijack.num_peers_seen <= AUTO_IGNORE_NUM_PEERS_SEEN` declare the hijack as ignored.
+AUTO_IGNORE_INTERVAL=0 # interval (in seconds) since last hijack update time; if `hijack.num_ases_infected <= AUTO_IGNORE_NUM_ASES_INFECTED and hijack.num_peers_seen <= AUTO_IGNORE_NUM_PEERS_SEEN` during that interval, then declare the hijack as ignored.
 
 
 ## Notes on decoupling env file from current location
