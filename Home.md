@@ -427,6 +427,11 @@ as well as edit the configuration. The configuration file has the following (yam
 </pre>
 Optionally the user can accompany the configuration with comments.
 
+Note that the colors of the controllable modules are as follows:
+* red: the micro-service is off (due to administrative action).
+* yellow: the micro-service is (re)loading due to a configuration change (or upon boot).
+* green: the micro-service is up and running, ready to operate (and its configuration has been loaded).
+
 # Viewing ARTEMIS Configurations
 ```
 https://<ARTEMIS_HOST>/main/config_comparison
@@ -440,7 +445,10 @@ https://<ARTEMIS_HOST>/overview
 ```
 Here you can view info about:
 * your last login information (email address, time and IP address)
-* the system status (status of micro-services and uptime information)
+* the system status (status of micro-services and uptime information). In particular, colors mean the following:
+  * red: the micro-service is off (due to administrative action or because it has failed).
+  * yellow: the micro-service is (re)loading due to a configuration change (or upon boot).
+  * green: the micro-service is up and running, ready to operate (and its configuration has been loaded).
 * most recent ongoing (non-dormant) BGP hijacks related to your network's prefixes
 * the ARTEMIS version you are running
 * statistics about the ARTEMIS db, in particular:
