@@ -1,4 +1,4 @@
-We support kafka streams using the BGPStream tool. To configure this in the configuration file, use:
+We support `kafka` streams using the `BGPStream` tool. To configure this in the configuration file, use:
 ```
 ...
 monitors:
