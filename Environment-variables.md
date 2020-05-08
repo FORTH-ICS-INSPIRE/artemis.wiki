@@ -154,14 +154,6 @@ RPKI_VALIDATOR_ENABLED=false # set to true only if you have or spawn a working R
 RPKI_VALIDATOR_HOST=routinator # change to the IP of the validator of your choice
 RPKI_VALIDATOR_PORT=3323 # change to the preferred port (default for RTR protocol)
 
-## Auto-Ignore configuration (mechanism under review in [this PR](https://github.com/FORTH-ICS-INSPIRE/artemis/pull/373))
-AUTO_IGNORE_NUM_ASES_INFECTED=0 # threshold for number of infected ASes (default=0, meaning no ignore)
-
-AUTO_IGNORE_NUM_PEERS_SEEN=0 # threshold for number of seen monitors/peers (default=0, meaning no ignore)
-
-AUTO_IGNORE_INTERVAL=0 # interval (in seconds) since last hijack update time; if `hijack.num_ases_infected <= AUTO_IGNORE_NUM_ASES_INFECTED and hijack.num_peers_seen <= AUTO_IGNORE_NUM_PEERS_SEEN` during that interval, then declare the hijack as ignored.
-
-
 ## Notes on decoupling env file from current location
 Note that at the current time, it is not advised to move the `.env` file to another folder because it is still an ongoing issue to support external .env files in the docker-compose repository
 [docker/compose#6170](https://github.com/docker/compose/issues/6170). However, since we deal with environment variables, you can delete the `.env` file and actually import them through another script that is located somewhere else. if [this issue](https://github.com/docker/compose/pull/6535) gets merged, then you can use a different env file with --env-file. Otherwise, you can run it with something like:
