@@ -98,7 +98,13 @@ Javascript Script version to avoid browser caching:
 JS_VERSION=0.1.0
 ```
 Web host name (informational for logs, typically the DNS name of the ARTEMIS server)
+```
 ARTEMIS_WEB_HOST=artemis.com
+```
+Number of GUnicorn workers that serve frontend:
+```
+GUNICORN_WORKERS=4
+```
 
 ## Rabbitmq config
 RabbitMQ IP, port, user and password:
@@ -107,6 +113,10 @@ RABBITMQ_HOST=rabbitmq
 RABBITMQ_PORT=5672
 RABBITMQ_USER=guest
 RABBITMQ_PASS=guest
+```
+RabbitMQ thread pool size:
+```
+RABBITMQ_IO_THREAD_POOL_SIZE=128
 ```
 
 ## Hasura config
