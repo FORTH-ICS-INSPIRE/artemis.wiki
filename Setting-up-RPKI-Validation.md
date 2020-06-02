@@ -35,4 +35,14 @@ sudo docker run --rm -v $(pwd)/local_configs/routinator/tals:/home/routinator/.r
 ```
 docker-compose -f docker-compose.yaml ... -f docker-compose.routinator.yaml up -d
 ```
+
+In your .env change the RPKI_VALIDATOR_ENABLED to true:
+```
+RPKI_VALIDATOR_ENABLED=true
+```
+Then reload your containers after the configuration change:
+```
+docker-compose -f docker-compose.yaml -f docker-compose.routinator.yaml up -d
+```
+
 You are all set!
