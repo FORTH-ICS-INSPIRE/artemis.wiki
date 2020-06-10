@@ -167,11 +167,11 @@ detailing all variables used in the .env file used for ARTEMIS system setup (non
    HASURA_SECRET_KEY
    ```
    Except for the `HASURA_SECRET_KEY`, which is a master password for the graphql queries, the other
-   keys need to be randomly generated with the following command (generates 32 random bytes base64 string):
+   keys need to be randomly generated with the following command (generates 32 random bytes hexadecimal string):
    ```
-   openssl rand -base64 32
+   openssl rand -hex 32
    ```
-   **NOTE: For security reasons, we highly recommend randomizing these keys (no defaults), and using strong   passwords.**
+   **NOTE: For security reasons, we highly recommend randomizing these keys (no defaults), and using strong passwords.**
 
 3. Decouple your setup files (tool configurations) from the default ones (that are under version control), by doing the following in your local artemis directory:
    ```
