@@ -6,6 +6,7 @@ Table of Contents
 * [Rules](#rules)
   * [Examples](#examples)
   * [Caveats and Tips](#caveats-and-tips)
+* [Autoignore](#autoignore)
 * [Auto-populating the configuration file](#auto-populating-the-configuration-file) 
   * [Creating prefix definitions](#creating-prefix-definitions)
   * [Creating monitor definitions](#creating-monitor-definitions)
@@ -488,3 +489,7 @@ OUTPUT:
     <b>manual</b>
 ...
 </pre>
+
+## Autoignore
+
+TBD (See [this PR](https://github.com/FORTH-ICS-INSPIRE/artemis/pull/373))
