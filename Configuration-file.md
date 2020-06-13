@@ -496,7 +496,7 @@ This is a new feature currently under development (See [this PR](https://github.
 
 This feature enables the user to define "autoignore" rules for his/her prefix(es), which instruct ARTEMIS to automatically ignore hijack alerts that are "stale" and of low impact/visibility. The user can add the following section to the configuration file (reserved keywords are in bold font):
 ```
-<b>autoignore*:
+<b>autoignore</b>:
   - autoignore_non_important_prefixes: &autoignore_non_important_prefixes 
       <b>threshold_num_peers_seen</b>: <number of peers seen the hijack below which alert should be ignored>
       <b>threshold_num_ases_infected</b>: <number of infected ASes below which alert should be ignored>
