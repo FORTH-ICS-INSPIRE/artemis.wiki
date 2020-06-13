@@ -492,4 +492,26 @@ OUTPUT:
 
 ## Autoignore
 
-TBD (See [this PR](https://github.com/FORTH-ICS-INSPIRE/artemis/pull/373))
+This is a new feature currently under development (See [this PR](https://github.com/FORTH-ICS-INSPIRE/artemis/pull/373)).
+
+This feature enables the user to define "autoignore" rules for his/her prefix(es), which instruct ARTEMIS to automatically ignore hijack alerts that are "stale" and of low impact/visibility. The user can add the following section to the configuration file:
+```
+autoignore:
+  - autoignore_non_important_prefixes: &autoignore_non_important_prefixes 
+      threshold_num_peers_seen: <number of peers seen the hijack below which alert should be ignored>
+      threshold_num_ases_infected: <number of infected ASes below which alert should be ignored>
+      interval: <time passed since last hijack update>
+      prefixes: 
+      - *prefix_group_1
+      - ...
+  - autoignore_...
+     ...
+```
+The underlying mechanism takes care of periodically (according to the interval) checking hijack alerts that have low impact and low visibility. The pseudocode of the mechanism (which is transparent to the user) is as follows:
+```
+if (alert.prefix.best_match(autoignore_non_important_prefixes)) and
+   (time_now - alert.time_last_updated > interval) and
+   (alert.num_peers_seen < threshold_num_peers_seen) and
+   (num_asns_inf < threshold_num_ases_infected):
+      alert.ignore()
+```
