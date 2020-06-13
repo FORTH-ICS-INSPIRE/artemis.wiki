@@ -510,9 +510,9 @@ This feature enables the user to define "autoignore" rules for his/her prefix(es
 </pre>
 The underlying mechanism takes care of periodically (according to the interval) checking hijack alerts that have low impact and low visibility. The pseudocode of the mechanism (which is transparent to the user) is as follows:
 ```
-if (alert.prefix.best_match(autoignore_non_important_prefixes)) and
-   (time_now - alert.time_last_updated > interval) and
-   (alert.num_peers_seen < threshold_num_peers_seen) and
-   (num_asns_inf < threshold_num_ases_infected):
+if (alert.prefix.best_match(autoignore.ruleX.prefixes)) and
+   (time_now - alert.time_last_updated > autoignore.ruleX.interval) and
+   (alert.num_peers_seen < autoignore.ruleX.threshold_num_peers_seen) and
+   (num_asns_inf < autoignore.ruleX.threshold_num_ases_infected):
       alert.ignore()
 ```
