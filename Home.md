@@ -171,7 +171,7 @@ detailing all variables used in the .env file used for ARTEMIS system setup (non
    ```
    openssl rand -hex 32
    ```
-   **NOTE: For security reasons, we highly recommend randomizing these keys (no defaults), and using strong passwords.**
+   **NOTE: For security reasons, we highly recommend randomizing these keys (no defaults), and using strong passwords. Be careful with special characters in these fields as some of them need to be escaped and other are passed as URI. We suggest using HEX format passwords to avoid issues.**
 
 3. Decouple your setup files (tool configurations) from the default ones (that are under version control), by doing the following in your local artemis directory:
    ```
