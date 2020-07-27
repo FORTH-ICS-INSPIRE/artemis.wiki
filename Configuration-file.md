@@ -492,8 +492,6 @@ OUTPUT:
 
 ## Autoignore
 
-This is a new feature currently under development (See [this PR](https://github.com/FORTH-ICS-INSPIRE/artemis/pull/373)).
-
 This feature enables the user to define "autoignore" rules for his/her prefix(es), which instruct ARTEMIS to automatically ignore hijack alerts that are "stale" and of low impact/visibility. The user can add the following section to the configuration file (reserved keywords are in bold font):
 <pre>
 ...
