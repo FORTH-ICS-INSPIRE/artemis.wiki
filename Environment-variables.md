@@ -164,7 +164,7 @@ RPKI_VALIDATOR_ENABLED=false # set to true only if you have or spawn a working R
 RPKI_VALIDATOR_HOST=routinator # change to the IP of the validator of your choice
 RPKI_VALIDATOR_PORT=3323 # change to the preferred port (default for RTR protocol)
 
-# flag to signal whether ARTEMIS should auto-enforce intended process state (running/stopped) on startup
+## flag to signal whether ARTEMIS should auto-enforce intended process state (running/stopped) on startup
 AUTO_RECOVER_PROCESS_STATE=true
 
 ## Notes on decoupling env file from current location
