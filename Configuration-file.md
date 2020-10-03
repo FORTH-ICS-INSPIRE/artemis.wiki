@@ -492,18 +492,18 @@ OUTPUT:
 
 ## Autoignore
 
-This feature enables the user to define "autoignore" rules for his/her prefix(es), which instruct ARTEMIS to automatically ignore hijack alerts that are "stale" and of low impact/visibility. The user can add the following section to the configuration file (reserved keywords are in bold font):
+This feature enables the user to define "autoignore" rules for his/her prefix(es), which instruct ARTEMIS to automatically ignore hijack alerts that are "stale" and of low impact/visibility. The user can add the following section (autoignore rule dictionary) to the configuration file (reserved keywords are in bold font):
 <pre>
 ...
 <b>autoignore</b>:
-  - autoignore_non_important_prefixes: &autoignore_non_important_prefixes 
-      <b>thres_num_peers_seen</b>: "number of peers seen the hijack below which alert should be ignored (int)"
-      <b>thres_num_ases_infected</b>: "number of infected ASes below which alert should be ignored (int)"
-      <b>interval</b>: "time passed since last hijack update (seconds, int)" (should be > 0 otherwise the rule is ignored)
-      <b>prefixes</b>: 
-      - *prefix_group_1
-      - ...
-  - autoignore_...
+  autoignore_non_important_prefixes: &autoignore_non_important_prefixes 
+    <b>thres_num_peers_seen</b>: "number of peers seen the hijack below which alert should be ignored (int)"
+    <b>thres_num_ases_infected</b>: "number of infected ASes below which alert should be ignored (int)"
+    <b>interval</b>: "time passed since last hijack update (seconds, int)" (should be > 0 otherwise the rule is ignored)
+    <b>prefixes</b>: 
+    - *prefix_group_1
+    - ...
+  autoignore_...
 ...
 </pre>
 The underlying mechanism takes care of periodically (according to the interval) checking hijack alerts that have low impact and low visibility. The pseudocode of the mechanism (which is transparent to the user) is as follows:
