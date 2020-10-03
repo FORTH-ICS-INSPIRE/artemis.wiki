@@ -510,7 +510,7 @@ The underlying mechanism takes care of periodically (according to the interval) 
 ```
 if (alert.prefix.best_match(autoignore.ruleX.prefixes)) and
    (time_now - alert.time_last_updated > autoignore.ruleX.interval) and
-   (alert.num_peers_seen < autoignore.ruleX.threshold_num_peers_seen) and
-   (num_asns_inf < autoignore.ruleX.threshold_num_ases_infected):
+   (alert.num_peers_seen < autoignore.ruleX.thres_num_peers_seen) and
+   (num_asns_inf < autoignore.ruleX.thres_num_ases_infected):
       alert.ignore()
 ```
