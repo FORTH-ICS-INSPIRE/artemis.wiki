@@ -497,8 +497,8 @@ This feature enables the user to define "autoignore" rules for his/her prefix(es
 ...
 <b>autoignore</b>:
   - autoignore_non_important_prefixes: &autoignore_non_important_prefixes 
-      <b>threshold_num_peers_seen</b>: "number of peers seen the hijack below which alert should be ignored (int)"
-      <b>threshold_num_ases_infected</b>: "number of infected ASes below which alert should be ignored (int)"
+      <b>thres_num_peers_seen</b>: "number of peers seen the hijack below which alert should be ignored (int)"
+      <b>thres_num_ases_infected</b>: "number of infected ASes below which alert should be ignored (int)"
       <b>interval</b>: "time passed since last hijack update (seconds, int)" (should be > 0 otherwise the rule is ignored)
       <b>prefixes</b>: 
       - *prefix_group_1
