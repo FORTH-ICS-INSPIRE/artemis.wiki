@@ -1,3 +1,5 @@
+**THIS PAGE IS DEPRECATED, PLEASE CHECK [THIS DOCS PAGE](https://bgpartemis.readthedocs.io/en/latest/bestpractices/) INSTEAD**
+
 ## Location and Addressing
 
 ARTEMIS is a locally deployed real-time BGP prefix hijacking monitoring, detection and mitigation tool.
