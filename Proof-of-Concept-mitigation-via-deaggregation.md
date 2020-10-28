@@ -1,3 +1,5 @@
+**THIS PAGE IS DEPRECATED, PLEASE CHECK [THIS DOCS PAGE](https://bgpartemis.readthedocs.io/en/latest/automitigation/) INSTEAD**
+
 We include a Proof of Concept (PoC) implementation of a mitigation setup to be used with ARTEMIS.
 
 The relevant (now merged into master) PR is [here](https://github.com/FORTH-ICS-INSPIRE/artemis/pull/437).
