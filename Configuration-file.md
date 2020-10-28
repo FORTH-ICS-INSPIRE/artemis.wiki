@@ -1,3 +1,5 @@
+**THIS PAGE IS DEPRECATED, PLEASE CHECK [THIS DOCS PAGE](https://bgpartemis.readthedocs.io/en/latest/basicconf/) INSTEAD**
+
 Table of Contents
 * [Overview](#overview)
 * [Prefixes](#prefixes)
