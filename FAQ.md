@@ -1,3 +1,5 @@
+**THIS PAGE IS DEPRECATED, PLEASE CHECK [THIS DOCS PAGE](https://bgpartemis.readthedocs.io/en/latest/faq/) INSTEAD**
+
 1. **Q**. *ARTEMIS observed and notified a new hijack alert. What should I do next?*
    
    **A**. A sample workflow would be: 1) Verify hijack locally (e.g., by checking whether another team announced something that was not planned in case the origin is legal), 2) Check possible mitigation countermeasures (such as contacting the upstreams of the offending AS for filtering). **Request to community: please extend this workflow with your favorite flavor! How do you deal with such alerts in practice?**
