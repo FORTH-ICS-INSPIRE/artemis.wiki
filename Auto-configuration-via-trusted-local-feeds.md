@@ -1,3 +1,5 @@
+**THIS PAGE IS DEPRECATED, PLEASE CHECK [THIS DOCS PAGE](https://bgpartemis.readthedocs.io/en/latest/autoconfiguration/) INSTEAD**
+
 The workflow to enable auto-configuration via trusted local feeds is the following:
 
 1. First, connect ARTEMIS exabgp container with your local feed, following the steps in [this wiki section](https://github.com/FORTH-ICS-INSPIRE/artemis/wiki#receiving-bgp-feed-from-local-routerroute-reflectorbgp-monitor-via-exabgp).
