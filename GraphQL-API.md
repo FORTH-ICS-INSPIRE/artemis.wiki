@@ -1,3 +1,5 @@
+**THIS PAGE IS DEPRECATED, PLEASE CHECK [THIS DOCS PAGE](https://bgpartemis.readthedocs.io/en/latest/graphqlapi/) INSTEAD**
+
 Database is accessible through a GraphQL API which uses JWT tokens as an Authentication mechanism or the specified `X-Hasura-Access-Key` in the `.env` file (careful this is a master key).
 
 **JWT Request**
