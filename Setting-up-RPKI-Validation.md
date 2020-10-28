@@ -1,3 +1,5 @@
+**THIS PAGE IS DEPRECATED, PLEASE CHECK [THIS DOCS PAGE](https://bgpartemis.readthedocs.io/en/latest/rpkivalidconf/) INSTEAD**
+
 ## Basics
 We employ [rtrlib](https://github.com/rtrlib/rtrlib) and its [Python binding](https://github.com/rtrlib/python-binding) as a client in order to speak the RTR protocol with a RTR server. You can use your own server or optionally setup [routinator](https://github.com/NLnetLabs/routinator) (as described in the following section) as another ARTEMIS microservice.
 
