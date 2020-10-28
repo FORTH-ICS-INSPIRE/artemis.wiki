@@ -1,3 +1,5 @@
+**THIS PAGE IS DEPRECATED, PLEASE CHECK [THIS DOCS PAGE](https://bgpartemis.readthedocs.io/en/latest/redisinfo/) INSTEAD**
+
 Information stored in Redis:
 
 | key format | value type | value | description |
