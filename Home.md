@@ -1,3 +1,5 @@
+**THIS PAGE IS DEPRECATED. PLEASE CHECK [DOCS](https://bgpartemis.readthedocs.io/en/latest/) INSTEAD**
+
 Welcome to the ARTEMIS wiki!
 
 Here you will find useful instructions on how to run ARTEMIS and more.
