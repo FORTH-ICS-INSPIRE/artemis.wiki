@@ -1,3 +1,5 @@
+**THIS PAGE IS DEPRECATED, PLEASE CHECK [THIS DOCS PAGE](https://bgpartemis.readthedocs.io/en/latest/decouplingmicroservices/) INSTEAD**
+
 See [this PR](https://github.com/FORTH-ICS-INSPIRE/artemis/pull/213) for a complete example (where we decoupled
 monitor from backend). Steps:
 
