@@ -1,3 +1,5 @@
+**THIS PAGE IS DEPRECATED, PLEASE CHECK [THIS DOCS PAGE](https://bgpartemis.readthedocs.io/en/latest/grafanadash/) INSTEAD**
+
 *Many thanks to [Leonidas Poulopoulos](https://github.com/leopoul) for his contributions to this wiki page and ARTEMIS Grafana support!*
 
 # What is Grafana?
