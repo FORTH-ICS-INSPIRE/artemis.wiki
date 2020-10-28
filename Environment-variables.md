@@ -1,3 +1,5 @@
+**THIS PAGE IS DEPRECATED, PLEASE CHECK [THIS DOCS PAGE](https://bgpartemis.readthedocs.io/en/latest/envvars/) INSTEAD**
+
 This page contains information about the env variables set in the [.env file](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/.env).
 
 ## Docker specific configs
