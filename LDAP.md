@@ -1,3 +1,5 @@
+**THIS PAGE IS DEPRECATED, PLEASE CHECK [THIS DOCS PAGE](https://bgpartemis.readthedocs.io/en/latest/ldapconf/) INSTEAD**
+
 You can configure LDAP as an authentication method. You need to change the following variables in the `/frontend/webapp/configs/webapp.cfg` file:
 
 ```
