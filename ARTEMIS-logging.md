@@ -1,3 +1,5 @@
+**THIS PAGE IS DEPRECATED, PLEASE CHECK [THIS DOCS PAGE](https://bgpartemis.readthedocs.io/en/latest/loggingconf/) INSTEAD**
+
 Logging can be configured by editing the following files:
 ```
 local_configs/frontend/logging.yaml
