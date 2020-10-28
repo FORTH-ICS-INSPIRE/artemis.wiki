@@ -1,3 +1,5 @@
+**THIS PAGE IS DEPRECATED, PLEASE CHECK [THIS DOCS PAGE](https://bgpartemis.readthedocs.io/en/latest/bgpupdateinfo/) INSTEAD**
+
 * **Prefix** (IPv4/IPv6):
   The IPv4/IPv6 prefix related to the BGP update or hijack
 * **Origin AS**:
