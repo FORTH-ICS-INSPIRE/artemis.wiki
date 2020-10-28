@@ -1,3 +1,5 @@
+**THIS PAGE IS DEPRECATED, PLEASE CHECK [THIS DOCS PAGE](https://bgpartemis.readthedocs.io/en/latest/vagrant/) INSTEAD**
+
 We use [`vagrant`](https://www.vagrantup.com/) and [`VirtualBox`](https://www.virtualbox.org/) for VM automation.
 
 To setup the VM, we recommend going over the steps described in [this README](https://github.com/FORTH-ICS-INSPIRE/artemis/blob/master/vagrant-vm/README.md).
