@@ -1,3 +1,5 @@
+**THIS PAGE IS DEPRECATED, PLEASE CHECK [THIS DOCS PAGE](https://bgpartemis.readthedocs.io/en/latest/frontendconf/) INSTEAD**
+
 **TBD: detailed explanation of variables and selection of default values.**
 
 ## SQLALCHEMY
