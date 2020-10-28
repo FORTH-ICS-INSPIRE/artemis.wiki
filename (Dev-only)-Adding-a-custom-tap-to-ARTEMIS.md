@@ -1,3 +1,5 @@
+**THIS PAGE IS DEPRECATED, PLEASE CHECK [THIS DOCS PAGE](https://bgpartemis.readthedocs.io/en/latest/customtap/) INSTEAD**
+
 **UNDER CONSTRUCTION**
 
 # Building a custom tap
