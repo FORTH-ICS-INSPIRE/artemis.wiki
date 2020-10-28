@@ -1,3 +1,5 @@
+**THIS PAGE IS DEPRECATED, PLEASE CHECK [THIS DOCS PAGE](https://bgpartemis.readthedocs.io/en/latest/hijackinfo/) INSTEAD**
+
 Table of Contents
 * [BGP hijack information](#bgp-hijack-information)
 * [Classification of hijacks](#classification-of-hijacks)  
